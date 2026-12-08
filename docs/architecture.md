@@ -19,3 +19,7 @@ Batch-one Python orchestration over PyTorch and Transformers forward passes. The
 On rejection, discard provisional state after the accepted prefix, commit one target correction and synchronize both models before reusing their caches. Greedy and stochastic verification consume logits for the token immediately after the scored prefix. A fallback must restart from the last committed boundary with coherent target and RNG state. Avoid switching on a partially consumed draft. For stochastic neural lookahead start with a length fixed at the round boundary. Any within-round stopping based on realized draft tokens needs a proposal-law argument and dedicated correctness tests.
 
 Start the controller with a cached autoregressive safe mode and fixed-length choices. Compare context-bucketed observations of elapsed time and committed tokens, use hysteresis for switching and include cache catch-up costs. Exclude infeasible choices using estimated peak memory and a measured reserve. Profile transitions before allowing draft eviction or CPU offload. Benchmark steady and transient regimes.
+
+## Phase 1 implementation
+
+The implemented path consists of ModelConfig and ModelAdapter (device placement, tokenizer and forward), SamplingConfig and probabilities (pure request law construction), and AutoregressiveEngine (shared stream and collected generation). The CLI calls the same engine. All model forwards receive the complete prefix and an unpadded attention mask with caching disabled. See [engine semantics](autoregression.md).

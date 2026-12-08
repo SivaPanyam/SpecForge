@@ -8,3 +8,9 @@
 | FP32 CPU tests and FP16 GPU feasibility first | Quantization can change logits and the speed break-even. It adds a dependency and backend-specific work. Compare it in a dedicated stratum when a native GPU profile exists. |
 | Exact verification and isolated provisional cache | A shared policy cannot safely trade off output law for speed. Separate verification semantics and cache state from controller decisions. |
 | Bounded retrieval and batch size one | Limits host memory pressure and aligns with latency-focused source setups. Measure lookup and tree scoring independently before increasing scope. |
+
+## Phase 1
+
+- Keep a hash-pinned uv lock for the isolated CPU environment. Validate the Windows CUDA wheel in a separate venv so its runtime choice cannot silently change the CPU baseline.
+- Use full-prefix forwards and one shared event iterator. Emit token IDs immediately and defer undecodable text according to tokenizer behavior.
+- Separate tiny offline correctness fixtures from opt-in, resource-gated pretrained timings. Store raw Phase 1 timing JSON in ignored results.

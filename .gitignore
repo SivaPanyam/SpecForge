@@ -11,3 +11,4 @@ models/
 results/
 *.safetensors
 *.gguf
+.venv-*/

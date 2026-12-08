@@ -2,16 +2,27 @@
 
 Hardware-Aware Adaptive Speculative Decoding for Resource-Constrained Language Models.
 
-SpecForge studies neural and retrieval-based speculation on local hardware. Phase 0 establishes the research plan, development environment and project structure. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md) [architecture](docs/architecture.md) and [model feasibility](docs/models.md).
+SpecForge studies neural and retrieval-based speculation on local hardware. Phase 1 implements a batch-one uncached autoregressive baseline with greedy and categorical sampling. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
 
-## Setup
+## Isolated CPU setup
 
-Use Python 3.12 and PowerShell. On the inspected host, the environment shares preinstalled packages to reuse the existing CPU-only PyTorch installation. See [environment](docs/environment.md) for details.
+Use Python 3.12 and uv. PowerShell examples use a separate environment from the Phase 0 shared environment.
 
 ```powershell
-python -m venv --system-site-packages .venv
-.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+$env:UV_PROJECT_ENVIRONMENT = '.venv-phase1'
+uv sync --locked --extra inference --python 3.12
+uv pip check --python .venv-phase1\Scripts\python.exe
+uv run --no-sync python -m unittest discover -s tests -v
 ```
 
-On a fresh host, create a standard venv and install with `python -m pip install -e .` using its interpreter. The optional `inference` extra pins the direct model stack. Select a compatible PyTorch build for the device before installing that extra. The initialization tests require Python and packaging tools only.
+The lock selects official CPU PyTorch wheels. See [environment](docs/environment.md) for the Windows CUDA profile. The offline test suite needs no pretrained weights.
+
+## Generate
+
+Download checkpoint weights only after estimating size and checking available resources. The pinned target below uses about 724 MB of weights. The draft weights are unnecessary for uncached generation.
+
+```powershell
+uv run --no-sync python -m specforge generate --model HuggingFaceTB/SmolLM2-360M --revision f8027fd0eaeea54caa13c31d31b9fdc459c38b49 --prompt "Speculative decoding accelerates" --device auto --max-new-tokens 16 --stream
+```
+
+Use `--offline` with an already cached revision, or use `--model <local-checkpoint-directory> --offline`. Pass `--sample --temperature 0.8 --top-k 20 --top-p 0.9 --seed 42` for seeded categorical sampling. Chat templating is opt-in. See [engine and sampling semantics](docs/autoregression.md).

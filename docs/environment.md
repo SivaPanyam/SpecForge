@@ -20,3 +20,35 @@ Use `.venv\Scripts\python.exe` to avoid the launcher's installation-discovery is
 CIM access was denied. OS/CPU registry and native Windows API readings were used as fallbacks. Default shell DNS could not reach Hugging Face. Approved metadata-only requests succeeded, and the literature was retrieved through the web tool.
 
 In managed Windows sessions, setuptools can fail if the sandbox temporary path contains braces. For that session, set both TEMP and TMP to an absolute workspace-local directory such as .venv\tmp before running the editable install. This changes the command environment only.
+
+## Phase 1 environment and reproduction
+
+The Phase 1 CPU lock is hash-pinned and uses the official PyTorch CPU wheel index. With Python 3.12, set UV_PROJECT_ENVIRONMENT to .venv-phase1, then run uv sync --locked --extra inference and uv pip check --python .venv-phase1\Scripts\python.exe. The virtual environment excludes system site packages. This isolates the 12 unrelated host package conflicts without making global changes.
+
+For a separate native Windows CUDA environment, set UV_PROJECT_ENVIRONMENT to .venv-cuda and run the same sync. Then replace only the CPU torch wheel with the official compatible Windows CPython 3.12 build.
+
+```powershell
+uv pip install --python .venv-cuda\Scripts\python.exe --no-deps --index-url https://download.pytorch.org/whl/cu128 'torch==2.11.0+cu128'
+uv pip check --python .venv-cuda\Scripts\python.exe
+uv run --no-sync python scripts/probe_cuda.py
+```
+
+The CUDA runtime in the wheel is 12.8 and uses the compatible 610.88 driver. The installed nvcc 13.3 toolkit is separate from that runtime. Use --no-sync on subsequent uv run commands in this environment so the CPU lock does not replace the CUDA wheel. No driver or system toolkit changes are necessary for this profile. [Official PyTorch wheel instructions](https://pytorch.org/get-started/previous-versions/#v2110)
+
+For opt-in pretrained validation, place the pinned target config, generation config, tokenizer files, and model.safetensors in a local directory. The target weight SHA-256 is 7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f. Keep the draft directory tokenizer-only. Run the local-only smoke harness with the validated environment's interpreter.
+
+```powershell
+uv run --no-sync python benchmarks/phase1_smoke.py --target models/tokenizers/SmolLM2-360M --draft-tokenizer models/tokenizers/SmolLM2-135M
+uv run --no-sync python benchmarks/phase1_smoke.py --target models/tokenizers/SmolLM2-360M --device cpu --dtype bfloat16 --output results/phase1-cpu.json
+uv run --no-sync python benchmarks/phase1_smoke.py --target models/tokenizers/SmolLM2-360M --device cuda --dtype float16 --output results/phase1-cuda.json
+```
+
+Run the pretrained commands sequentially in their respective environments. The harness checks available RAM, VRAM and disk against a model footprint floor plus a smoke-test reserve before loading. The earlier Phase 0 line about no CUDA wheel was historical. Current measured results are recorded in [project state](../PROJECT_STATE.md).
+
+The official Windows CPython 3.12 torch 2.11.0+cu128 wheel download completed at 2,753,189,216 bytes. SHA-256 matched the official wheel index: 7c78215c3af4f62e63f2b2e360f1722fc719b0853c7ac22666483d9810613a4c. The full transfer stalled and the completed byte ranges were resumed and verified before installation.
+
+## Verified CUDA profile
+
+The isolated .venv-cuda environment upgraded its project-local torch package from 2.11.0+cpu to 2.11.0+cu128. uv pip check passed for 41 packages. scripts/probe_cuda.py reported CUDA available, runtime 12.8, NVIDIA GeForce RTX 2050, capability 8.6 and 3,466,277,684 free GPU bytes after CUDA initialization. CUDA allocation and matrix multiplication passed in FP32, FP16 and native BF16. CPU matrix multiplication passed in the same environment. The CPU test suite also exercised automatic CPU fallback when CUDA is unavailable. Raw local results are saved in results/phase1-cuda-probe.json.
+
+The pretrained CPU BF16 and CUDA FP16 smoke runs finished successfully, with exact reference and streaming parity. See [project state](../PROJECT_STATE.md) for timings, memory and limitations.

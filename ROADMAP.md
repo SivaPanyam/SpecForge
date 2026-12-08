@@ -12,3 +12,5 @@
 | 7 | Benchmarking and ablations | Reproducible raw outputs, confidence intervals, correctness and matched baselines |
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
+
+Phase 0 was accepted. Phase 1's offline core, pretrained CPU/GPU runs, and CUDA runtime are recorded as separate gates in [project state](PROJECT_STATE.md). Phase 2 begins only after review. It adds cache state and cache positions, establishes cached/uncached token parity, and measures synchronized prefill/decode timing and memory on matched workloads.
