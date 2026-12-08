@@ -2,7 +2,7 @@
 
 Hardware-Aware Adaptive Speculative Decoding for Resource-Constrained Language Models.
 
-SpecForge studies neural and retrieval-based speculation on local hardware. Phase 2 adds request-local KV caching and paired profiling to the batch-one autoregressive engine. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
+SpecForge studies neural and retrieval-based speculation on local hardware. The batch-one engine supports request-local KV caching and independent neural drafting. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
 
 ## Isolated CPU setup
 
@@ -28,3 +28,7 @@ uv run --no-sync python -m specforge generate --model HuggingFaceTB/SmolLM2-360M
 Use `--offline` with an already cached revision, or use `--model <local-checkpoint-directory> --offline`. Pass `--sample --temperature 0.8 --top-k 20 --top-p 0.9 --seed 42` for seeded categorical sampling. Chat templating is opt-in. See [engine and sampling semantics](docs/autoregression.md).
 
 The default cache mode is uncached. Select `--cache-mode cached` to reuse KV state across output steps. See [cache semantics](docs/kv-cache.md) and [profiling commands](docs/environment.md#phase-2-paired-cache-profiling).
+
+## Inspect draft proposals
+
+Use `python -m specforge draft --help` for the draft inspection CLI. See [proposal semantics and an offline example](docs/neural-drafting.md) and [paired benchmark commands](docs/environment.md#phase-3-neural-draft-validation).

@@ -3,7 +3,7 @@
 from contextlib import nullcontext
 from dataclasses import dataclass
 from time import perf_counter
-from typing import Iterator, Literal, Sequence
+from typing import Callable, Iterator, Literal, Sequence
 
 from tokenizers.decoders import ByteLevel, DecodeStream
 import torch
@@ -109,7 +109,10 @@ class AutoregressiveEngine:
         return perf_counter()
 
     def _stream(self, prompt: str, input_ids: tuple[int, ...],
-                config: GenerationConfig, start: float) -> Iterator[StreamEvent]:
+                config: GenerationConfig, start: float, *,
+                excluded_mask: torch.Tensor | None = None,
+                record_proposal: Callable[[torch.Tensor, torch.Tensor], None] | None = None,
+                reserve_bytes: int = 64 << 20) -> Iterator[StreamEvent]:
         adapter = self.model
         meta = adapter.metadata
         prompt_length = len(input_ids)
@@ -136,7 +139,9 @@ class AutoregressiveEngine:
         if cached:
             # Allow for dynamic concatenation, prompt logits and unmodeled temporary buffers.
             logits_bytes = prompt_length * meta.vocabulary_size * adapter.model.dtype.itemsize
-            require_headroom(adapter.model, 2 * kv_bytes(adapter.model, prompt_length + limit) + logits_bytes, 64 << 20)
+            probability_bytes = limit * meta.vocabulary_size * 8 if record_proposal is not None else 0
+            require_headroom(adapter.model, 2 * kv_bytes(adapter.model, prompt_length + limit)
+                             + logits_bytes + probability_bytes, reserve_bytes)
         cache_context = RequestCache(adapter.model, meta.context_window, prompt_length) if cached else nullcontext()
         final_position = None
         payload_bytes = None
@@ -161,7 +166,15 @@ class AutoregressiveEngine:
                         torch.cuda.synchronize(adapter.device)
                     elapsed = None if before is None else perf_counter() - before
                     forwards.append(ForwardStep(end - offset, elapsed, resident))
-                    token = select_token(probabilities(logits, config), config, generator)
+                    if record_proposal is not None and logits.shape != (meta.vocabulary_size,):
+                        raise ValueError("draft logits do not match the sampling vocabulary")
+                    if excluded_mask is not None:
+                        logits = logits.masked_fill(excluded_mask, float("-inf"))
+                    law = probabilities(logits, config)
+                    token = select_token(law, config, generator)
+                    if record_proposal is not None:
+                        record_proposal(law, token)
+                    del law
                     del logits
                     ids[0, end:end + 1] = token
                     token_id = int(token.item())

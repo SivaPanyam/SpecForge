@@ -20,3 +20,9 @@
 - Use Transformers DynamicCache for storage and public layer-length checks. SpecForge owns the per-request cursor and validates the committed/resident boundary.
 - Keep uncached as the default. Opt-in profiling synchronizes CUDA forwards equally in both modes and records their input lengths and durations.
 - Preserve per-run data and per-case summaries separately. Report timings for exact greedy matches, with divergent cases and same-prefix logits retained as evidence.
+
+## Phase 3
+
+- Keep proposal vectors on the draft device and reuse the production sampler. Compact inspection and benchmark output contains selected masses only.
+- Validate independently loaded model outputs and tokenizer signatures before pairing. Mask invalid sampling rows consistently in the paired benchmark.
+- Reuse fresh request-owned caches for proposed prefixes. Expose final cursor and position metadata for future synchronization.

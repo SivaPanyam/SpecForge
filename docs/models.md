@@ -18,3 +18,7 @@ Recommend SmolLM2-360M as target and SmolLM2-135M as draft. Full FP32 CPU weight
 Both Hub repositories advertise Apache-2.0. Target revision is `f8027fd0eaeea54caa13c31d31b9fdc459c38b49` and draft revision is `93efa2f097d58c2a74874c7e644dbc9b0cee75a2`. The target checkpoint is 723,674,912 bytes. Only the target weights are used by Phase 1. See [environment](environment.md) for setup and [project state](../PROJECT_STATE.md) for recorded validation. [Target card](https://huggingface.co/HuggingFaceTB/SmolLM2-360M) · [Draft card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M)
 
 The decoded target metadata exposed an 8,192-token context and 49,152 vocabulary entries on CPU and CUDA. Both pinned tokenizers matched across all token IDs and special tokens, including the model's BOS/EOS ID 0. The actual target passed offline CPU BF16 and CUDA FP16 generation checks from local weights. See the measured footprint in [project state](../PROJECT_STATE.md).
+
+## Phase 3 draft artifact
+
+The 135M file at revision 93efa2f097d58c2a74874c7e644dbc9b0cee75a2 is 269,060,552 bytes with SHA-256 80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1. The Phase 3 benchmark verifies both local weight artifacts before loading. [Official draft tree](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2)

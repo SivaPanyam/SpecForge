@@ -64,3 +64,15 @@ $p = 'models/tokenizers/SmolLM2-360M'
 ```
 
 Choose fresh output filenames for each run. Use repeatable `--case 128:32` overrides for subsets. `--warmups`, `--repetitions`, and `--seed` control paired warmups, measured pairs and order. Raw trials and summarized medians/ranges reside in separate local JSON files.
+
+## Phase 3 neural draft validation
+
+Use the original locked CPU and CUDA environments. The harness checks the SHA-256 of the pinned local Safetensors before loading. Within the CUDA process, the target loads before the draft. The default 256 MiB reserve applies to preflight and proposal generation. Set --reserve-mib explicitly to change it. CPU-only validation loads the draft independently at BF16; the CUDA study uses FP16 for both models.
+
+```powershell
+$d = 'models/tokenizers/SmolLM2-135M'
+.\.venv-phase1\Scripts\python.exe -m benchmarks.phase3_draft --draft $d --device cpu --output results/phase3-cpu.json
+.\.venv-cuda\Scripts\python.exe -m benchmarks.phase3_draft --draft $d --target models/tokenizers/SmolLM2-360M --device cuda --output results/phase3-cuda.json
+```
+
+Choose fresh output names for each replay. CUDA trial records include process working set, free device memory, allocated and reserved memory, and peak allocator values. The peak above loaded weights is a combined bound that also includes KV tensors, sampling tensors and allocator temporaries. It does not isolate activation tensors. The held-target probe records actual cache payload for both models and performs an independent draft request with the target cache resident.

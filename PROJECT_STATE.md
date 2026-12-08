@@ -1,6 +1,6 @@
 # Project state
 
-Phase 1 was published and accepted. Phase 2 adds cached decoding and matched profiling. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phase 2 was checkpointed locally and Phase 3 adds independent neural drafting. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot
 
@@ -137,6 +137,57 @@ Raw trials are at results/phase2-cuda-grid.json, the per-cell summary at results
 
 ### Phase 2 acceptance and Git status
 
-All Phase 2 gates passed: 30 offline tests, three-way greedy parity, incremental cached traces and pending/position invariants, request isolation and cleanup, streaming/EOS/context behavior, real-model CPU BF16 and GPU FP16 inference, resource and forward instrumentation, the repeated CUDA grid, CLI selection, and persistent documentation. Phase 2 is local and uncommitted. The published Phase 1 CI result remains the checkpoint evidence. See [Phase 3 prerequisites](ROADMAP.md#phase-3-prerequisites).
+All Phase 2 gates passed: 30 offline tests, three-way greedy parity, incremental cached traces and pending/position invariants, request isolation and cleanup, streaming/EOS/context behavior, real-model CPU BF16 and GPU FP16 inference, resource and forward instrumentation, the repeated CUDA grid, CLI selection, and persistent documentation. Phase 2 was committed at the subsequent Phase 3 checkpoint. The published Phase 1 CI result is the historical checkpoint evidence. See [Phase 3 prerequisites](ROADMAP.md#phase-3-prerequisites).
 
 Final checks: both `uv pip check --python` invocations passed for 41 packages each using the workspace cache, after the sandbox default cache denied writes. CLI help exposed both cache modes, the benchmark JSON audit passed, and git diff --check and git diff --cached --quiet succeeded.
+
+## Phase 3 · neural drafting
+
+Phase 2 was revalidated with all 30 offline tests and checkpointed at local tag `phase-2`, commit `b0e690256970e257162c0d03eb6ab9d7f8ae81e6`. The commit contains only reviewed Phase 2 source and documentation. Phase 1 commit b9b3ecc passed published CI on Windows and Ubuntu. Phase 3 validation ran locally.
+
+The approved 269,060,552-byte draft checkpoint matched the pinned SHA-256. Both independently loaded models reported 49,152 actual output dimensions and 49,152 shared tokenizer IDs. Fast-tokenizer normalization, mapping and special-token policies matched. Both contexts were 8,192 tokens, BOS/EOS were ID 0, and no PAD or output IDs needed masking for this pair. The engine applies the same shared mask when a pair does require one. See [proposal interface and invariants](docs/neural-drafting.md).
+
+All 37 offline tests passed, including seven new tests covering direct replay of complete proposal vectors, temperature/top-k/top-p, special-token and padding policies, EOS/context, pending positions, cache and RNG isolation, exception cleanup, CLI loading, and compact benchmark schema. Real CPU BF16 and CUDA FP16 drafting passed greedy parity against independent uncached drafting, same-seed conditional-law repeatability, normalization and selected-token mass checks. Greedy produced [253, 1962, 338, 314] on each device. Seeded categorical IDs were [253, 2631, 282, 1109] on CPU and [2221, 1535, 30, 533] on CUDA. These are separate matched-condition repeatability checks.
+
+### Dual-model memory
+
+PyTorch 2.11.0+cu128, Transformers 5.6.2 SDPA, RTX 2050 FP16. The preflight used a configurable 256 MiB reserve. The draft loaded in 1.11 s on CPU. In the shared CUDA process target and draft loads took 1.46 s and 0.48 s, respectively, after artifact verification.
+
+| Memory metric | Result |
+| --- | ---: |
+| Target weight payload / CUDA allocation delta | 690.12 / 704.07 MiB |
+| Draft weight payload / CUDA allocation delta | 256.57 / 257.90 MiB |
+| Combined parameter payload | 946.69 MiB |
+| Joint allocation / reserve immediately after loading | 961.97 / 996 MiB |
+| Free VRAM immediately after loading | 2.26 GiB |
+| Held target KV at 512 positions | 20.00 MiB |
+| Draft KV at 519 positions (one pending candidate) | 11.40 MiB |
+| Peak allocated / reserved across profiling | 1,049.92 / 1,136 MiB |
+| Peak host process working set during CUDA profiling | 2,424.90 MiB |
+
+Both KV payloads matched theory in the held-target probe. The target cursor remained unchanged and the call guard observed zero target forwards during the draft request. At the probe peak, additional allocation was 79.83 MiB above the loaded-model baseline, or 59.82 MiB above the allocation while the target cache was held. The latter peak contains draft KV, activations and other live temporary tensors; the allocator counters do not isolate activation tensors. Free VRAM following the probe was 2.09 GiB.
+
+### Draft cost and quality
+
+Seven categories (general, technical, code, mathematics, repetitive, one-token short and 512-token long) × four lengths × three measured pairs yielded 84 measured pairs, with one warmup pair per case. All fixed-length requests generated the requested budget. The draft reports exact post-mask, post-temperature/top-k/top-p probabilities. Across the 315 sampled draft tokens, the median selected probability was 0.8505 (0.0129–1.0000).
+
+| Length | Prefill median draft / target (ms) | Decode-step median draft / target (ms) | Draft tokens/s | Median paired r [min, max] | Greedy matching IDs / possible | Greedy matching prefix positions |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 67.9 / 72.5 | — | 14.31 | — | 5 / 7 | 5 |
+| 2 | 70.0 / 72.7 | 61.3 / 61.0 | 15.14 | 0.929 [0.691, 1.381] | 9 / 14 | 8 |
+| 4 | 67.1 / 74.3 | 58.7 / 62.2 | 16.02 | 0.932 [0.802, 1.183] | 20 / 28 | 14 |
+| 8 | 68.9 / 74.5 | 61.7 / 59.8 | 15.56 | 1.001 [0.824, 1.361] | 38 / 56 | 26 |
+
+The median of the 63 paired draft/target step-cost ratios was 0.971 (range 0.691–1.381); the draft was cheaper in 34 pairs. Individual method medians and paired-ratio medians aggregate differently. Length one predicts directly from prefill, so there is no post-prefill ratio. Eight-token greedy common prefixes ranged from zero to eight positions across categories. The long prompt matched the first eight greedy tokens while its median sampled-step ratio was 1.283. Greedy common-prefix agreement and sampled step cost are different diagnostics. This near-target draft cost makes overall speculative gains uncertain on this GPU. Phase 4 needs measured target block verification and acceptance before drawing a speed conclusion.
+
+Raw local measurements are results/phase3-cpu.json and results/phase3-cuda.json. The sweep is limited to one matched model pair, one GPU, seven prompts, one precision, one warmup and three repetitions.
+
+### Commands and acceptance
+
+- Phase 2 verification: `git diff --check`, `python -m unittest discover -s tests -v`, `git add` with the reviewed Phase 2 file list, `git commit`, local `git tag phase-2`, and `git rev-parse phase-2`.
+- Artifact and environment: pinned Hub tree metadata lookup, approved curl checkpoint download and Get-FileHash, plus `nvidia-smi`. Dependency definitions and global installations remain unchanged.
+- Phase 3: offline `python -m unittest discover -s tests -v`, then `python -m benchmarks.phase3_draft` on CPU and CUDA sequentially, raw JSON audit, `git diff --check` and `git diff --cached --quiet`. Reproduction commands are in [environment](docs/environment.md#phase-3-neural-draft-validation).
+
+Phase 3 passed all acceptance gates. Phase 4 prerequisites are paired vocabulary/mask reuse, retained conditional q, cache synchronization semantics and exact verification/residual correctness fixtures. See [roadmap](ROADMAP.md#phase-4-prerequisites).
+
+Final checks also exercised the real offline CUDA draft CLI. The prompt “The future of AI is” proposed [441, 2408, 2437, 30], decoded to “ not yet clear.”, and reported four forwards with one pending token. Both isolated dependency checks passed for 41 packages each using the existing workspace uv cache.

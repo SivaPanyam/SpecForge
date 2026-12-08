@@ -23,3 +23,9 @@ Phase 1 was accepted and checkpointed locally. Phase 2 is tracked in [project st
 - Verify draft checkpoint provenance, tokenizer vocabulary, BOS/EOS and other special IDs against the pinned target. Check RAM and VRAM headroom for both weights and their separate KV states before loading both models.
 - Build and validate independent draft generation with request-owned state and proposal IDs plus the exact sampling law needed by Phase 4. Measure draft latency, target latency and memory before attempting verification.
 - Keep exact speculative acceptance, target-side verification and rollback for Phase 4.
+
+## Phase 4 prerequisites
+
+- Carry the matched vocabulary mask and captured conditional q vectors into the same-prefix target comparison.
+- Define how target and draft cache cursors advance or roll back at every acceptance, rejection, EOS and context-boundary outcome.
+- Validate exact rejection and residual correction with deterministic distribution fixtures before comparing timings with the cached target baseline.

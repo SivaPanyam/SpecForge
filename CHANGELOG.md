@@ -25,3 +25,10 @@
 - Added paired exploratory profiling with a separate raw trial log and summary, plus explicit failure and parity diagnostics.
 - Rechecked the published Phase 1 CI and tagged its checkpoint locally. All 30 offline tests passed. The pinned SmolLM2-360M passed real cached/uncached/Transformers greedy parity, streaming parity and same-seed repeatability on CPU BF16 and CUDA FP16.
 - Completed all 20 CUDA profiling cases with three warmup pairs and five measured pairs per case. Exact parity and cache payload checks passed across all 200 measured runs. Recorded both latency gains and regressions. Phase 2 is complete.
+
+## Phase 3
+
+- Committed and tagged the verified Phase 2 checkpoint locally, after all 30 tests passed again.
+- Added draft-only generation and compact CLI inspection. Probability capture records the exact masked and transformed sampling law and its selected mass, retaining full vectors on the draft device.
+- Added independent model compatibility checks, request isolation and full conditional replay tests. The combined offline suite passed 37 of 37.
+- Verified the pinned 135M draft on CPU BF16 and CUDA FP16, with both checkpoints co-resident on CUDA. Completed 84 measured pairs. The overall draft/target step-cost median was 0.971× with substantial variability. Phase 3 is complete.

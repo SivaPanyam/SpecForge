@@ -27,3 +27,7 @@ The implemented path consists of ModelConfig and ModelAdapter (device placement,
 ## Phase 2 implementation
 
 Each cached request owns a DynamicCache plus a SpecForge cursor. Prefill forwards all input tokens once and samples from its final logits. Subsequent calls forward just the pending emitted ID with its absolute position and an attention mask spanning the resident and current tokens. Cached and uncached modes reuse the same sampling and streaming logic. [Cache invariants and lifecycle](kv-cache.md)
+
+## Phase 3
+
+The DraftGenerator uses the shared autoregressive loop and sampler. It owns its request seed, proposal cache and vocabulary policy. A narrow internal sampling hook records each final normalized distribution after masking and transformations, alongside its selected mass. The compact inspection output exposes token and cursor metadata without serializing full vocabulary vectors. See [neural drafting](neural-drafting.md).
