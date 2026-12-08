@@ -48,3 +48,7 @@ Build a pinned token index with `python -m specforge index build`, inspect it wi
 See the [index commands](docs/retrieval-index.md), [corpus schema](docs/retrieval-provenance.md), [decoder](docs/rest-decoding.md), and [benchmark protocol](docs/phase5-benchmarking.md).
 
 **Phase 5 results** include the CUDA speedup, acceptance, latency, memory and per-workload tables. [Read the benchmark results](docs/phase5-results.md)
+
+### Adaptive decoding
+
+The Phase 6 controller chooses among cached target-only decoding, exact neural speculation and linear greedy retrieval at committed cache boundaries. It starts cached and can use a calibration snapshot or explicit exploration. The published RTX 2050 evaluation recorded exact token parity and a default adaptive median of 0.93× cached. [Controller and commands](docs/adaptive-controller.md) · [Measured results](docs/phase6-benchmarking.md#measured-results)

@@ -1,6 +1,6 @@
 # Project state
 
-Phases 0–5 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phases 0–6 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot
 
@@ -278,3 +278,15 @@ Reproduce with the [benchmark commands](docs/phase5-benchmarking.md). Raw runs a
 Phase 5 is complete for greedy linear decoding and the branch-isolated tree reference. Stochastic calls use the cached sampler. Packed tree attention, real-corpus evaluation and the hardware-aware controller remain future work. GitHub Actions for the Phase 5 commit can be checked on the [repository workflow page](https://github.com/SivaPanyam/SpecForge/actions).
 
 See the [standalone Phase 5 benchmark report](docs/phase5-results.md) for the per-workload comparison and hardware figures. This documentation update uses the archived CPU and CUDA runs.
+
+## Phase 6 · Adaptive decoding controller
+
+The Phase 5 implementation checkpoint `f6b0648` was present under the latest Phase 5 documentation commit `2b6f485`. Both Phase 5 CI runners passed, and the original 62 offline tests passed again. The expanded offline suite passed 73 tests (11 new, zero failed or skipped), including all six directed greedy transitions between cached, neural and retrieval strategies, stochastic finite-vocabulary checks at two sampling configurations with 180 independent requests each, and cleanup on cancellation and forward failures.
+
+Pinned CPU BF16 and CUDA FP16 smoke checks matched cached target IDs for forced cached, neural and retrieval arms. Seeded stochastic smoke runs were repeatable on each device and exercised both cached and neural rounds. Analysis of the held-out CUDA run preserved all 72 exact token matches and found default adaptive slower at the median despite valid transitions. The default controller selected cached in 87/96 rounds, made six method switches with three misses, and took 7.37 ms median per request for controller compute. The paired median was 0.93× versus cached. The fixed linear arm reached 1.33× on the same four prompts and the no-hysteresis ablation reached 1.04×. Peak device allocation was 992.86 MiB and peak host working set was 2492.25 MiB across the comparison.
+
+Validation commands included `python -m unittest discover -s tests -q`, `uv --no-cache pip check --python .venv-phase1/Scripts/python.exe`, and the pinned CPU/CUDA harness commands. CUDA used PyTorch 2.11.0+cu128 with Transformers 5.6.2. The CPU environment used PyTorch 2.11.0+cpu and Transformers 5.6.2. The CUDA snapshot has 18 estimates and 214 finalized calibration observations. Raw results remain local. [Commands and performance record](docs/phase6-benchmarking.md) · [Calibration](docs/controller-calibration.md)
+
+Phase 6 is complete as a correctness and feasibility checkpoint. The modest synthetic grid supports comparing methods on these fixtures. The measured calibration gap and slow default are priorities for formal Phase 7 evaluation.
+
+The pinned CUDA CLI also loaded the persisted index and snapshot together. Its first two decisions reported 16 and 17 cached observations, confirming that the saved calibration was admitted and then updated request-locally.

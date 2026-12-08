@@ -53,3 +53,8 @@
 
 - Linear retrieval measured 1.02×–1.08× median paired speed across lengths 1, 2, 4 and 8 on the RTX 2050. The tree reference measured 0.70×–0.72×. Results varied with agreement and prompt; the forced-miss control measured 0.97×. Phase 5 is complete.
 - Published a standalone Phase 5 results report with the full CUDA sweep, per-workload agreement and throughput, memory figures and correctness evidence. [Phase 5 results](docs/phase5-results.md)
+
+## Phase 6
+
+- Added adaptive cached, neural, and linear retrieval decoding with request-local estimates, hardware admission, calibrated lookahead, hysteresis, bounded telemetry, and a shared target cache.
+- Passed 73 offline tests and pinned CPU/CUDA checks. All 72 held-out CUDA trials matched cached target output. The default controller measured 0.93× cached, with six method switches and three retrieval-miss fallbacks. Phase 6 is complete. [Results and reproduction](docs/phase6-benchmarking.md)

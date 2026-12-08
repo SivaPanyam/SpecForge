@@ -51,13 +51,15 @@ class VerificationResult:
 
 
 class SpeculativeVerifier:
-    def verify(self, tokens: Sequence[int], laws: Sequence[Tensor], target_law: Callable[[int], Tensor],
+    def verify(self, tokens: Sequence[int], laws: Sequence[Tensor] | None, target_law: Callable[[int], Tensor],
                sampling: SamplingConfig, rng: torch.Generator | None, remaining: int,
                eos: tuple[int, ...] = ()) -> VerificationResult:
-        if len(tokens) != len(laws) or not 0 <= len(tokens) <= remaining:
+        if (laws is not None and len(tokens) != len(laws)) or not 0 <= len(tokens) <= remaining:
             raise ValueError("proposal size does not match its laws or the remaining budget")
         if sampling.stochastic and rng is None:
             raise ValueError("stochastic verification requires a target RNG")
+        if sampling.stochastic and tokens and laws is None:
+            raise ValueError("stochastic proposals require conditional draft laws")
         accepted: list[int] = []
 
         def finish(extra: int | None = None, *, rejected: int | None = None) -> VerificationResult:
@@ -72,10 +74,11 @@ class SpeculativeVerifier:
 
         if remaining == 0:
             return finish()
-        for index, (token, draft) in enumerate(zip(tokens, laws)):
+        for index, token in enumerate(tokens):
+            draft = laws[index] if laws is not None else None
             target = target_law(index)
             if (type(token) is not int or not 0 <= token < target.numel() or
-                    draft.shape != target.shape or draft.device != target.device):
+                    (draft is not None and (draft.shape != target.shape or draft.device != target.device))):
                 raise ValueError("proposal token and laws must match the target vocabulary")
             if sampling.stochastic:
                 p, q = normalized_law(target), normalized_law(draft)
@@ -87,7 +90,7 @@ class SpeculativeVerifier:
                 if not matches:
                     correction = select_token(residual_law(p, q), sampling, rng)
             else:
-                if draft[token].item() != 1:
+                if draft is not None and draft[token].item() != 1:
                     raise ValueError("greedy draft proposals require a point mass at the chosen token")
                 correction = select_token(target, sampling, rng)
                 matches = correction.item() == token

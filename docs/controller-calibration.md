@@ -1,0 +1,7 @@
+# Controller calibration
+
+The Phase 6 harness uses separate named calibration and held-out prompts. It verifies sizes and SHA-256 digests of the local pinned SmolLM2-360M and SmolLM2-135M safetensors before use. It forces each calibrated method and lookahead through normal hard admission on a short and a medium context. Warmups are excluded. Empirical medians of committed tokens, productive round time and component timings seed each available context bucket. Entry cost is the median measured transition cost for the destination arm. This separates draft cache initialization from steady-state latency.
+
+The calibration JSON has a format version, compatibility identity and one estimate per context bucket and arm. The identity includes the backend, GPU name or CPU thread count, PyTorch version, dtype, model revisions, index corpus hash and sampling settings. The run report separately records Transformers, platform and measured loading. Fit and save order is deterministic for given observations. Live timings vary across repetitions and machines. A snapshot with a different identity contributes no prior estimates. Each request copies the immutable snapshot values and updates its own estimates.
+
+Calibration with greedy generation does not seed a stochastic policy. Set the intended sampling parameters when collecting a programmatic calibration for stochastic use. Phase 6 reports stochastic correctness separately. No default policy weights are taken from previously published speed ratios. [Benchmark commands](phase6-benchmarking.md)

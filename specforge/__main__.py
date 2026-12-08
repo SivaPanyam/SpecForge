@@ -58,7 +58,7 @@ def main() -> int:
     generate = commands.add_parser("generate")
     model_options(generate)
     generate.add_argument("--max-new-tokens", type=int, default=32)
-    generate.add_argument("--cache-mode", choices=("uncached", "cached", "speculative", "retrieval"), default="uncached")
+    generate.add_argument("--cache-mode", choices=("uncached", "cached", "speculative", "retrieval", "adaptive"), default="uncached")
     generate.add_argument("--stream", action="store_true")
     generate.add_argument("--draft-model", help="Draft checkpoint for speculative generation")
     generate.add_argument("--draft-revision", help="Pinned SHA for a remote or cached draft")
@@ -68,6 +68,18 @@ def main() -> int:
     generate.add_argument("--max-candidates", type=int, default=4)
     generate.add_argument("--min-suffix", type=int, default=1)
     generate.add_argument("--lookup-ms", type=float, default=50.)
+    generate.add_argument("--adaptive-strategies", nargs="+", choices=("neural", "retrieval"),
+                          default=("neural", "retrieval"))
+    generate.add_argument("--lookaheads", nargs="+", type=int, default=(1, 2, 4, 8))
+    generate.add_argument("--reserve-mib", type=int, default=256)
+    generate.add_argument("--conservative-mib", type=int, default=0)
+    generate.add_argument("--explore", action="store_true")
+    generate.add_argument("--min-observations", type=int, default=3)
+    generate.add_argument("--min-improvement", type=float, default=.10)
+    generate.add_argument("--min-rounds", type=int, default=2)
+    generate.add_argument("--cooldown-tokens", type=int, default=4)
+    generate.add_argument("--calibration", type=Path)
+    generate.add_argument("--controller-telemetry", action="store_true")
     draft = commands.add_parser("draft", help="Inspect independent neural proposals")
     model_options(draft)
     draft.add_argument("--draft-length", type=int, default=4)
@@ -128,6 +140,35 @@ def main() -> int:
                                      min_suffix=args.min_suffix, timeout_ms=args.lookup_ms)
             if config.stochastic:
                 print("specforge: stochastic retrieval uses cached target-only sampling", file=sys.stderr)
+        elif args.cache_mode == "adaptive":
+            from .adaptive import AdaptiveEngine
+            from .controller import Calibration, PolicyConfig, hardware
+            from .retrieval_index import SuffixIndex
+
+            policy = PolicyConfig(lookaheads=tuple(args.lookaheads), reserve_bytes=args.reserve_mib << 20,
+                                  exploration=args.explore, min_observations=args.min_observations,
+                                  improvement=args.min_improvement, min_rounds=args.min_rounds,
+                                  cooldown_tokens=args.cooldown_tokens, conservative_bytes=args.conservative_mib << 20)
+            calibration = Calibration.load(args.calibration) if args.calibration else None
+            target = load_model(model_config)
+            index = (SuffixIndex.load(args.index_path) if args.index_path and "retrieval" in args.adaptive_strategies
+                     and not config.stochastic else None)
+            draft_adapter = None
+            if args.draft_model and "neural" in args.adaptive_strategies:
+                draft_path = Path(args.draft_model)
+                weight_bytes = (sum(path.stat().st_size for path in draft_path.glob("*.safetensors"))
+                                if draft_path.is_dir() else 0)
+                snapshot = hardware(target.device)
+                free = snapshot.free if snapshot.free is not None else snapshot.host_available
+                if not weight_bytes:
+                    print("specforge: adaptive neural unavailable without local safetensors", file=sys.stderr)
+                elif 2 * weight_bytes + policy.reserve_bytes > min(free, snapshot.host_available):
+                    print("specforge: adaptive neural excluded by draft weight admission", file=sys.stderr)
+                else:
+                    draft_adapter = load_model(ModelConfig(
+                        args.draft_model, args.draft_revision, str(target.device), args.dtype, args.offline
+                    ))
+            engine = AdaptiveEngine(target, draft=draft_adapter, index=index, policy=policy, calibration=calibration)
         elif args.cache_mode == "speculative":
             if not args.draft_model:
                 raise ValueError("speculative generation requires --draft-model")
@@ -140,13 +181,21 @@ def main() -> int:
             engine = SpeculativeEngine(target, draft_adapter, draft_length=args.draft_length)
         else:
             engine = AutoregressiveEngine(load_model(model_config))
+        result = None
         if args.stream:
             for event in engine.stream(args.prompt, config, chat_template=args.chat_template):
                 print(event.text_delta, end="", flush=True)
+                result = event.final
             print()
         else:
-            print(engine.generate(args.prompt, config, chat_template=args.chat_template).text)
-    except (ValueError, RuntimeError, OSError) as error:
+            result = engine.generate(args.prompt, config, chat_template=args.chat_template)
+            print(result.text)
+        if args.cache_mode == "adaptive" and args.controller_telemetry:
+            from dataclasses import asdict
+
+            print(json.dumps({"switches": result.switches, "fallbacks": result.fallbacks,
+                              "decisions": [asdict(item) for item in result.decisions]}), file=sys.stderr)
+    except (ValueError, RuntimeError, OSError, KeyError, TypeError) as error:
         parser.exit(2, f"specforge: {error}\n")
     return 0
 

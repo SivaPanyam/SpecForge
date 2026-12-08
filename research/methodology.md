@@ -33,3 +33,7 @@ Gate performance reporting on exact cached and Transformers greedy parity and on
 ## Phase 5 retrieval
 
 Keep the [REST paper](https://aclanthology.org/2024.naacl-long.88/) and the [branch-isolated reference](../docs/rest-decoding.md) distinct when reporting. Compare cached, neural, linear retrieval, tree reference and forced miss arms on the same token prefixes. Gate any performance interpretation on exact output parity for that arm and workload. Measure index build and load outside generation, and report paired latency ratios alongside hit, suffix length and accepted-token metrics. Document synthetic overlap controls and source partitions before evaluating external corpora. [Benchmark protocol](../docs/phase5-benchmarking.md) · [Provenance](../docs/retrieval-provenance.md)
+
+## Phase 6 policy evaluation
+
+Freeze a short/medium calibration set before evaluating the controller on held-out prompts. Compare the whole adaptive runtime, including policy polling and transitions, with fixed methods. Analyze TTFT and method selection alongside overall paired ratios. Keep the hard device limit in memory ablations. Explore broader budget strata and confidence intervals in Phase 7. [Calibration](../docs/controller-calibration.md) · [Phase 6 results](../docs/phase6-benchmarking.md#measured-results)

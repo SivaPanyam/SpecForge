@@ -39,3 +39,9 @@
 - Use one linear continuation for the optimized path and branch-local target forwards for the tree reference. The current public cache transaction interface handles crop and append. Flattened REST tree attention would also require ancestor masks, position reuse and physical cache compaction.
 - Route stochastic retrieval to the existing target sampler. Corpus frequencies rank deterministic proposals and do not enter a stochastic acceptance law.
 - Use small synthetic data for initial measurements. Retain source hashes and held-out exclusions in manifests and preserve the cached target as the primary timing denominator.
+
+## Phase 6 decisions
+
+- Keep the target cache, sampler configuration, target RNG and streaming decoder across method changes. Release method-specific draft state when leaving neural and price the cost of rebuilding it on entry.
+- Seed context/arm estimates from versioned measurements. Begin cached, require evidence, and apply controlled hysteresis. Keep exploration opt-in and the tree reference standalone.
+- Compare the default policy with a threshold ablation and a soft memory cap ablation. Preserve measured free-memory admission and reserve across both experiments.

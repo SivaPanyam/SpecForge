@@ -39,3 +39,7 @@ SpeculativeEngine scores one target block per round and applies exact conditiona
 ## Phase 5
 
 `SuffixIndex` owns a bounded CPU datastore and returns ranked token continuations and source offsets. `RetrievalEngine` consumes the same generation configuration and target cache transactions as the existing paths. Linear verification forwards one causal block. The trie reference scores branch-local blocks and replays the committed path. Stochastic requests enter the cached target-only path. [REST implementation](rest-decoding.md) · [Index format](retrieval-index.md)
+
+## Phase 6
+
+`AdaptiveEngine` owns one target cache across the cached, neural and linear retrieval paths. A request-local controller estimates time per committed token, admits strategies against current memory projections, and chooses at a committed boundary with hysteresis. The neural draft joins by constructing a separate cache for the current history. [Controller](adaptive-controller.md) · [Memory policy](hardware-policy.md)
