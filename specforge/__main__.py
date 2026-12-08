@@ -26,8 +26,11 @@ def main() -> int:
     generate = commands.add_parser("generate")
     model_options(generate)
     generate.add_argument("--max-new-tokens", type=int, default=32)
-    generate.add_argument("--cache-mode", choices=("uncached", "cached"), default="uncached")
+    generate.add_argument("--cache-mode", choices=("uncached", "cached", "speculative"), default="uncached")
     generate.add_argument("--stream", action="store_true")
+    generate.add_argument("--draft-model", help="Draft checkpoint for speculative generation")
+    generate.add_argument("--draft-revision", help="Pinned SHA for a remote or cached draft")
+    generate.add_argument("--draft-length", type=int, default=4)
     draft = commands.add_parser("draft", help="Inspect independent neural proposals")
     model_options(draft)
     draft.add_argument("--draft-length", type=int, default=4)
@@ -57,7 +60,18 @@ def main() -> int:
 
         config = GenerationConfig(**options, max_new_tokens=args.max_new_tokens,
                                   cache_mode=args.cache_mode, eos_token_ids=eos)
-        engine = AutoregressiveEngine(load_model(model_config))
+        if args.cache_mode == "speculative":
+            if not args.draft_model:
+                raise ValueError("speculative generation requires --draft-model")
+            from .speculative import SpeculativeEngine
+
+            target = load_model(model_config)
+            draft_adapter = load_model(ModelConfig(
+                args.draft_model, args.draft_revision, str(target.device), args.dtype, args.offline,
+            ))
+            engine = SpeculativeEngine(target, draft_adapter, draft_length=args.draft_length)
+        else:
+            engine = AutoregressiveEngine(load_model(model_config))
         if args.stream:
             for event in engine.stream(args.prompt, config, chat_template=args.chat_template):
                 print(event.text_delta, end="", flush=True)

@@ -31,3 +31,7 @@ Each cached request owns a DynamicCache plus a SpecForge cursor. Prefill forward
 ## Phase 3
 
 The DraftGenerator uses the shared autoregressive loop and sampler. It owns its request seed, proposal cache and vocabulary policy. A narrow internal sampling hook records each final normalized distribution after masking and transformations, alongside its selected mass. The compact inspection output exposes token and cursor metadata without serializing full vocabulary vectors. See [neural drafting](neural-drafting.md).
+
+## Phase 4
+
+SpeculativeEngine scores one target block per round and applies exact conditional verification before emitting any output. Each model uses a request-local transaction over DynamicCache. The accepted boundary survives; correction and bonus tokens remain pending where necessary. [Speculative interface](speculative-decoding.md) · [Cache transactions](cache-transactions.md)

@@ -13,7 +13,7 @@ from .model import ModelAdapter, ModelMetadata
 from .sampling import SamplingConfig, probabilities, random_generator, select_token
 
 Termination = Literal["eos", "max_new_tokens", "context_window"]
-CacheMode = Literal["uncached", "cached"]
+CacheMode = Literal["uncached", "cached", "speculative"]
 
 
 @dataclass(frozen=True)
@@ -29,8 +29,8 @@ class GenerationConfig(SamplingConfig):
             raise ValueError("max_new_tokens must be a nonnegative integer")
         if self.eos_token_ids is not None and any(type(i) is not int or i < 0 for i in self.eos_token_ids):
             raise ValueError("EOS IDs must be nonnegative integers")
-        if self.cache_mode not in ("uncached", "cached"):
-            raise ValueError("cache_mode must be uncached or cached")
+        if self.cache_mode not in ("uncached", "cached", "speculative"):
+            raise ValueError("cache_mode must be uncached, cached, or speculative")
 
 
 @dataclass(frozen=True)
@@ -113,6 +113,8 @@ class AutoregressiveEngine:
                 excluded_mask: torch.Tensor | None = None,
                 record_proposal: Callable[[torch.Tensor, torch.Tensor], None] | None = None,
                 reserve_bytes: int = 64 << 20) -> Iterator[StreamEvent]:
+        if config.cache_mode == "speculative":
+            raise ValueError("speculative mode requires SpeculativeEngine")
         adapter = self.model
         meta = adapter.metadata
         prompt_length = len(input_ids)

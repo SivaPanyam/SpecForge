@@ -13,14 +13,20 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phases 0–3 are complete and published. Phase 4 is next. See [project state](PROJECT_STATE.md) for the validation record.
+Phases 0–4 are complete. Phase 5 is next. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
 The verified Phase 2 checkpoint established cached target parity. Phase 3 then validated the pinned draft, tokenizer compatibility, conditional proposal probabilities, and dual-model memory. See [Phase 3 results](PROJECT_STATE.md#phase-3--neural-drafting).
 
-## Phase 4 prerequisites
+## Phase 4 starting prerequisites
 
 - Carry the matched vocabulary mask and captured conditional q vectors into the same-prefix target comparison.
 - Define how target and draft cache cursors advance or roll back at every acceptance, rejection, EOS and context-boundary outcome.
 - Validate exact rejection and residual correction with deterministic distribution fixtures before comparing timings with the cached target baseline.
+
+## Phase 5 objectives
+
+- Implement a reproducible token suffix index and report its provenance, leakage controls, memory and lookup latency.
+- Propose bounded continuations from retrieval and validate direct target matching and cache synchronization under the same greedy and stochastic semantics.
+- Compare REST and cached target-only decoding with exact token or distribution checks and matched workloads, including retrieval and verification overhead.

@@ -2,7 +2,7 @@
 
 Hardware-Aware Adaptive Speculative Decoding for Resource-Constrained Language Models.
 
-SpecForge studies neural and retrieval-based speculation on local hardware. The batch-one engine supports request-local KV caching and independent neural drafting. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
+SpecForge studies neural and retrieval-based speculation on local hardware. The batch-one engine supports request-local KV caching, independent neural drafting, and exact fixed-length speculative decoding. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
 
 ## Isolated CPU setup
 
@@ -35,4 +35,8 @@ Use `python -m specforge draft --help` for the draft inspection CLI. See [propos
 
 ## Project updates
 
-Phases 0–3 are complete. Use [project state](PROJECT_STATE.md) for validation and [the roadmap](ROADMAP.md#phase-4-prerequisites) for the next phase. Completed changes include a documentation review and a verified GitHub push under the [engineering rules](AGENTS.md#documentation-and-publishing).
+Phases 0–4 are complete. Use [project state](PROJECT_STATE.md) for validation and [the roadmap](ROADMAP.md#phase-5-objectives) for the next phase. Completed changes include a documentation review and a verified GitHub push under the [engineering rules](AGENTS.md#documentation-and-publishing).
+
+## Speculative generation
+
+Use `--cache-mode speculative` with `--draft-model` and a fixed `--draft-length` of 1, 2, 4, or 8. See [offline usage](docs/speculative-decoding.md) and [benchmark reproduction](docs/phase4-benchmarking.md).

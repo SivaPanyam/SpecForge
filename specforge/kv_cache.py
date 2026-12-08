@@ -1,6 +1,7 @@
 """Request-owned full-attention KV state backed by Transformers DynamicCache."""
 
 from dataclasses import dataclass
+from typing import Sequence
 
 import psutil
 import torch
@@ -55,6 +56,7 @@ class RequestCache:
         if getattr(config, "sliding_window", None) and getattr(config, "use_sliding_window", True):
             raise ValueError("cached generation requires full-attention layers")
         self.storage: DynamicCache | None = DynamicCache()
+        self._in_transaction = False
 
     def __enter__(self) -> "RequestCache":
         return self
@@ -73,14 +75,23 @@ class RequestCache:
 
     def forward(self, ids: Tensor, attention_mask: Tensor) -> Tensor:
         storage = self.storage
-        if storage is None:
-            raise RuntimeError("cache is closed")
+        if storage is None or self._in_transaction:
+            raise RuntimeError("cache is closed or in a transaction")
         start = self.position.resident
         end = self.position.committed
         expected = end if start == 0 else 1
         if (self.position.pending != expected or expected < 1 or end > self.context
                 or ids.shape != (1, expected) or attention_mask.shape != (1, end)):
             raise RuntimeError("cache input does not match the pending prefix or context")
+        logits = self._score(ids, attention_mask, start)
+        self.position = CachePosition(end, end)
+        return logits[-1]
+
+    def _score(self, ids: Tensor, attention_mask: Tensor, start: int) -> Tensor:
+        storage = self.storage
+        if storage is None:
+            raise RuntimeError("cache is closed")
+        end = start + ids.shape[1]
         absolute = torch.arange(start, end, device=ids.device).unsqueeze(0)
         output = self.model(
             input_ids=ids, attention_mask=attention_mask, position_ids=absolute,
@@ -90,10 +101,68 @@ class RequestCache:
             raise RuntimeError("model did not update the request-owned DynamicCache")
         if any(storage.get_seq_length(layer) != end for layer in range(self.layer_count)):
             raise RuntimeError("cache layer length diverged from the forwarded prefix")
-        self.position = CachePosition(end, end)
-        return output.logits[0, -1]
+        return output.logits[0]
 
     def commit_token(self) -> None:
-        if self.storage is None or self.position.pending or self.position.committed >= self.context:
+        if (self.storage is None or self._in_transaction or self.position.pending
+                or self.position.committed >= self.context):
             raise RuntimeError("cannot commit a token at the current cache position")
         self.position = CachePosition(self.position.committed + 1, self.position.resident)
+
+    def transaction(self) -> "CacheTransaction":
+        return CacheTransaction(self)
+
+
+class CacheTransaction:
+    """Use DynamicCache.crop to publish an accepted prefix or restore the boundary."""
+
+    def __init__(self, cache: RequestCache):
+        self.cache = cache
+        self.mark = cache.position
+        self.resident = self.mark.resident
+        self._active = False
+        self._committed = False
+
+    def __enter__(self) -> "CacheTransaction":
+        if self.cache.storage is None or self.cache._in_transaction or self.cache.position != self.mark:
+            raise RuntimeError("cache transaction requires the original open boundary")
+        self.cache._in_transaction = self._active = True
+        return self
+
+    def append(self, tokens: Sequence[int]) -> Tensor:
+        end = self.resident + len(tokens)
+        if not self._active or self._committed or not tokens or end > self.cache.context:
+            raise RuntimeError("invalid provisional cache append")
+        ids = torch.tensor([tuple(tokens)], dtype=torch.long, device=self.cache.model.device)
+        mask = torch.ones((1, end), dtype=torch.long, device=ids.device)
+        logits = self.cache._score(ids, mask, self.resident)
+        self.resident = end
+        return logits
+
+    def _crop(self, length: int) -> None:
+        storage = self.cache.storage
+        if storage is None:
+            raise RuntimeError("cache is closed")
+        storage.crop(length)
+        if any(storage.get_seq_length(layer) != length for layer in range(self.cache.layer_count)):
+            raise RuntimeError("cache rollback did not restore the intended layer lengths")
+
+    def commit(self, committed: int, resident: int) -> None:
+        if (not self._active or self._committed or not self.mark.resident <= resident <= self.resident
+                or not max(resident, self.mark.committed) <= committed <= self.cache.context):
+            raise RuntimeError("invalid committed cache boundary")
+        if resident < self.resident:
+            self._crop(resident)
+        self.cache.position = CachePosition(committed, resident)
+        self._committed = True
+
+    def __exit__(self, exc_type: type | None, *_exception: object) -> None:
+        try:
+            if exc_type is not None or not self._committed:
+                self._crop(self.mark.resident)
+                self.cache.position = self.mark
+        except Exception:
+            self.cache.close()
+            raise
+        finally:
+            self.cache._in_transaction = self._active = False

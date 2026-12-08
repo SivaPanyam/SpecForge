@@ -1,6 +1,6 @@
 # Project state
 
-Phases 0–3 are complete and published on GitHub. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phases 0–4 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot
 
@@ -188,10 +188,45 @@ Raw local measurements are results/phase3-cpu.json and results/phase3-cuda.json.
 - Artifact and environment: pinned Hub tree metadata lookup, approved curl checkpoint download and Get-FileHash, plus `nvidia-smi`. Dependency definitions and global installations remain unchanged.
 - Phase 3: offline `python -m unittest discover -s tests -v`, then `python -m benchmarks.phase3_draft` on CPU and CUDA sequentially, raw JSON audit, `git diff --check` and `git diff --cached --quiet`. Reproduction commands are in [environment](docs/environment.md#phase-3-neural-draft-validation).
 
-Phase 3 passed all acceptance gates. Phase 4 prerequisites are paired vocabulary/mask reuse, retained conditional q, cache synchronization semantics and exact verification/residual correctness fixtures. See [roadmap](ROADMAP.md#phase-4-prerequisites).
+Phase 3 passed all acceptance gates. Phase 4 prerequisites are paired vocabulary/mask reuse, retained conditional q, cache synchronization semantics and exact verification/residual correctness fixtures. See [roadmap](ROADMAP.md#phase-4-starting-prerequisites).
 
 Final checks also exercised the real offline CUDA draft CLI. The prompt “The future of AI is” proposed [441, 2408, 2437, 30], decoded to “ not yet clear.”, and reported four forwards with one pending token. Both isolated dependency checks passed for 41 packages each using the existing workspace uv cache.
 
 ## Documentation maintenance
 
 Completed changes include a review of tracked Markdown and a verified push to GitHub. See [documentation and publishing](AGENTS.md#documentation-and-publishing).
+
+## Phase 4 · exact neural speculation
+
+The existing 37 tests passed again before implementation. The local phase-3 tag points to the published implementation commit `8576532a97f8ac62df8251385fd911c8bb3c4651`. Phase 3 passed its Windows and Ubuntu GitHub jobs. Phase 4 reuses the same pinned, checksum-verified model artifacts and isolated environments.
+
+Added a separate speculative generation mode over the existing sampling law and full-attention cache. Each round has an independently seeded draft stream, one aligned target scoring block, and separate target/draft cache transactions. Target verification can retain an accepted prefix, emit one residual correction or target bonus, then recover both pending-token cursors. Only committed IDs enter the stream. See [speculative decoding](docs/speculative-decoding.md), [verification math](docs/verification-math.md), and [cache transactions](docs/cache-transactions.md).
+
+All 50 offline tests passed, including all 37 prior tests. Scripted coverage checks first, middle and final rejection, exact residual and bonus handling, EOS/budget edges, alignment against full-prefix scoring, rollback, cancellation, and failures after cache writes. The finite-vocabulary test drew 2,500 sequences for each of three conditional models, with a predeclared maximum-bin tolerance of 0.04. Maximum absolute deviations were 0.0132 for identical laws, 0.0116 for partial overlap and 0.0150 for strongly differing laws.
+
+### Commands
+
+- `git status --short --branch`, `git log -4 --oneline`, and `git tag phase-3 8576532` verified and checkpointed the starting state.
+- `.venv-phase1\Scripts\python.exe -m unittest discover -s tests -v` ran the regression and expanded suites with offline Hub flags.
+- `python -m benchmarks.phase4_speculative` ran the pinned CPU validation followed by the CUDA validation and timed sweep. See [exact commands and measurement definitions](docs/phase4-benchmarking.md).
+
+### Real-model validation and timing
+
+All four greedy prompts per device matched cached target-only and Transformers generation exactly. CPU BF16 used 1-, 13-, 24- and 128-token prompts; CUDA FP16 also covered 512 tokens in place of 128. Each device passed a six-token stochastic smoke test, repeatability and stream reconstruction. The independently rescored distributions differed by at most 0.023151 on CPU and 0.000812 on CUDA in the two checked positions. Both were below the predeclared 0.03 alignment threshold. The first p distribution matched exactly on both devices. The residual normalized to 1.0 at every checked position with positive mass. The verifier preserves the computed aligned target law within finite precision; greedy parity and model-level numeric differences were checked separately.
+
+CUDA used the RTX 2050, driver 610.88, Torch 2.11.0+cu128 and Transformers 5.6.2 SDPA. Both weights stayed resident for the comparison. Free CUDA memory was 3.23 GiB before loading and 2.26 GiB after loading. The measured loads took 2.70 s (target) and 0.93 s (draft) on CUDA. CPU loads took 1.31 s and 0.45 s. Every one of the 84 timed pairs generated the full 12-token budget, and the raw audit confirmed both committed cursors matched after every round.
+
+| Draft length | Cached target tokens/s | Speculative tokens/s | Median paired ratio [range] | Accepted / proposed | Verification s/request | Draft s/request | Peak allocated MiB |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 9.95 | 7.44 | 0.825× [0.590, 1.436] | 81.1% | 0.715 | 0.649 | 1,050.0 |
+| 2 | 8.70 | 5.82 | 0.711× [0.386, 1.205] | 68.1% | 0.605 | 1.118 | 1,050.0 |
+| 4 | 8.08 | 4.62 | 0.708× [0.322, 1.031] | 58.2% | 0.497 | 1.621 | 1,050.0 |
+| 8 | 6.30 | 2.84 | 0.542× [0.227, 1.034] | 41.2% | 0.438 | 2.733 | 1,050.0 |
+
+These are per-method medians and medians of within-pair ratios. Each length has 21 measured pairs over seven prompts, with one warmup pair per prompt. The draft-time column excludes the separately recorded draft prefill. At length eight, target calls fell from 12 to a median of five, including prefill. Draft calls reached a median of 19, including prefill. Median cache synchronization was 2.04 ms per request and decision time 55.6 ms, compared with 2.73 s drafting. Median target block time at this length was 146 ms per round, while draft work took 728 ms per round. Declining accepted fraction and increasing serial draft work outweighed saved target calls. Length one had the best paired median in this experiment. Target-to-speculative median first-token latency rose from 115 to 315 ms at length one and from 168 to 1,569 ms at length eight. Peak reserved memory was 1,144 MiB and peak host process working set was about 2.41 GiB.
+
+Raw artifacts are results/phase4-cpu.json and results/phase4-cuda.json. The separate hardware summary is results/phase4-cuda-summary.json. This paired comparison covers one GPU, one model pair, fixed lookahead and a short, EOS-disabled timing budget. See [measurement protocol](docs/phase4-benchmarking.md).
+
+### Phase 4 acceptance
+
+All acceptance gates passed. The offline suite has 50 passing tests, and the pinned CPU and CUDA real-model checks passed. The 28 CUDA cases produced 84 measured pairs, with each method generating the same number of tokens in each pair. The fixed-length speculative path was slower at the median for every tested length. The Phase 4 result is a validated correctness baseline and an observed negative performance result on this hardware.

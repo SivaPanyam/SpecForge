@@ -19,3 +19,5 @@ Use a local checkpoint for offline inspection.
 ```
 
 Add --sample, --seed, --top-k and --top-p for categorical proposals. See [reproduction commands](environment.md#phase-3-neural-draft-validation) and [measured results](../PROJECT_STATE.md).
+
+The Phase 3 proposal inspection API still uses a fresh cache for each call. [Phase 4 generation](speculative-decoding.md) maintains a separate draft cache for the lifetime of a speculative request and rolls it back to the accepted prefix each round.

@@ -76,3 +76,7 @@ $d = 'models/tokenizers/SmolLM2-135M'
 ```
 
 Choose fresh output names for each replay. CUDA trial records include process working set, free device memory, allocated and reserved memory, and peak allocator values. The peak above loaded weights is a combined bound that also includes KV tensors, sampling tensors and allocator temporaries. It does not isolate activation tensors. The held-target probe records actual cache payload for both models and performs an independent draft request with the target cache resident.
+
+## Phase 4 exact speculation
+
+Use the existing pinned SmolLM2 local checkpoints with the locked CPU BF16 and CUDA FP16 environments. The Phase 4 harness validates the stored SHA-256 hashes before loading and enforces the memory reserve. See [validation and profiling commands](phase4-benchmarking.md).

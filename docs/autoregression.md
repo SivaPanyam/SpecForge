@@ -24,3 +24,7 @@ See [setup and example commands](../README.md) and [environment notes](environme
 ## Phase 2 interface
 
 Use `GenerationConfig(cache_mode="cached")` or CLI `--cache-mode cached` for the KV path. Default mode is uncached. Sampling and text emission are shared. Exact token workloads can call `generate_ids` or `stream_ids` to bypass tokenization and special-token insertion. Cache mode, the forward trace, and the final cursor are returned with the existing generation metadata. With profile=True, the result exposes completed-forward prefill/decode durations and observed final KV tensor payload. First-token and total wall-clock timings also include request setup and sampling; text requests include tokenization. Individual forward durations are null without profiling, and decode duration is null when no post-prefill forward occurs. [Cache lifecycle](kv-cache.md)
+
+## Phase 4 integration
+
+Use the speculative mode through `SpeculativeEngine` or the CLI. It scores fixed draft blocks and emits only verified tokens through the same event contract. The result adds per-round accepted/committed counts, correction and bonus IDs, timings, and both final cache positions. The target forward trace includes the initial prefill and each scoring block. See [speculative mode](speculative-decoding.md).

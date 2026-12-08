@@ -26,3 +26,9 @@
 - Keep proposal vectors on the draft device and reuse the production sampler. Compact inspection and benchmark output contains selected masses only.
 - Validate independently loaded model outputs and tokenizer signatures before pairing. Mask invalid sampling rows consistently in the paired benchmark.
 - Reuse fresh request-owned caches for proposed prefixes. Expose final cursor and position metadata for future synchronization.
+
+## Phase 4
+
+- Use fixed lookahead at the round boundary for stochastic requests. Draw draft tokens independently from target verification and correction RNG.
+- Align each target law with the pre-token draft law and use FP64 for rejection arithmetic after the shared sampling transformations.
+- Use public DynamicCache.crop for rejected suffixes. Publish the accepted cursors only after both transactions succeed.

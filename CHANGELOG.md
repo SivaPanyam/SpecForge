@@ -37,3 +37,10 @@
 
 - Record the Markdown review, validation, and verified GitHub push as part of completing each change or phase.
 - Reconcile the published Phase 3 status with its successful GitHub Actions run and update the roadmap for Phase 4.
+
+## Phase 4
+
+- Added exact fixed-length neural speculation with greedy matching, stochastic ratio tests, positive-residual correction, and target bonus sampling.
+- Added target and draft transactions over public DynamicCache cropping, pending-token synchronization, verified streaming, and cooperative cancellation.
+- Passed 50 offline tests, including 7,500 enumerated-law trials, plus pinned CPU/CUDA greedy parity and real stochastic smoke tests.
+- Completed 84 paired CUDA measurements. Median performance was slower than cached target-only decoding for all four tested draft lengths. Phase 4 is complete.
