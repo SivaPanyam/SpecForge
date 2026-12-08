@@ -13,16 +13,11 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phase 0 was accepted. Phase 1's offline core, pretrained CPU/GPU runs, and CUDA runtime are recorded as separate gates in [project state](PROJECT_STATE.md). Phase 2 begins only after review. It adds cache state and cache positions, establishes cached/uncached token parity, and measures synchronized prefill/decode timing and memory on matched workloads.
-
-Phase 1 was accepted and checkpointed locally. Phase 2 is tracked in [project state](PROJECT_STATE.md), including the correctness checks and profiling results.
+Phases 0–3 are complete and published. Phase 4 is next. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
-- Preserve the uncached and cached target baselines and the tested pending-token and position semantics.
-- Verify draft checkpoint provenance, tokenizer vocabulary, BOS/EOS and other special IDs against the pinned target. Check RAM and VRAM headroom for both weights and their separate KV states before loading both models.
-- Build and validate independent draft generation with request-owned state and proposal IDs plus the exact sampling law needed by Phase 4. Measure draft latency, target latency and memory before attempting verification.
-- Keep exact speculative acceptance, target-side verification and rollback for Phase 4.
+The verified Phase 2 checkpoint established cached target parity. Phase 3 then validated the pinned draft, tokenizer compatibility, conditional proposal probabilities, and dual-model memory. See [Phase 3 results](PROJECT_STATE.md#phase-3--neural-drafting).
 
 ## Phase 4 prerequisites
 

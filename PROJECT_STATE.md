@@ -1,6 +1,6 @@
 # Project state
 
-Phase 2 was checkpointed locally and Phase 3 adds independent neural drafting. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phases 0–3 are complete and published on GitHub. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot
 
@@ -23,7 +23,7 @@ Native Windows 26H2 build 26300 x64. Intel Core i5-12450H with 12 logical proces
 3. Implement streaming from the same token loop and verify token parity with collected generation. Cover empty input policy, zero budget, stopping and invalid settings.
 4. Compare greedy output with a reference Transformers path under matched settings and validate sampling and RNG behavior. Record tested commands and update the state and changelog. Defer caching and GPU profiling to Phase 2.
 
-Resolve CUDA wheel compatibility before GPU measurements and assess available CPU RAM before pretrained model loading. For the first pretrained smoke run use the SmolLM2 target alone and pin its revision. CI is configured for GitHub Actions and still needs a remote run.
+Resolve CUDA wheel compatibility before GPU measurements and assess available CPU RAM before pretrained model loading. For the first pretrained smoke run use the SmolLM2 target alone and pin its revision. The first GitHub Actions run was pending at this Phase 0 checkpoint.
 
 ## Initialization checks
 
@@ -143,7 +143,7 @@ Final checks: both `uv pip check --python` invocations passed for 41 packages ea
 
 ## Phase 3 · neural drafting
 
-Phase 2 was revalidated with all 30 offline tests and checkpointed at local tag `phase-2`, commit `b0e690256970e257162c0d03eb6ab9d7f8ae81e6`. The commit contains only reviewed Phase 2 source and documentation. Phase 1 commit b9b3ecc passed published CI on Windows and Ubuntu. Phase 3 validation ran locally.
+Phase 2 was revalidated with all 30 offline tests and checkpointed at local tag `phase-2`, commit `b0e690256970e257162c0d03eb6ab9d7f8ae81e6`. The commit contains only reviewed Phase 2 source and documentation. Phase 1 commit b9b3ecc passed published CI on Windows and Ubuntu. Phase 3 hardware validation ran locally. The published Phase 3 commit [8576532](https://github.com/SivaPanyam/SpecForge/commit/8576532a97f8ac62df8251385fd911c8bb3c4651) passed the [Offline inference workflow](https://github.com/SivaPanyam/SpecForge/actions/runs/48029859727).
 
 The approved 269,060,552-byte draft checkpoint matched the pinned SHA-256. Both independently loaded models reported 49,152 actual output dimensions and 49,152 shared tokenizer IDs. Fast-tokenizer normalization, mapping and special-token policies matched. Both contexts were 8,192 tokens, BOS/EOS were ID 0, and no PAD or output IDs needed masking for this pair. The engine applies the same shared mask when a pair does require one. See [proposal interface and invariants](docs/neural-drafting.md).
 
@@ -191,3 +191,7 @@ Raw local measurements are results/phase3-cpu.json and results/phase3-cuda.json.
 Phase 3 passed all acceptance gates. Phase 4 prerequisites are paired vocabulary/mask reuse, retained conditional q, cache synchronization semantics and exact verification/residual correctness fixtures. See [roadmap](ROADMAP.md#phase-4-prerequisites).
 
 Final checks also exercised the real offline CUDA draft CLI. The prompt “The future of AI is” proposed [441, 2408, 2437, 30], decoded to “ not yet clear.”, and reported four forwards with one pending token. Both isolated dependency checks passed for 41 packages each using the existing workspace uv cache.
+
+## Documentation maintenance
+
+Completed changes include a review of tracked Markdown and a verified push to GitHub. See [documentation and publishing](AGENTS.md#documentation-and-publishing).

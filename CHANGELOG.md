@@ -32,3 +32,8 @@
 - Added draft-only generation and compact CLI inspection. Probability capture records the exact masked and transformed sampling law and its selected mass, retaining full vectors on the draft device.
 - Added independent model compatibility checks, request isolation and full conditional replay tests. The combined offline suite passed 37 of 37.
 - Verified the pinned 135M draft on CPU BF16 and CUDA FP16, with both checkpoints co-resident on CUDA. Completed 84 measured pairs. The overall draft/target step-cost median was 0.971× with substantial variability. Phase 3 is complete.
+
+## Documentation workflow
+
+- Record the Markdown review, validation, and verified GitHub push as part of completing each change or phase.
+- Reconcile the published Phase 3 status with its successful GitHub Actions run and update the roadmap for Phase 4.

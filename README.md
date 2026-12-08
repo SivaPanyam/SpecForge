@@ -19,7 +19,7 @@ The lock selects official CPU PyTorch wheels. See [environment](docs/environment
 
 ## Generate
 
-Download checkpoint weights only after estimating size and checking available resources. The pinned target below uses about 724 MB of weights. The draft weights are unnecessary for uncached generation.
+Download checkpoint weights only after estimating size and checking available resources. The pinned target below uses about 724 MB of weights. The target handles both cached and uncached generation. The draft checkpoint powers the separate draft inspection command.
 
 ```powershell
 uv run --no-sync python -m specforge generate --model HuggingFaceTB/SmolLM2-360M --revision f8027fd0eaeea54caa13c31d31b9fdc459c38b49 --prompt "Speculative decoding accelerates" --device auto --max-new-tokens 16 --cache-mode cached --stream
@@ -32,3 +32,7 @@ The default cache mode is uncached. Select `--cache-mode cached` to reuse KV sta
 ## Inspect draft proposals
 
 Use `python -m specforge draft --help` for the draft inspection CLI. See [proposal semantics and an offline example](docs/neural-drafting.md) and [paired benchmark commands](docs/environment.md#phase-3-neural-draft-validation).
+
+## Project updates
+
+Phases 0–3 are complete. Use [project state](PROJECT_STATE.md) for validation and [the roadmap](ROADMAP.md#phase-4-prerequisites) for the next phase. Completed changes include a documentation review and a verified GitHub push under the [engineering rules](AGENTS.md#documentation-and-publishing).
