@@ -17,3 +17,11 @@
 - Verified all 18 offline tests, including exact greedy token parity, stable sampling and split UTF-8 stream reconstruction. Inspected the two pinned SmolLM2 tokenizers and verified equivalent vocabularies, special IDs and round trips.
 - The pinned target passed greedy, streaming, and seeded sampling checks on CPU BF16. Saved the three uncached smoke measurements as local machine-readable output.
 - Installed and verified official CUDA PyTorch 2.11.0+cu128 in a separate environment. The RTX 2050 passed FP32, FP16 and BF16 tensor tests. The pinned target passed its uncached CUDA FP16 smoke checks at all three budgets. Phase 1 is complete.
+
+## 2026-12-08 · Phase 2
+
+- Added selectable uncached and request-local KV paths over the same sampler and stream. The cached path prefills once, forwards one pending token at a time, checks layer lengths and releases ownership on termination or cancellation.
+- Added cursor and forward metadata, exact-ID workloads, optional synchronized profiling, cache payload estimation, and resource checks.
+- Added paired exploratory profiling with a separate raw trial log and summary, plus explicit failure and parity diagnostics.
+- Rechecked the published Phase 1 CI and tagged its checkpoint locally. All 30 offline tests passed. The pinned SmolLM2-360M passed real cached/uncached/Transformers greedy parity, streaming parity and same-seed repeatability on CPU BF16 and CUDA FP16.
+- Completed all 20 CUDA profiling cases with three warmup pairs and five measured pairs per case. Exact parity and cache payload checks passed across all 200 measured runs. Recorded both latency gains and regressions. Phase 2 is complete.

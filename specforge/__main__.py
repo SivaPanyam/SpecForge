@@ -18,6 +18,7 @@ def main() -> int:
     generate.add_argument("--seed", type=int)
     generate.add_argument("--eos-token-id", type=int, action="append", help="Override model EOS IDs (repeatable)")
     generate.add_argument("--sample", action="store_true", help="Use categorical sampling")
+    generate.add_argument("--cache-mode", choices=("uncached", "cached"), default="uncached")
     generate.add_argument("--stream", action="store_true")
     generate.add_argument("--offline", action="store_true")
     generate.add_argument("--chat-template", action="store_true")
@@ -31,7 +32,7 @@ def main() -> int:
     try:
         config = GenerationConfig(
             do_sample=args.sample, temperature=args.temperature, top_k=args.top_k, top_p=args.top_p,
-            seed=args.seed, max_new_tokens=args.max_new_tokens,
+            seed=args.seed, max_new_tokens=args.max_new_tokens, cache_mode=args.cache_mode,
             eos_token_ids=None if args.eos_token_id is None else tuple(args.eos_token_id),
         )
         engine = AutoregressiveEngine(load_model(ModelConfig(args.model, args.revision, args.device, args.dtype, args.offline)))

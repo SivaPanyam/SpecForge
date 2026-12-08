@@ -1,8 +1,8 @@
 # Project state
 
-Phase 0 only. Git initialized on main. The package scaffold, configuration, local venv and research design are in place. There is no decoding engine, cache implementation, API, dashboard or performance data yet. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phase 1 was published and accepted. Phase 2 adds cached decoding and matched profiling. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
-## Verified environment
+## Phase 0 environment snapshot
 
 Native Windows 26H2 build 26300 x64. Intel Core i5-12450H with 12 logical processors and AVX2, 15.71 GiB visible RAM (1.82 GiB free at inspection), and 70.0 GiB free disk. RTX 2050 with 4 GiB and driver 610.88. Driver CUDA and nvcc both report 13.3. Python 3.12.10, PyTorch 2.11.0+cpu, Transformers 5.6.2 and tokenizers 0.22.2. The CPU torch wheel cannot use CUDA. WSL2 is unverified after access denial. No CUDA wheel, quantization package, corpus or checkpoint weights were downloaded.
 
@@ -101,3 +101,42 @@ Phase 1 is complete. The preliminary results use different CPU and CUDA precisio
 2. Manage request-local KV tensors, attention masks and absolute positions; validate cache lengths and context boundaries.
 3. Demonstrate cached and uncached greedy parity in offline and pinned-model tests on matched device and dtype, including streaming, EOS and token budgets.
 4. Instrument synchronized prefill/decode timing and GPU memory, report forward-pass counts, and compare cached and uncached results across matched context lengths. Add resource guards based on measured memory.
+
+## Phase 2 · KV-cache and profiling
+
+The local `phase-1` checkpoint is `b9b3eccc9bf224be50f5fa8716251e91043e00ad`, identical to the accepted published commit at checkpoint creation. The staged set was empty and model files, environments and generated records were excluded. The 18 Phase 1 offline tests passed unchanged before implementation. The published Phase 1 [Offline inference run 48019821870](https://github.com/SivaPanyam/SpecForge/actions/runs/48019821870) passed. The Phase 1 raw CPU/CUDA records and target revision were verified in place, including the previous 32-token CUDA result of 5.53 tokens/s. Concurrent downloads and single observations make those historical timings unsuitable for Phase 2 ratios.
+
+The CUDA probe again reported RTX 2050 capability 8.6, PyTorch 2.11.0+cu128, CUDA runtime 12.8 and successful native FP32/FP16/BF16 matrix multiplication. Phase 2 uses the existing dependency lock and target snapshot. The model adapter and sampler remain common to both paths. See [cache lifecycle](docs/kv-cache.md), [generation interface](docs/autoregression.md), and [profiling protocol](research/methodology.md#phase-2-paired-cache-profiling).
+
+The first reference attempt supplied a legacy Transformers keyword unsupported by 5.6.2. It was replaced by passing the matched generation configuration directly, and the tiny harness now bounds sampling top-k to the fixture vocabulary size. First-attempt errors are retained in results/phase2-*-reference-first-attempt.json.
+
+The expanded offline suite passed 30 of 30 tests, including the unchanged 18 Phase 1 tests. Real SmolLM2-360M cached and uncached output IDs matched the pinned Transformers reference on CPU BF16 and CUDA FP16 for the four-token compatibility workload. Streaming reconstructions and same-method seeded samples also matched. CPU verification, CUDA verification and the CUDA sweep were run sequentially. Cache-mode CLI behavior passed against a local saved tiny fixture.
+
+### Phase 2 command record
+
+- Revalidation and checkpoint: `git status --short --branch`, `git diff --cached --name-only`, `git ls-tree -r --name-only HEAD`, `git tag phase-1 b9b3ecc`, `git rev-parse phase-1`, and GitHub Actions run lookup.
+- Tests and runtime: `.venv-phase1\Scripts\python.exe -m unittest discover -s tests -v` with offline Hub flags, and `.venv-cuda\Scripts\python.exe scripts\probe_cuda.py`.
+- Real models and profiling: `python -m benchmarks.phase2_profile --target models/tokenizers/SmolLM2-360M --device cpu --dtype bfloat16 --validate-only --output results/phase2-cpu-validation.json`; then the CUDA environment ran the same module with `--device cuda --dtype float16 --output results/phase2-cuda-grid.json` and the default grid/order settings.
+
+### Phase 2 profiling evidence
+
+The full 20-cell CUDA FP16 grid completed on the RTX 2050 (driver 610.88, capability 8.6) with Transformers 5.6.2 SDPA and PyTorch 2.11.0+cu128. Each cell used three warmup pairs and five measured pairs, giving 100 measured pairs (200 measured runs). The audit found exact generated IDs in every pair, correct forward sizes, no failed or unsupported cases, and exact agreement between the observed cache tensor payload and the formula in every cached run. The separate CPU and CUDA reference checks both yielded token IDs [216, 33, 32, 32]. Load time after checkpoint verification was 1.61 s on CPU and 3.05 s on CUDA. The loaded two-byte model parameter payload was 723,642,240 bytes.
+
+| Prompt:output | Median total, uncached / cached (s) | Median prefill (ms) | Median decode (s) | Median tokens/s | Positions, uncached / cached | Paired median ratio [range] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8:64 | 12.616 / 12.978 | 216 / 219 | 12.288 / 12.655 | 5.07 / 4.93 | 2,528 / 71 | 0.972× [0.868, 1.131] |
+| 128:16 | 2.930 / 3.314 | 167 / 176 | 2.670 / 3.150 | 5.46 / 4.83 | 2,168 / 143 | 0.824× [0.656, 1.115] |
+| 256:16 | 2.957 / 2.943 | 145 / 213 | 2.697 / 2.706 | 5.41 / 5.44 | 4,216 / 271 | 1.132× [0.822, 1.337] |
+| 512:64 | 13.567 / 12.062 | 319 / 189 | 13.308 / 11.786 | 4.72 / 5.31 | 34,784 / 575 | 0.968× [0.895, 1.345] |
+
+Each within-row pair of metrics is uncached then cached. The median of within-pair time ratios can differ from the ratio of independently computed medians, as in 512:64. Cached median paired ratios were above one in 15 of 20 cells and ranged from 0.824× to 1.132×. At 128:16 the median decode grew by about 0.48 s while prefill grew by about 0.01 s. The ratio range crossed one, and the same 16 target forwards were required in both modes. The profiling separates the affected stage, while the contribution of allocator, launch and attention costs remains undetermined.
+
+At 512:64, both modes used 64 forwards. First-token medians were 0.323 s uncached and 0.191 s cached. Peak GPU allocation was 773.3 MiB uncached and 781.1 MiB cached across the sweep. Peak reserved memory was 1,096 MiB in both modes. Peak host process working set was 2,406 MiB during CUDA profiling. Before loading the CUDA target, the probe measured 2.73 GiB of available host RAM and 3.23 GiB free VRAM. Final cached payload at 512:64 occupied 23,552,000 bytes across 575 positions.
+
+Raw trials are at results/phase2-cuda-grid.json, the per-cell summary at results/phase2-cuda-grid-summary.json, and CPU correctness evidence at results/phase2-cpu-validation.json. The results cover one model, device, prompt source, attention backend, precision and synchronized profiling session.
+
+### Phase 2 acceptance and Git status
+
+All Phase 2 gates passed: 30 offline tests, three-way greedy parity, incremental cached traces and pending/position invariants, request isolation and cleanup, streaming/EOS/context behavior, real-model CPU BF16 and GPU FP16 inference, resource and forward instrumentation, the repeated CUDA grid, CLI selection, and persistent documentation. Phase 2 is local and uncommitted. The published Phase 1 CI result remains the checkpoint evidence. See [Phase 3 prerequisites](ROADMAP.md#phase-3-prerequisites).
+
+Final checks: both `uv pip check --python` invocations passed for 41 packages each using the workspace cache, after the sandbox default cache denied writes. CLI help exposed both cache modes, the benchmark JSON audit passed, and git diff --check and git diff --cached --quiet succeeded.

@@ -23,3 +23,7 @@ Start the controller with a cached autoregressive safe mode and fixed-length cho
 ## Phase 1 implementation
 
 The implemented path consists of ModelConfig and ModelAdapter (device placement, tokenizer and forward), SamplingConfig and probabilities (pure request law construction), and AutoregressiveEngine (shared stream and collected generation). The CLI calls the same engine. All model forwards receive the complete prefix and an unpadded attention mask with caching disabled. See [engine semantics](autoregression.md).
+
+## Phase 2 implementation
+
+Each cached request owns a DynamicCache plus a SpecForge cursor. Prefill forwards all input tokens once and samples from its final logits. Subsequent calls forward just the pending emitted ID with its absolute position and an attention mask spanning the resident and current tokens. Cached and uncached modes reuse the same sampling and streaming logic. [Cache invariants and lifecycle](kv-cache.md)

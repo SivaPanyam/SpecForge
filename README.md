@@ -2,7 +2,7 @@
 
 Hardware-Aware Adaptive Speculative Decoding for Resource-Constrained Language Models.
 
-SpecForge studies neural and retrieval-based speculation on local hardware. Phase 1 implements a batch-one uncached autoregressive baseline with greedy and categorical sampling. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
+SpecForge studies neural and retrieval-based speculation on local hardware. Phase 2 adds request-local KV caching and paired profiling to the batch-one autoregressive engine. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
 
 ## Isolated CPU setup
 
@@ -22,7 +22,9 @@ The lock selects official CPU PyTorch wheels. See [environment](docs/environment
 Download checkpoint weights only after estimating size and checking available resources. The pinned target below uses about 724 MB of weights. The draft weights are unnecessary for uncached generation.
 
 ```powershell
-uv run --no-sync python -m specforge generate --model HuggingFaceTB/SmolLM2-360M --revision f8027fd0eaeea54caa13c31d31b9fdc459c38b49 --prompt "Speculative decoding accelerates" --device auto --max-new-tokens 16 --stream
+uv run --no-sync python -m specforge generate --model HuggingFaceTB/SmolLM2-360M --revision f8027fd0eaeea54caa13c31d31b9fdc459c38b49 --prompt "Speculative decoding accelerates" --device auto --max-new-tokens 16 --cache-mode cached --stream
 ```
 
 Use `--offline` with an already cached revision, or use `--model <local-checkpoint-directory> --offline`. Pass `--sample --temperature 0.8 --top-k 20 --top-p 0.9 --seed 42` for seeded categorical sampling. Chat templating is opt-in. See [engine and sampling semantics](docs/autoregression.md).
+
+The default cache mode is uncached. Select `--cache-mode cached` to reuse KV state across output steps. See [cache semantics](docs/kv-cache.md) and [profiling commands](docs/environment.md#phase-2-paired-cache-profiling).

@@ -52,3 +52,15 @@ The official Windows CPython 3.12 torch 2.11.0+cu128 wheel download completed at
 The isolated .venv-cuda environment upgraded its project-local torch package from 2.11.0+cpu to 2.11.0+cu128. uv pip check passed for 41 packages. scripts/probe_cuda.py reported CUDA available, runtime 12.8, NVIDIA GeForce RTX 2050, capability 8.6 and 3,466,277,684 free GPU bytes after CUDA initialization. CUDA allocation and matrix multiplication passed in FP32, FP16 and native BF16. CPU matrix multiplication passed in the same environment. The CPU test suite also exercised automatic CPU fallback when CUDA is unavailable. Raw local results are saved in results/phase1-cuda-probe.json.
 
 The pretrained CPU BF16 and CUDA FP16 smoke runs finished successfully, with exact reference and streaming parity. See [project state](../PROJECT_STATE.md) for timings, memory and limitations.
+
+## Phase 2 paired cache profiling
+
+Use the pinned local SmolLM2-360M and the existing isolated environments. Invoke the harness as a module from the repository root. CPU validation and CUDA profiling run sequentially. The CPU command uses the smaller real-model correctness workload rather than a latency sweep.
+
+```powershell
+$p = 'models/tokenizers/SmolLM2-360M'
+.\.venv-phase1\Scripts\python.exe -m benchmarks.phase2_profile --target $p --device cpu --dtype bfloat16 --validate-only --output results/phase2-cpu-validation.json
+.\.venv-cuda\Scripts\python.exe -m benchmarks.phase2_profile --target $p --device cuda --dtype float16 --output results/phase2-cuda-grid.json
+```
+
+Choose fresh output filenames for each run. Use repeatable `--case 128:32` overrides for subsets. `--warmups`, `--repetitions`, and `--seed` control paired warmups, measured pairs and order. Raw trials and summarized medians/ranges reside in separate local JSON files.
