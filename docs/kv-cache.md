@@ -13,3 +13,7 @@ Both modes make M forwards when M tokens are emitted. The uncached path processe
 Measured CUDA FP16 at 512 prompt tokens and 64 outputs, the final cache held 575 positions, one output token remained pending and its observed tensor payload was 22.46 MiB. Theoretical payload matched the actual data in every cached trial. Across the grid, torch reported peak allocations of 773.3 MiB uncached and 781.1 MiB cached, with 1,096 MiB peak reserved in both modes. Peak allocation includes model weights and temporary tensors. Reserved memory also reflects segments retained by the allocator, so neither peak is a direct measurement of KV payload. [Measured timing and memory](../PROJECT_STATE.md#phase-2-profiling-evidence)
 
 Phase 4 adds [provisional append and rollback transactions](cache-transactions.md) on the same request-local storage.
+
+## Phase 5 retrieval transactions
+
+The committed history includes any pending correction or bonus. Retrieval sees this history, while the target block prepends pending tokens to the retrieved continuation. Commit preserves only previously pending IDs and the accepted prefix in physical cache. The tree reference restores every trial to the same resident boundary before scoring its next branch. Misses execute one cached target step. See [retrieval verification](rest-decoding.md).

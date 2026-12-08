@@ -2,7 +2,7 @@
 
 Hardware-Aware Adaptive Speculative Decoding for Resource-Constrained Language Models.
 
-SpecForge studies neural and retrieval-based speculation on local hardware. The batch-one engine supports request-local KV caching, independent neural drafting, and exact fixed-length speculative decoding. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
+SpecForge studies neural and retrieval-based speculation on local hardware. The batch-one engine supports request-local KV caching, independent neural drafting, exact fixed-length neural speculative decoding, and greedy suffix-based retrieval. See [project state](PROJECT_STATE.md), [roadmap](ROADMAP.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [architecture](docs/architecture.md), and [model feasibility](docs/models.md).
 
 ## Isolated CPU setup
 
@@ -40,3 +40,9 @@ Phases 0–4 are complete. Use [project state](PROJECT_STATE.md) for validation 
 ## Speculative generation
 
 Use `--cache-mode speculative` with `--draft-model` and a fixed `--draft-length` of 1, 2, 4, or 8. See [offline usage](docs/speculative-decoding.md) and [benchmark reproduction](docs/phase4-benchmarking.md).
+
+### Retrieval-based generation
+
+Build a pinned token index with `python -m specforge index build`, inspect it with `index inspect`, and use `generate --cache-mode retrieval --index-path data/corpus.sfi`. Retrieval generation loads only the target model. Greedy decoding supports linear verification and a branch-isolated tree reference. Stochastic requests use cached target-only sampling.
+
+See the [index commands](docs/retrieval-index.md), [corpus schema](docs/retrieval-provenance.md), [decoder](docs/rest-decoding.md), and [benchmark protocol](docs/phase5-benchmarking.md).

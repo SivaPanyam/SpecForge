@@ -29,3 +29,7 @@ Quality uses an independent greedy continuation from each model. The longest com
 ## Phase 4 speculative verification
 
 Gate performance reporting on exact cached and Transformers greedy parity and on the predeclared finite-vocabulary stochastic tolerance. For timed CUDA runs, compare fixed draft lengths with the cached target baseline under identical EOS-disabled output budgets. Retain every run, pairing cached and speculative timings by prompt, budget, and repetition. See [profiling protocol](../docs/phase4-benchmarking.md) and [verification mathematics](../docs/verification-math.md).
+
+## Phase 5 retrieval
+
+Keep the [REST paper](https://aclanthology.org/2024.naacl-long.88/) and the [branch-isolated reference](../docs/rest-decoding.md) distinct when reporting. Compare cached, neural, linear retrieval, tree reference and forced miss arms on the same token prefixes. Gate any performance interpretation on exact output parity for that arm and workload. Measure index build and load outside generation, and report paired latency ratios alongside hit, suffix length and accepted-token metrics. Document synthetic overlap controls and source partitions before evaluating external corpora. [Benchmark protocol](../docs/phase5-benchmarking.md) · [Provenance](../docs/retrieval-provenance.md)

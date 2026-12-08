@@ -13,7 +13,7 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phases 0–4 are complete. Phase 5 is next. See [project state](PROJECT_STATE.md) for the validation record.
+Phases 0–5 are complete. Phase 6 follows after review. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
@@ -30,3 +30,5 @@ The verified Phase 2 checkpoint established cached target parity. Phase 3 then v
 - Implement a reproducible token suffix index and report its provenance, leakage controls, memory and lookup latency.
 - Propose bounded continuations from retrieval and validate direct target matching and cache synchronization under the same greedy and stochastic semantics.
 - Compare REST and cached target-only decoding with exact token or distribution checks and matched workloads, including retrieval and verification overhead.
+
+Phase 5 meets this gate with target-only stochastic fallback and a branch-isolated tree reference. See the [validation and performance record](PROJECT_STATE.md#phase-5--rest-retrieval). Phase 6 starts from cached target-only as the safe default and should use the observed lookup, agreement, cache and transition costs before selecting an acceleration path.

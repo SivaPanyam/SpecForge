@@ -44,3 +44,11 @@
 - Added target and draft transactions over public DynamicCache cropping, pending-token synchronization, verified streaming, and cooperative cancellation.
 - Passed 50 offline tests, including 7,500 enumerated-law trials, plus pinned CPU/CUDA greedy parity and real stochastic smoke tests.
 - Completed 84 paired CUDA measurements. Median performance was slower than cached target-only decoding for all four tested draft lengths. Phase 4 is complete.
+
+## Phase 5
+
+- Added deterministic bounded suffix indexing with document boundaries, source offsets, held-out screening, tokenizer fingerprinting, checksum-verified persistence, and build/inspect CLI commands.
+- Added target-only greedy linear retrieval and a branch-isolated tree reference over request-cache transactions. Stochastic requests retain cached target sampling and disclose the fallback.
+- Passed all 62 offline tests and the pinned CPU BF16 and CUDA FP16 target-only probes. The 420 measured CUDA trials matched cached target output across all 10 workloads. See [Phase 5 results](PROJECT_STATE.md#phase-5--rest-retrieval) and [reproduction commands](docs/phase5-benchmarking.md).
+
+- Linear retrieval measured 1.02×–1.08× median paired speed across lengths 1, 2, 4 and 8 on the RTX 2050. The tree reference measured 0.70×–0.72×. Results varied with agreement and prompt; the forced-miss control measured 0.97×. Phase 5 is complete.

@@ -32,3 +32,10 @@
 - Use fixed lookahead at the round boundary for stochastic requests. Draw draft tokens independently from target verification and correction RNG.
 - Align each target law with the pre-token draft law and use FP64 for rejection arithmetic after the shared sampling transformations.
 - Use public DynamicCache.crop for rejected suffixes. Publish the accepted cursors only after both transactions succeed.
+
+## Phase 5 retrieval decisions
+
+- Use bounded token-tuple comparisons in a document-local suffix array. Exact comparisons avoid lookup hash collisions and keep the persistent representation compact.
+- Use one linear continuation for the optimized path and branch-local target forwards for the tree reference. The current public cache transaction interface handles crop and append. Flattened REST tree attention would also require ancestor masks, position reuse and physical cache compaction.
+- Route stochastic retrieval to the existing target sampler. Corpus frequencies rank deterministic proposals and do not enter a stochastic acceptance law.
+- Use small synthetic data for initial measurements. Retain source hashes and held-out exclusions in manifests and preserve the cached target as the primary timing denominator.

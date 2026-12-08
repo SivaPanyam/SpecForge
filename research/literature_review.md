@@ -46,3 +46,5 @@ All four primary full texts were accessible. Reported results above are source-p
 ## Reproduction scope
 
 The algorithm reproduction gates are a faithful ratio/residual verifier for the two neural papers, suffix-trie target sampling for REST, and a trained stop policy for DISCO. Keep the acceptance rules and selection semantics when substituting small local checkpoints, corpora and hardware. The original experiment configurations exceed the local device budget or rely on distributed checkpoints. Any benchmark results from substituted settings will be labeled scaled-down. Hardware-constrained method selection, transition costs and fallback behavior are the proposed research extension.
+
+[Phase 5 implementation and reproduction notes](../docs/rest-decoding.md) describe which REST components were reproduced locally. The paper validates tree attention over larger models and external datastores. Phase 5 uses an ordinary causal branch reference and independently authored fixtures.

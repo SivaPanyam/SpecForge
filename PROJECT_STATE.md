@@ -1,6 +1,6 @@
 # Project state
 
-Phases 0–4 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
+Phases 0–5 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot
 
@@ -230,3 +230,49 @@ Raw artifacts are results/phase4-cpu.json and results/phase4-cuda.json. The sepa
 ### Phase 4 acceptance
 
 All acceptance gates passed. The offline suite has 50 passing tests, and the pinned CPU and CUDA real-model checks passed. The 28 CUDA cases produced 84 measured pairs, with each method generating the same number of tokens in each pair. The fixed-length speculative path was slower at the median for every tested length. The Phase 4 result is a validated correctness baseline and an observed negative performance result on this hardware.
+
+## Phase 5 · REST retrieval
+
+The verified Phase 4 checkpoint was `02fdb3ee2044973ebf8debe8e1b495e9c4309279`. Both Windows and Ubuntu passed. All 50 Phase 4 regression tests passed before implementation. [Phase 4 GitHub Actions](https://github.com/SivaPanyam/SpecForge/actions/runs/48060658137)
+
+The Phase 5 suite exercises deterministic index storage, integrity, tokenizer compatibility, exact matches and document boundaries, candidate ordering, provenance, tree isolation, first/middle/final disagreement, bonus, rollback, exception cleanup, cancellation, EOS, context, streaming, CLI model loading, benchmark schema and seeded fallback. An early test run exposed the cached fallback's argument order and missing final cancellation check. Both were fixed.
+
+Pinned SmolLM2-360M passed CPU BF16 target-only parity for linear and tree-reference retrieval and matched the cached sampler's seeded stochastic output. The CPU run used PyTorch 2.11.0+cpu, Transformers 5.6.2 and four PyTorch threads. It generated the eight-token greedy budget. The source data came from the independently authored benchmark fixtures. See [provenance](docs/retrieval-provenance.md) and [benchmark commands](docs/phase5-benchmarking.md).
+
+| CPU lookup probe | Build seconds | Estimated retained bytes | Serialized bytes | 200 lookups (ms) | Hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small | 1.672 | 4,024 | 3,820 | 22.4 | 60 |
+| Large | 1.907 | 27,111 | 26,107 | 56.8 | 140 |
+
+Peak traced Python build allocations were about 20.2 MiB for each probe, including tokenizer fingerprint construction. Estimated retained bytes count the arrays, serialized-size manifest proxy and boundary list. These allocation domains differ from process working set. Raw CPU evidence and its indexes are under `results/phase5-cpu.*` and excluded from Git.
+
+### CUDA sweep and acceptance
+
+CUDA ran on the RTX 2050 with PyTorch 2.11.0+cu128, Transformers 5.6.2 and FP16 weights. The pinned target passed the independent greedy retrieval and seeded fallback probes before the draft was loaded. The paired sweep recorded 420 exact token matches in 420 measured trials, including 240 retrieval trials across the linear and tree paths, 30 forced misses, 120 neural trials and 30 cached baselines. The run covered ten prompts, one warmup and three measured repetitions per arm and prompt, with an eight-token generation budget. The final offline suite passed 62 tests (50 existing, 12 new, zero skipped or failed).
+
+| Method | Length | Lookup hit rate | Accepted per round | Tokens/s | Paired speedup | Lookup ms | Verification ms | Peak allocated MiB | Estimated index KiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cached target | — | — | — | 6.01 | 1.00× | — | — | 1039.4 | — |
+| Neural | 1 | — | 0.83 | 4.93 | 0.83× | — | 730.15 | 1050.3 | — |
+| Neural | 2 | — | 1.36 | 4.55 | 0.77× | — | 540.18 | 1050.3 | — |
+| Neural | 4 | — | 2.00 | 3.96 | 0.72× | — | 396.45 | 1050.3 | — |
+| Neural | 8 | — | 2.83 | 3.07 | 0.52× | — | 307.27 | 1050.3 | — |
+| Linear | 1 | 46.4% | 0.17 | 5.85 | 1.08× | 3.53 | 1188.86 | 1039.4 | 26.5 |
+| Linear | 2 | 43.9% | 0.23 | 6.14 | 1.06× | 2.99 | 1142.89 | 1039.4 | 26.5 |
+| Linear | 4 | 43.9% | 0.24 | 6.06 | 1.05× | 3.51 | 1138.20 | 1039.4 | 26.5 |
+| Linear | 8 | 43.1% | 0.26 | 6.14 | 1.02× | 2.97 | 1110.33 | 1039.4 | 26.5 |
+| Tree reference | 1 | 46.4% | 0.17 | 4.31 | 0.72× | 2.91 | 1608.00 | 1039.4 | 26.5 |
+| Tree reference | 2 | 43.9% | 0.23 | 4.28 | 0.72× | 3.04 | 1677.90 | 1039.4 | 26.5 |
+| Tree reference | 4 | 43.1% | 0.26 | 4.32 | 0.70× | 3.07 | 1651.82 | 1039.4 | 26.5 |
+| Tree reference | 8 | 42.2% | 0.28 | 4.33 | 0.70× | 3.12 | 1680.99 | 1039.4 | 26.5 |
+| Forced miss | — | 0.0% | 0.00 | 5.99 | 0.97× | 0.14 | 1160.50 | 1039.4 | 26.5 |
+
+Speedup is the median of within-prompt paired ratios. Tokens/s and timing stages are medians of per-request statistics. Neural verification time counts post-prefill target block forwards. Retrieval verification includes scoring and greedy decisions, and the tree column includes replay. Forced-miss verification time covers ordinary cached target steps. Peaks cover both model weights because the draft remained resident for the paired benchmark. Peak reservation was 1142.0 MiB, minimum observed free VRAM 2135.7 MiB and peak host working set 2741.7 MiB. Measured loads took 4.52 s target and 1.26 s draft.
+
+The 54- and 1046-token indexes serialized to 3820 and 26107 bytes. Their CUDA-session host builds took 3.07 s and 2.22 s, including tokenizer fingerprint work. Their 200-query probes took 27.4 ms and 50.0 ms. The generation sweep used the larger index. At linear length four, candidate utilization was 16.0%, median first token arrived at 310 ms versus 178 ms cached, median target calls stayed at eight, and median target positions increased from 12.5 to 23.5. Median preparation and transaction time were approximately 0.05 and 3.00 ms per request. The tree reference needed 11.5 calls and 37.5 positions at the same length.
+
+Agreement explained the largest workload gains. At linear length four, code hit every round, accepted 3.50 tokens per round, and reached 2.79× median paired speed. The long context hit 75% of rounds, accepted 1.25 per round, and reached 1.77×. The multiple-document case also hit 75% of rounds, accepted zero, and reached 0.97×. The held-out duplicate screen excluded the repetitive build fixture, so the repetition case had zero hits and reached 0.82×. The named natural no-match prompt could match short common suffixes during decoding. The separate forced-miss arm had zero hits. At length one, linear paired speedup ranged from 0.49× to 3.15×, so the modest pooled medians do not establish a general GPU speedup.
+
+Reproduce with the [benchmark commands](docs/phase5-benchmarking.md). Raw runs and index manifests are under `results/phase5-cuda.*` and `results/phase5-cpu.*`. The committed harness includes additional lookup counters and standalone summary export. The timed CUDA run evaluated the same candidate and verifier path before those reporting additions.
+
+Phase 5 is complete for greedy linear decoding and the branch-isolated tree reference. Stochastic calls use the cached sampler. Packed tree attention, real-corpus evaluation and the hardware-aware controller remain future work. GitHub Actions for the Phase 5 commit can be checked on the [repository workflow page](https://github.com/SivaPanyam/SpecForge/actions).
