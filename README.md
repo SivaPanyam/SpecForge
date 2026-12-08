@@ -46,3 +46,5 @@ Use `--cache-mode speculative` with `--draft-model` and a fixed `--draft-length`
 Build a pinned token index with `python -m specforge index build`, inspect it with `index inspect`, and use `generate --cache-mode retrieval --index-path data/corpus.sfi`. Retrieval generation loads only the target model. Greedy decoding supports linear verification and a branch-isolated tree reference. Stochastic requests use cached target-only sampling.
 
 See the [index commands](docs/retrieval-index.md), [corpus schema](docs/retrieval-provenance.md), [decoder](docs/rest-decoding.md), and [benchmark protocol](docs/phase5-benchmarking.md).
+
+**Phase 5 results** include the CUDA speedup, acceptance, latency, memory and per-workload tables. [Read the benchmark results](docs/phase5-results.md)

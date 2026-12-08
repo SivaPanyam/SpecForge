@@ -52,3 +52,4 @@
 - Passed all 62 offline tests and the pinned CPU BF16 and CUDA FP16 target-only probes. The 420 measured CUDA trials matched cached target output across all 10 workloads. See [Phase 5 results](PROJECT_STATE.md#phase-5--rest-retrieval) and [reproduction commands](docs/phase5-benchmarking.md).
 
 - Linear retrieval measured 1.02×–1.08× median paired speed across lengths 1, 2, 4 and 8 on the RTX 2050. The tree reference measured 0.70×–0.72×. Results varied with agreement and prompt; the forced-miss control measured 0.97×. Phase 5 is complete.
+- Published a standalone Phase 5 results report with the full CUDA sweep, per-workload agreement and throughput, memory figures and correctness evidence. [Phase 5 results](docs/phase5-results.md)

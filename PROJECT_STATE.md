@@ -276,3 +276,5 @@ Agreement explained the largest workload gains. At linear length four, code hit 
 Reproduce with the [benchmark commands](docs/phase5-benchmarking.md). Raw runs and index manifests are under `results/phase5-cuda.*` and `results/phase5-cpu.*`. The committed harness includes additional lookup counters and standalone summary export. The timed CUDA run evaluated the same candidate and verifier path before those reporting additions.
 
 Phase 5 is complete for greedy linear decoding and the branch-isolated tree reference. Stochastic calls use the cached sampler. Packed tree attention, real-corpus evaluation and the hardware-aware controller remain future work. GitHub Actions for the Phase 5 commit can be checked on the [repository workflow page](https://github.com/SivaPanyam/SpecForge/actions).
+
+See the [standalone Phase 5 benchmark report](docs/phase5-results.md) for the per-workload comparison and hardware figures. This documentation update uses the archived CPU and CUDA runs.
