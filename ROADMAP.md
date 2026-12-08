@@ -1,0 +1,14 @@
+# Roadmap and phase gates
+
+| Phase | Deliverable | Gate |
+| --- | --- | --- |
+| 0 | Research, hardware, architecture, scaffold | Package/config smoke tests and report |
+| 1 | Model adapter and uncached autoregressive decoding | Offline CPU integration, supported sampling modes, streaming parity, EOS/budget, controlled seeded runs |
+| 2 | KV cache and profiling | Cached/uncached greedy parity, cache shape and memory, synchronized timings |
+| 3 | Separate neural proposer | Tokenizer equivalence, proposal and probability alignment, draft resource profile |
+| 4 | Exact speculative sampler | Enumerated toy distributions, empirical agreement, greedy parity, rollback and EOS |
+| 5 | REST retrieval and verification | Provenance and leakage audit, parity, lookup/RAM profile |
+| 6 | Hardware-aware controller | Correct switching, memory guardrails, fallback and controller overhead measurements |
+| 7 | Benchmarking and ablations | Reproducible raw outputs, confidence intervals, correctness and matched baselines |
+| 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
+| 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |

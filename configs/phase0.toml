@@ -1,0 +1,8 @@
+[models]
+target = "HuggingFaceTB/SmolLM2-360M"
+draft = "HuggingFaceTB/SmolLM2-135M"
+
+[validation]
+batch_size = 1
+max_context_tokens = 2048
+seed = 42

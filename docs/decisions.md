@@ -1,0 +1,10 @@
+# Architecture decisions
+
+| Decision | Rationale and reconsideration |
+| --- | --- |
+| Native Windows and CPU correctness path | Windows is verified and WSL returned access denied. Validate a compatible CUDA PyTorch wheel separately before profiling. |
+| Transformers forwards plus custom loops | Avoid rewriting model kernels. HF generation provides a reference and an independently timed baseline. |
+| Start with SmolLM2 360M/135M | Both have substantial theoretical FP16 headroom and matching tokenizer files. Qwen is a later memory sensitivity experiment. |
+| FP32 CPU tests and FP16 GPU feasibility first | Quantization can change logits and the speed break-even. It adds a dependency and backend-specific work. Compare it in a dedicated stratum when a native GPU profile exists. |
+| Exact verification and isolated provisional cache | A shared policy cannot safely trade off output law for speed. Separate verification semantics and cache state from controller decisions. |
+| Bounded retrieval and batch size one | Limits host memory pressure and aligns with latency-focused source setups. Measure lookup and tree scoring independently before increasing scope. |

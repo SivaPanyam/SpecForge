@@ -1,0 +1,21 @@
+# Architecture
+
+Batch-one Python orchestration over PyTorch and Transformers forward passes. The request owns tokens, RNG streams and caches. The model backend owns model weights and device-specific calls. These are planned contracts.
+
+| Component | Interface and invariant |
+| --- | --- |
+| Tokenizer and model adapter | Encode/decode and expose vocabulary, special IDs and context limits. Forward takes token IDs, positions and optional cache, returns logits and cache. |
+| Sampling | Process logits over the committed or hypothetical prefix using a common settings object. Expose normalized probabilities, argmax and sampled IDs. |
+| Autoregression | Generate from the target adapter. Prefill yields next-token logits, and each decode step commits one token. The uncached path forwards the full prefix. |
+| Cache manager | Begin provisional extent, append, commit accepted prefix or truncate to a valid length. Track absolute positions and any pending correction/bonus token explicitly. |
+| Neural proposer | From a committed prefix and token budget, return candidate IDs, the matching conditional Q vectors and provisional draft cache. |
+| Retriever | Query target-token suffix and return a bounded candidate sequence/trie with provenance. A CPU index owns corpus metadata and never crosses document boundaries. |
+| Verifier | Score provisional continuations, return committed IDs and acceptance counts. Use residual correction for neural proposals and direct target matching for retrieval. |
+| Monitor | Snapshot context length, free/allocated/reserved GPU memory, CPU RSS and timed stages. Sampling overhead is measured and polling can be throttled. |
+| Controller | Choose method and allowable draft length from recent cost/acceptance and a memory budget, then observe round outcomes. It never changes target sampling parameters. |
+| Benchmark runner | Replay named workload/configs through the same generation interface and write events, timings and reproducibility metadata. |
+| API/dashboard | FastAPI exposes request validation and SSE, with bounded concurrency and cancellation. Streamlit calls the API and reads benchmark outputs. |
+
+On rejection, discard provisional state after the accepted prefix, commit one target correction and synchronize both models before reusing their caches. Greedy and stochastic verification consume logits for the token immediately after the scored prefix. A fallback must restart from the last committed boundary with coherent target and RNG state. Avoid switching on a partially consumed draft. For stochastic neural lookahead start with a length fixed at the round boundary. Any within-round stopping based on realized draft tokens needs a proposal-law argument and dedicated correctness tests.
+
+Start the controller with a cached autoregressive safe mode and fixed-length choices. Compare context-bucketed observations of elapsed time and committed tokens, use hysteresis for switching and include cache catch-up costs. Exclude infeasible choices using estimated peak memory and a measured reserve. Profile transitions before allowing draft eviction or CPU offload. Benchmark steady and transient regimes.
