@@ -17,6 +17,9 @@ from .sampling import probabilities, random_generator, select_token
 from .speculative import GenerationCancelled, SpeculativeVerifier, VerificationResult
 
 
+GREEDY_POLICY_VERSION = "phase7-parity-v2"
+
+
 @dataclass(frozen=True)
 class AdaptiveResult(GenerationResult):
     decisions: tuple[Decision, ...] = ()
@@ -26,14 +29,17 @@ class AdaptiveResult(GenerationResult):
 
 def calibration_identity(target, draft, index, config):
     device = target.device
-    return json.dumps({
+    identity = {
         "hardware": torch.cuda.get_device_name(device) if device.type == "cuda" else torch.get_num_threads(),
         "device": device.type, "torch": str(torch.__version__), "dtype": str(target.model.dtype),
         "target": target.metadata.revision or target.metadata.identifier,
         "draft": (draft.metadata.revision or draft.metadata.identifier) if draft else None,
         "index": index.manifest()["corpus_sha256"] if index else None,
         "sampling": [config.stochastic, config.temperature, config.top_k, config.top_p],
-    }, sort_keys=True)
+    }
+    if not config.stochastic:
+        identity["greedy_execution"] = GREEDY_POLICY_VERSION
+    return json.dumps(identity, sort_keys=True)
 
 
 class AdaptiveEngine:
@@ -73,8 +79,12 @@ class AdaptiveEngine:
         self._sync(config)
         return perf_counter()
 
+    def _canonical_target(self, config):
+        return not config.stochastic
+
     def _stream(self, prompt, prefix, config, start, cancelled, training_arm):
         target, meta, policy = self.target, self.target.metadata, self.policy
+        canonical = self._canonical_target(config)
         eos = meta.eos_token_ids if config.eos_token_ids is None else config.eos_token_ids
         if (not prefix or len(prefix) > meta.context_window or
                 any(type(i) is not int or not 0 <= i < meta.vocabulary_size for i in (*prefix, *eos))):
@@ -223,15 +233,29 @@ class AdaptiveEngine:
                             pending = boundary - tt.resident
                             check_cancel()
                             before = perf_counter()
-                            block_ids = (*history[tt.resident:], *proposal)
-                            block = tt.append(block_ids) if block_ids else None
-                            if block is not None:
+                            def score(ids):
+                                check_cancel()
+                                started_forward = perf_counter()
+                                logits = tt.append(ids)
                                 self._sync(config)
-                                forwards.append(ForwardStep(len(block_ids), perf_counter() - before, tt.resident))
+                                forwards.append(ForwardStep(len(ids), perf_counter() - started_forward, tt.resident))
+                                return logits
 
-                            def law(index):
-                                row = pending + index - 1
-                                return probabilities(initial if row == -1 else block[row], config)
+                            if canonical:
+                                # Score an accepted token only when its successor is needed, as in cached decoding.
+                                pending_ids = history[tt.resident:]
+                                next_logits = score(pending_ids)[0] if pending_ids else initial
+
+                                def law(index):
+                                    logits = next_logits if index == 0 else score((proposal[index - 1],))[0]
+                                    return probabilities(logits, config)
+                            else:
+                                block_ids = (*history[tt.resident:], *proposal)
+                                block = score(block_ids) if block_ids else None
+
+                                def law(index):
+                                    row = pending + index - 1
+                                    return probabilities(initial if row == -1 else block[row], config)
 
                             if proposal:
                                 verified = self.verifier.verify(proposal, laws, law, config, target_rng, remaining, eos)
@@ -245,13 +269,20 @@ class AdaptiveEngine:
                             check_cancel()
                             accepted = len(verified.accepted_ids)
                             committed = len(verified.committed_ids)
-                            tt.commit(boundary + committed, boundary + accepted)
+                            resident = min(tt.resident, boundary + accepted)
+                            if canonical and (tt.resident != resident or boundary + committed - resident != 1):
+                                raise RuntimeError("canonical greedy cache did not retain exactly one pending token")
+                            tt.commit(boundary + committed, resident)
                             if dt is not None:
                                 dt.commit(boundary + committed, min(dt.resident, boundary + accepted))
                             position = tc.position
                             self._sync(config)
                             sync_time = perf_counter() - before
-                            del block, laws, draft_next
+                            del law, laws, draft_next
+                            if canonical:
+                                del next_logits
+                            else:
+                                del block
                         initial = None
 
                     active = CACHED if fallback and planned[0] == "retrieval" else planned

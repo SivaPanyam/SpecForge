@@ -151,6 +151,13 @@ def run(directory, expected_hash, *, cpu=False, runtime_minutes=None):
     manifest = json.loads(manifest_bytes)
     prompts = json.loads((directory / "prompts.json").read_bytes())
     validate_manifest(manifest, prompts)
+    identity = manifest.get("identity")
+    if identity:
+        from benchmarks.phase7_v2 import engine_identity
+        from specforge.adaptive import GREEDY_POLICY_VERSION
+
+        if (identity["policy"] != GREEDY_POLICY_VERSION or identity["source_sha256"] != engine_identity()):
+            raise ValueError("v2 manifest was frozen for a different adaptive engine")
     env = manifest["environment"]
     device = torch.device("cpu" if cpu else "cuda")
     dtype = "bfloat16" if cpu else env["dtype"]
@@ -170,6 +177,8 @@ def run(directory, expected_hash, *, cpu=False, runtime_minutes=None):
         adapters[role], loads[role] = load_stage(local, manifest[role], device, dtype,
                                                   policy.reserve_bytes, PINS[role][0])
     target, draft = adapters["target"], adapters["draft"]
+    if identity and not cpu and target.model.config._attn_implementation != identity["attention_backend"]:
+        raise RuntimeError("target attention backend differs from the frozen v2 policy")
     indexes = {}
     index_load_seconds = {}
     for condition, spec in manifest["indexes"].items():
@@ -203,7 +212,11 @@ def run(directory, expected_hash, *, cpu=False, runtime_minutes=None):
             "B12": AdaptiveEngine(target, draft=draft, index=index, calibration=snapshot,
                                   policy=replace(policy, memory_gating=False)),
         }
+    if identity and not cpu and "calibration_hashes" in identity:
+        if calibration_hashes != identity["calibration_hashes"]:
+            raise ValueError("performance calibration differs from the passed parity run")
     record = dict(hash=fingerprint, device=str(device), dtype=dtype, platform=platform.platform(),
+                  target_attention=target.model.config._attn_implementation,
                   torch=str(torch.__version__), transformers=transformers_version,
                   python=platform.python_version(), loads=loads, index_load_seconds=index_load_seconds,
                   calibration_seconds=calibration_seconds, calibration_hashes=calibration_hashes)

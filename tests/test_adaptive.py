@@ -227,3 +227,60 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(trace["switches"], 0)
         self.assertEqual(trace["decisions"][0]["executed"], ["cached", 0])
         self.assertNotIn("prompt", output.getvalue())
+
+    def test_long_context_near_tie_is_independent_of_strategy_block_sizes(self):
+        from benchmarks.phase7_diagnose import ArchivedBlockAdaptiveEngine
+
+        prefix = (2,) * 1024
+        target, draft = tiny_adapter(1042), tiny_adapter(1042)
+        target.metadata = replace(target.metadata, revision="a" * 40)
+        draft.metadata = replace(draft.metadata, revision="b" * 40)
+        index = SuffixIndex.build(target, [doc("matched", "a" * 40)])
+        kwargs = dict(draft=draft, index=index, policy=self.policy)
+        prior = ArchivedBlockAdaptiveEngine(target, **kwargs)
+        repaired = AdaptiveEngine(target, **kwargs)
+        baseline = AutoregressiveEngine(target)
+        original = target.model.forward
+        width_calls = []
+
+        def shape_sensitive(**options):
+            output = original(**options)
+            ids = options["input_ids"]
+            if options.get("use_cache"):
+                width_calls.append(ids.shape[1])
+                self.assertEqual(options["attention_mask"].shape[-1], int(options["position_ids"][0, -1]) + 1)
+            output.logits.fill_(-10)
+            output.logits[..., 2:4] = 1.
+            if 1 < ids.shape[1] < len(prefix):
+                output.logits[..., 3] += 2**-10
+            return output
+
+        retrieval, neural = ("retrieval", 1), ("neural", 1)
+        schedule = (CACHED, retrieval, CACHED, neural, CACHED, neural, retrieval, neural)
+        config = replace(self.config, max_new_tokens=18)
+        with (patch.object(target.model, "forward", side_effect=shape_sensitive),
+              self.scripted(draft, [-20., -20., 10., -20., -20., -20., -20.]), drive(schedule)):
+            expected = baseline.generate_ids(prefix, config)
+            failed = prior.generate_ids(prefix, config)
+            self.assertNotEqual(failed.generated_token_ids, expected.generated_token_ids)
+            self.assertTrue(any(1 < width < len(prefix) for width in width_calls))
+            width_calls.clear()
+            actual = repaired.generate_ids(prefix, config)
+        self.assertEqual(actual.generated_token_ids, expected.generated_token_ids)
+        self.assertEqual(width_calls, [len(prefix)] + [1] * 17)
+        self.assertEqual(actual.final_cache_position, expected.final_cache_position)
+        self.assertEqual(actual.termination, "max_new_tokens")
+        self.assertEqual([item.selected.arm for item in actual.decisions[:8]], list(schedule))
+
+    def test_terminal_proposal_is_pending_with_eos_and_context_cap(self):
+        config = replace(self.config, max_new_tokens=12, eos_token_ids=(2,))
+        scores = [-20., -20., 10., -20., -20., -20., -20.]
+        with self.scripted(self.target, scores), drive((("retrieval", 1),)):
+            result = self.engine.generate_ids((2,), config)
+            self.assertEqual(result.termination, "eos")
+            self.assertEqual(result.final_cache_position.pending, 1)
+            self.assertEqual(len(result.forwards), 1)
+        with self.scripted(self.target, scores), drive((("retrieval", 1),)):
+            result = self.engine.generate_ids((2,) * 15, replace(config, eos_token_ids=()))
+        self.assertEqual(result.termination, "context_window")
+        self.assertEqual(result.final_cache_position.pending, 1)

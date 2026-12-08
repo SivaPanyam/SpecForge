@@ -18,19 +18,19 @@ from specforge.generation import AutoregressiveEngine, GenerationConfig
 from specforge.model import ModelAdapter, ModelConfig, ModelLoadError, load_model
 
 
-def tiny_adapter():
+def tiny_adapter(context_window=16):
     vocabulary = {"<eos>": 0, "<unk>": 1, "a": 2, "b": 3, "Ã": 4, "©": 5, "<stop>": 6}
     backend = Tokenizer(models.BPE(vocabulary, [], unk_token="<unk>"))
     backend.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     backend.decoder = decoders.ByteLevel()
     tokenizer = PreTrainedTokenizerFast(
         tokenizer_object=backend, eos_token="<eos>", unk_token="<unk>",
-        additional_special_tokens=["<stop>"], model_max_length=16,
+        additional_special_tokens=["<stop>"], model_max_length=context_window,
     )
     with torch.random.fork_rng():
         torch.manual_seed(7)
         model = GPT2LMHeadModel(GPT2Config(
-            vocab_size=len(vocabulary), n_positions=16, n_embd=16, n_layer=1, n_head=2,
+            vocab_size=len(vocabulary), n_positions=context_window, n_embd=16, n_layer=1, n_head=2,
             eos_token_id=0, bos_token_id=None, pad_token_id=0,
         ))
     return ModelAdapter(model, tokenizer, "tiny-offline")
