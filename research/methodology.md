@@ -37,3 +37,7 @@ Keep the [REST paper](https://aclanthology.org/2024.naacl-long.88/) and the [bra
 ## Phase 6 policy evaluation
 
 Freeze a short/medium calibration set before evaluating the controller on held-out prompts. Compare the whole adaptive runtime, including policy polling and transitions, with fixed methods. Analyze TTFT and method selection alongside overall paired ratios. Keep the hard device limit in memory ablations. Explore broader budget strata and confidence intervals in Phase 7. [Calibration](../docs/controller-calibration.md) · [Phase 6 results](../docs/phase6-benchmarking.md#measured-results)
+
+## Phase 7 formal paired evaluation
+
+The frozen Phase 7 manifest assigns source-level partitions and a compute-bounded stratified matrix. Primary comparisons use the same cached request, exact input IDs, fixed output budget and model residency. Source-cluster percentile intervals use 5000 resamples and are reported with their cluster counts. Failed parity checks invalidate performance claims while preserving the original records. [Design](../docs/phase7-experiment-design.md) · [Results](phase7-results.md)

@@ -52,3 +52,7 @@ See the [index commands](docs/retrieval-index.md), [corpus schema](docs/retrieva
 ### Adaptive decoding
 
 The Phase 6 controller chooses among cached target-only decoding, exact neural speculation and linear greedy retrieval at committed cache boundaries. It starts cached and can use a calibration snapshot or explicit exploration. The published RTX 2050 evaluation recorded exact token parity and a default adaptive median of 0.93× cached. [Controller and commands](docs/adaptive-controller.md) · [Measured results](docs/phase6-benchmarking.md#measured-results)
+
+### Reproducible evaluation
+
+Phase 7 records a frozen workload matrix, source hashes, paired measurements, confidence intervals and controller regret. [Experiment design](docs/phase7-experiment-design.md) · [Reproduction](docs/phase7-reproduction.md) · [Research results](research/phase7-results.md)

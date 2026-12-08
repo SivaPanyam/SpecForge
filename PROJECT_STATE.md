@@ -290,3 +290,13 @@ Validation commands included `python -m unittest discover -s tests -q`, `uv --no
 Phase 6 is complete as a correctness and feasibility checkpoint. The modest synthetic grid supports comparing methods on these fixtures. The measured calibration gap and slow default are priorities for formal Phase 7 evaluation.
 
 The pinned CUDA CLI also loaded the persisted index and snapshot together. Its first two decisions reported 16 and 17 cached observations, confirming that the saved calibration was admitted and then updated request-locally.
+
+## Phase 7 · Formal paired evaluation
+
+Verified Phase 6 commit `5fa57362fe67c0e173499ca79bb6310ac05a8def`, its Windows/Ubuntu CI and its 73 offline tests. Phase 7 froze manifest `8cb49c2e3b4e34bf1ed4d2f24122ec3155bcb1d00bd6af8478efc5ff1eb92673` before CUDA evaluation. Public-domain Gutenberg editions and controlled fixtures were split by source. The RTX 2050 completed all 50 planned warmup, measured and EOS blocks. All 85 offline tests passed (12 new, zero failed or skipped). The pinned CPU BF16 validation block passed all four arms. A fresh preparation reproduced the exact token windows, index bytes and split metadata.
+
+The 270 fixed-budget measured runs include 263 parity-valid outputs and seven adaptive divergences in one long-context case. The untimed replay reproduced the first divergence at output index 66. Cached logits tied at 23.59375, while the replayed adaptive schedule separated them by one FP16 step. Both fixed retrieval and cached-only adaptive matched the cached choice in the diagnostic. The invalid trials remain in the local archive and are excluded from speedup and complete-case regret estimates.
+
+Linear retrieval length four measured 1.080× [1.017, 1.422] across the mixed grid and 1.051× [0.972, 1.200] on the external-index subset. Default adaptive measured 1.001× [0.950, 1.024] on 36 valid pairs. Median regret against the same-pair cached/linear oracle was 13.28% [7.58%, 35.96%]. Published the frozen manifest, aggregate summary, calibration snapshots, and 11 real-measurement figures. Raw data remains local. [Results](research/phase7-results.md) · [Reproduction](docs/phase7-reproduction.md)
+
+Phase 7 is partially validated pending exact parity across the failing mixed-strategy long-context scenario and a fresh full-matrix gate. [Phase 8 prerequisites](ROADMAP.md#phase-8-prerequisites)

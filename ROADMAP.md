@@ -13,7 +13,7 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phases 0–6 are complete. Phase 7 follows after review. See [project state](PROJECT_STATE.md) for the validation record.
+Phases 0–6 are complete. Phase 7 has measured results and an open mixed-strategy greedy parity gate. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
@@ -38,3 +38,9 @@ Phase 5 meets this gate with target-only stochastic fallback and a branch-isolat
 - Preserve the verified Phase 6 cache transition and stochastic gates, the pinned model pair, and the raw calibration/evaluation artifacts.
 - Freeze independent test prompts and budget/context strata. Predeclare repeated paired methods, uncertainty intervals and ablation criteria.
 - Include cached as the principal denominator and retain the fixed neural and retrieval arms. Investigate calibration drift, predictive value of agreement, and transition cost using measured rather than assumed benefits.
+
+## Phase 8 prerequisites
+
+- Reproduce and resolve the archived 1,024-token mixed-strategy greedy divergence under the pinned CUDA FP16 stack.
+- Require exact cached token parity on the entire frozen evaluation matrix and rerun stochastic, cancellation, and resource-admission regression coverage. Version any corrected policy and remeasure it independently.
+- Preserve the phase's source-pinned manifest, paired evidence and resource limits as the reference for deployment validation.

@@ -1,0 +1,2 @@
+*.json text eol=lf
+calibration-*.json -text !eol whitespace=cr-at-eol

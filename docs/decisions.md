@@ -45,3 +45,10 @@
 - Keep the target cache, sampler configuration, target RNG and streaming decoder across method changes. Release method-specific draft state when leaving neural and price the cost of rebuilding it on entry.
 - Seed context/arm estimates from versioned measurements. Begin cached, require evidence, and apply controlled hysteresis. Keep exploration opt-in and the tree reference standalone.
 - Compare the default policy with a threshold ablation and a soft memory cap ablation. Preserve measured free-memory admission and reserve across both experiments.
+
+## Phase 7 decisions
+
+- Freeze prompt windows, method cells, timing budgets and the primary outcome before running CUDA. Public-domain source windows use work-level splits, and deliberate overlap controls remain labeled.
+- Resample whole source works for paired confidence intervals. Repeated timings and multiple windows from one work share that work's cluster.
+- Compare adaptive regret with the fastest measured cached/linear length-four run in each fully shared primary block. Keep this hindsight result outside controller selection.
+- Publish the lightweight protocol, aggregates and figures. Store corpus bytes, model outputs and complete timing records under ignored paths.

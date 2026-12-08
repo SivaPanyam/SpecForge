@@ -58,3 +58,8 @@
 
 - Added adaptive cached, neural, and linear retrieval decoding with request-local estimates, hardware admission, calibrated lookahead, hysteresis, bounded telemetry, and a shared target cache.
 - Passed 73 offline tests and pinned CPU/CUDA checks. All 72 held-out CUDA trials matched cached target output. The default controller measured 0.93× cached, with six method switches and three retrieval-miss fallbacks. Phase 6 is complete. [Results and reproduction](docs/phase6-benchmarking.md)
+
+## Phase 7
+
+- Added source-pinned preparation, frozen benchmark manifests, resumable paired evaluation, correctness gates, source-cluster confidence intervals, controller regret, and reproducible figures.
+- Ran all 50 planned CUDA blocks and the pinned CPU BF16 validation. Length-four retrieval reached 1.080× in the mixed grid and 1.051× on the external-index subset. Seven of 270 measured fixed-budget adaptive arm records diverged. Replay reproduced a one-FP16-step ranking change. Phase 7 is partially validated. [Detailed results and limitations](research/phase7-results.md)
