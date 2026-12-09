@@ -4,7 +4,7 @@
 
 - Added the two-column research manuscript, primary-source citation ledger, claim ledger, release notes and reproduction guide. Reanalyzed the frozen v1 and v2 timing records byte for byte and verified all 155 inventoried local artifacts.
 - Applied the owner-authorized Apache-2.0 source license. Built the package and expanded Windows and Ubuntu CI to include a clean locked install, wheel and CLI checks, archived evidence and documentation checks, and a hosted manuscript build.
-- Preserved Phase 8's 99-test baseline and its separate pretrained CPU/CUDA and localhost integration record at base commit b5ac984. The 99-test Windows and Ubuntu release jobs and Ubuntu manuscript job passed at 358466b. The local four-page PDF passed visual review. The [release checklist](docs/release-checklist.md) links the validation evidence.
+- Preserved Phase 8's 99-test baseline and its separate pretrained CPU/CUDA and localhost integration record at base commit b5ac984. The 99-test Windows and Ubuntu release jobs and Ubuntu manuscript job passed at 358466b. The local four-page PDF passed visual review. The clean Windows environment passed all 99 offline tests, and the dependency-free wheel smoke passed. The [release checklist](docs/release-checklist.md) links the validation evidence.
 
 ## 2026-12-08 · Phase 0
 
