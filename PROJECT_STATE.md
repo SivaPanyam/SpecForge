@@ -324,3 +324,5 @@ Commands used include uv sync --locked --no-editable with inference, server, das
 The Windows and Ubuntu release CI and hosted LaTeX build passed on candidate checkpoint `358466b`. The four-page manuscript passed local Poppler inspection, and the 68 installed distributions were inventoried. Published timing records, pinned numerical kernels and serving source remain unchanged. [Release build and gate](docs/release-checklist.md)
 
 The clean Windows runtime passed 99 tests (zero failures or skips), and a separate dependency-free environment passed the built wheel's package import, version, license metadata, and CLI help checks. The initial localhost attempt stalled during PyTorch's native DLL load. A later attempt reached admission and correctly returned HTTP 503 when host RAM was insufficient for the pinned checkpoint and reserve.
+
+The final local replays passed CPU BF16, RTX 2050 CUDA FP16 and live Streamlit integration. CUDA matched all 128 archived IDs in both cached and adaptive decoding. The release checklist contains commands, resource results and the earlier recovered startup and headroom issues.

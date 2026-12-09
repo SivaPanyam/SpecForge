@@ -14,6 +14,19 @@ The release candidate is intended for research evaluation. A stable release is a
 
 The isolated Windows Python 3.12.10 environment installed 68 locked distributions and passed dependency consistency. The wheel and source archive built successfully. The first release CI run at `358466b` passed the full offline suite, verified the wheel from outside the source checkout, and built packages on Windows and Ubuntu. The Ubuntu manuscript job also passed. The Windows Tectonic 0.17 build produced four pages with one archived figure, four tables, and six resolved references. All four pages were inspected after rendering with Poppler. [GitHub Actions](https://github.com/SivaPanyam/SpecForge/actions/runs/48235903380) · [Artifact inventory](../research/release-artifacts.md)
 
-Hosted checks use CPU fixtures. The pretrained CPU BF16, CUDA FP16 and live dashboard evidence comes from the separately scoped localhost validation, with the inference and serving modules unchanged through Phase 9. The staged file review checked for accidental weights, environment files, generated research dumps and credentials. This was a targeted repository review.
+Hosted checks use CPU fixtures. Phase 8 preserves its separately scoped localhost measurements. Phase 9 reruns use the same unchanged inference and serving modules. The staged file review checked for accidental weights, environment files, generated research dumps and credentials. This was a targeted repository review.
 
-The clean Windows runtime passed 99 tests (zero failures or skips), and a separate dependency-free environment passed the built wheel's package import, version, license metadata, and CLI help checks. The initial localhost attempt stalled during PyTorch's native DLL load. A later attempt reached admission and correctly returned HTTP 503 when host RAM was insufficient for the pinned checkpoint and reserve.
+The clean Windows runtime passed 99 tests (zero failures or skips), and a separate dependency-free environment passed the built wheel's package import, version, license metadata, and CLI help checks. The initial localhost attempt stalled during PyTorch's native DLL load. A later attempt reached admission and correctly returned HTTP 503 when host RAM was insufficient for the pinned checkpoint and reserve. After headroom recovered, the pinned CPU BF16 replay passed all five modes, reconstructed SSE, returned HTTP 429 at capacity, and ended with eight successful requests, three cancellations and zero queued or active requests. Its peak process working set was about 1,341 MiB.
+
+The fresh RTX 2050 CUDA FP16 HTTP replay passed all five modes and matched all 128 archived Dracula IDs in cached and adaptive decoding. SSE and fallback disclosure passed. The run completed ten requests, cancelled three, rejected one at capacity, and drained the queue. Peak PyTorch allocation was about 1,175 MiB and peak process working set was about 2,576 MiB. Active cancellation took 179 ms in this single observation.
+
+The Streamlit 1.68.0 agent smoke passed generation against the CPU API, separate Phase 7 and Phase 7.1 benchmark navigation, and hardware view rendering. Run the three release replays serially with the pinned existing model artifacts:
+
+```powershell
+$p = '.\.venv-phase9\Scripts\python.exe'
+& $p -m benchmarks.phase8_http --device cpu --output results/phase9/http-cpu-final.json
+.\.venv-cuda\Scripts\python.exe -m benchmarks.phase8_http --device cuda --output results/phase9/http-cuda-final.json
+& $p -m benchmarks.phase8_dashboard --backend-python $p --dashboard-python $p --output results/phase9/dashboard-final.json
+```
+
+Use a new output name for each rerun. These are integration measurements. The paper's paired timing ratios are from the frozen studies.
