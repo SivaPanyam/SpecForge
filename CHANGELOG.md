@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-rc1 · Phase 9
+
+- Added the two-column research manuscript, primary-source citation ledger, claim ledger, release notes and reproduction guide. Reanalyzed the frozen v1 and v2 timing records byte for byte and verified all 155 inventoried local artifacts.
+- Applied the owner-authorized Apache-2.0 source license. Built the package and expanded Windows and Ubuntu CI to include a clean locked install, wheel and CLI checks, archived evidence and documentation checks, and a hosted manuscript build.
+- Preserved Phase 8's 99-test baseline and its separate pretrained CPU/CUDA and localhost integration record at base commit b5ac984. The [release checklist](docs/release-checklist.md) links the validation evidence.
+
 ## 2026-12-08 · Phase 0
 
 - Initialized Git on main and added an installable Python 3.12 package, smoke tests, default research configuration and Windows/Linux CI workflow.

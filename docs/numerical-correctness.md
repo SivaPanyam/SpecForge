@@ -13,3 +13,7 @@ The policy can still pick cached, neural or retrieval rounds. Greedy neural and 
 The guarantee is relative to canonical cached decoding on the same backend and precision. It does not assert that a different GPU, attention backend or precision computes identical logits, or that an uncached full forward gives bit-identical probabilities. Exact token discrepancies remain failures, including near-ties. [Investigation](phase7-parity-investigation.md)
 
 The serving API invokes the same inference engines and identifies the loaded runtime and v2 adaptive greedy policy. HTTP and SSE parity test the serving adapter and transport. They do not extend the numerical guarantee across other checkpoints, dtypes, backends or standalone block schedules. [Serving validation](phase8-validation.md)
+
+## Manuscript evidence
+
+The release paper reports the aligned long-context diagnosis and independent repaired-policy measurements. Its claim ledger distinguishes mathematical exactness, measured FP16 token parity and serving smoke validation. [Evidence audit](../research/evidence-audit.md)

@@ -43,6 +43,8 @@ Phase 5 meets this gate with target-only stochastic fallback and a branch-isolat
 
 The canonical v2 policy passed the full frozen greedy matrix and the archived mismatch replay. Carry that policy and its pinned runtime assumptions into deployment validation. Preserve stochastic verification, cache invariants, request cancellation and hard memory admission as regression gates. [Phase 7.1 validation](docs/phase7-v2-validation.md)
 
-## Phase 9 prerequisites
+## Phase 9 research release candidate
 
 Use the measured Phase 7 and 7.1 artifacts for research claims. Audit model and dataset provenance, package the local deployment instructions, and confirm that published claims remain within the validated numerical and operational scope. Keep the Phase 8 HTTP snapshots separate from the research timing dataset. [Validation](docs/phase8-validation.md)
+
+The Phase 9 candidate adds the audited manuscript and reproducibility package. The [release checklist](docs/release-checklist.md) tracks validation and publication. The project roadmap ends at the research release candidate, with broader hardware and serving evaluation recorded as limitations.

@@ -64,3 +64,9 @@ The corrected adaptive greedy policy verifies proposals using the canonical cach
 ### Local API and dashboard
 
 Phase 8 exposes the existing inference engines through a localhost-only FastAPI service and a Streamlit research console. [Launch locally](docs/deployment.md) · [API](docs/api.md) · [Validation](docs/phase8-validation.md)
+
+## Research release
+
+The v1.0.0-rc1 candidate packages the local inference engine and preserves the separate historical and repaired studies. Fixed retrieval reached **1.080× [1.017, 1.422]** in Phase 7. Canonical adaptive greedy preserved tested parity and measured **0.975× [0.947, 0.984]** against cached decoding in Phase 7.1.
+
+[Release notes](RELEASE_NOTES.md) · [Manuscript](research/manuscript/README.md) · [Evidence audit](research/evidence-audit.md) · [Reproduction](docs/reproducibility.md) · [Limitations](docs/limitations.md) · [Apache-2.0 license](LICENSE)

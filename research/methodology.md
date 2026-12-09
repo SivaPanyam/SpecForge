@@ -45,3 +45,7 @@ The frozen Phase 7 manifest assigns source-level partitions and a compute-bounde
 ## Phase 7.1 parity and timing
 
 Preserve the frozen v1 run identity and record the canonical greedy policy as a separate implementation. Replay the failing input and archived choices against cached, equivalent-width and fresh cache controls. Require exact output equality on every original cell before collecting new repeated adaptive timings. A new bootstrap interval concerns only the new independent pairs. [Investigation](../docs/phase7-parity-investigation.md) · [V2 validation](../docs/phase7-v2-validation.md)
+
+## Release reanalysis
+
+The release audit reprocessed retained v1 and v2 timing traces separately. Archive verification checks file bytes and aggregate regeneration. A reproduction of timing on new hardware or a refreshed corpus edition requires a new experiment identity. [Evidence audit](evidence-audit.md) · [Reproduction](../docs/reproducibility.md)

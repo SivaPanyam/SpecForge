@@ -55,3 +55,7 @@ Phase 7.1 keeps the controller and proposal sources while using the cached targe
 ## Phase 8 serving layer
 
 FastAPI admits bounded requests to a single inference worker. The model manager verifies and retains approved checkpoints and one optional index. A bounded queue transports committed engine events to JSON or SSE responses. The Streamlit console consumes the API for generation, provenance-separated benchmark evidence and hardware readings. [Resource admission](resource-admission.md) · [SSE](sse-protocol.md)
+
+## Release scope
+
+The candidate packages inference and serving modules in a Python wheel. The source distribution also includes experiment manifests, benchmark runners and the dashboard entry point. The manuscript traces the engineering components and studied schedules. [Release notes](../RELEASE_NOTES.md) · [Manuscript](../research/manuscript/README.md)

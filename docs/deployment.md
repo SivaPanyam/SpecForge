@@ -1,6 +1,6 @@
 # Local deployment
 
-Keep both processes on loopback. The launchers require no cloud service. The API validates local checkpoint weights and the dashboard uses only the local API. This local service has no authentication, TLS, public rate limiting or internet-facing deployment configuration.
+Keep both processes on loopback. The launchers require no cloud service. The API validates local checkpoint weights and the dashboard uses only the local API. The API and dashboard are intended for a trusted local user.
 
 ## Windows PowerShell
 
@@ -39,3 +39,7 @@ uv pip install --python .venv-cuda/Scripts/python.exe -r results/phase8-server.t
 ```
 
 The CLI keeps CPU BF16 or CUDA FP16 explicit and accepts `--queue`, `--reserve-mib`, `--model-root`, and `--port`. Use a fresh API process to switch devices. On Linux substitute `.venv-serving/bin/python` and `.venv-dashboard/bin/python` and use `sha256sum` for a configured index. [API](api.md) · [Dashboard](dashboard.md)
+
+## Deployment security
+
+Bind the API and dashboard to loopback for a trusted local user. The service bounds request sizes and queue capacity and provides cooperative cancellation. It has no authentication, TLS termination, public rate limiting or multi-tenant isolation. [Release limitations](limitations.md)

@@ -10,7 +10,10 @@ import specforge
 
 class InitializationTests(unittest.TestCase):
     def test_package_installed(self):
-        self.assertEqual(importlib.metadata.version("specforge"), "0.1.0.dev0")
+        project = Path(__file__).resolve().parents[1] / "pyproject.toml"
+        with project.open("rb") as config:
+            expected = tomllib.load(config)["project"]["version"]
+        self.assertEqual(importlib.metadata.version("specforge"), expected)
         self.assertTrue(Path(specforge.__file__).is_file())
 
     def test_phase_zero_config(self):

@@ -62,3 +62,7 @@
 ## Phase 8 decisions
 
 Use one local inference worker, bounded admission, and cooperative request cancellation. Load verified assets on demand through server aliases. Keep serving outside the inference core and show v1/v2 experiment identities separately in the read-only dashboard.
+
+## Phase 9 release decisions
+
+Use a venue-neutral two-column manuscript and characterize SpecForge as an empirical study and scaled reproduction. Keep historical v1 and repaired v2 artifact identities frozen. Publish the source under the project owner's authorized Apache-2.0 terms and preserve existing dataset, model and fixture declarations. Place the dashboard and study assets in the source package and keep the runtime wheel focused on importable modules.

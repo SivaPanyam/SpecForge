@@ -1,0 +1,128 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=.8in,columnsep=.25in]{geometry}
+\usepackage{amsmath,array,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{SpecForge: Numerical Parity and Speculative Decoding\\ on a Memory-Constrained GPU}
+\author{Author information pending}
+\date{}
+\hypersetup{pdftitle={SpecForge: Numerical Parity and Speculative Decoding on a Memory-Constrained GPU}}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Speculative decoding trades proposal and verification work for fewer serial target calls. We integrate cached autoregression, neural speculation, and suffix-retrieval speculation, and evaluate their trade-offs on a laptop GPU. In the historical Phase 7 experiment, fixed length-four retrieval achieved a median paired speedup of \(1.080\times\) (95\% source-cluster bootstrap interval \(1.017\)--\(1.422\)). The mixed adaptive schedule failed a long-context greedy parity check. An aligned replay localized the first numerical difference to a wide target forward, before a later change in the greedy token. Canonical single-token target verification restored parity on the frozen workload. In a separately timed Phase 7.1 experiment, repaired adaptive decoding achieved \(0.975\times\) (\(0.947\)--\(0.984\)) against its own paired cached baseline. These measurements delineate the cost of preserving a reference execution schedule under the tested conditions.
+\end{abstract}
+
+\section{Introduction}
+An autoregressive decoder consumes its previous outputs. Speculative methods expose parallel target work by guessing several next tokens. On a memory-constrained device, drafting, cache growth, verification, and host-device synchronization may consume the saved time. A second issue is numerical: identical committed prefixes can yield different scores when reached through differently shaped forwards.
+
+We study these issues through a small-scale reproduction and empirical systems study. Reproduced ideas include neural rejection sampling, suffix matching, and greedy proposal verification. Engineering work includes transactional cursors, a memory-aware controller, checksummed workload manifests, and a local serving interface. The empirical contributions are a paired comparison, a trace-level parity diagnosis, and an evaluation of a reference-schedule repair. We make no priority claim for these components.
+
+\section{Related work}
+Leviathan et al.\ and Chen et al.\ independently describe speculative decoding and distribution-preserving correction \cite{leviathan,chen}. REST uses retrieval and packed tree verification \cite{rest}. We reproduce suffix matching and greedy verification using a bounded datastore. Our tree reference evaluates branches in isolation and does not implement packed tree attention. Dynamic Speculation Lookahead studies a learned draft stop decision \cite{disco}. Our controller instead uses measured request-local costs and memory feasibility across strategies. PagedAttention addresses allocation and sharing for serving workloads \cite{paged}. Here caches are request-local and dynamically grown. PyTorch documents that batched and sliced execution may round differently \cite{numeric}. Our replay characterizes one consequence for greedy decoding.
+
+\section{Autoregression and caches}
+Let \(h\) denote the committed token prefix and \(T\) the target. The conditional law \(p_h\) applies the configured vocabulary mask and sampling transformations to \(T\)'s next-token logits. An autoregressive sample has joint law \(\prod_i p_{h_i}(x_i)\), where \(h_i\) includes all previous committed tokens. Greedy decoding selects the index returned by the target argmax. Uncached generation replays the prefix each step. Cached generation prefills once, stores the past keys and values, and appends the pending token with its absolute position. For batch size \(B\), layers \(L\), context \(s\), KV heads \(H\), head dimension \(d\), and bytes per element \(b\), KV payload is \(2BLsHdb\), excluding allocator and activation overhead.
+
+A committed cursor tracks output history. A resident cursor tracks positions actually processed by a model. Between rounds the last committed token can be pending. Provisional tensors are cropped to the retained prefix before publishing the new cursor. Correction and bonus tokens can remain pending until the next forward. Mask extent tracks resident plus appended positions. Cache cleanup is request-local, including on a cancelled or failed request.
+
+\section{System architecture}
+A shared sampler and model adapter serve uncached and cached target decoding, standalone neural and retrieval engines, and adaptive decoding. The adaptive path shares one target cache across methods and owns a separate draft cache when neural proposals are admitted. Streaming emits only committed IDs through a request-local text decoder. A loopback API runs a bounded queue with a single inference worker. A dashboard consumes server-sent events and displays the experiments under separate identities.
+
+\section{Neural speculative decoding}
+The draft generates \(y_i\) from \(q_{h_i}\) with independent random state. Both laws apply the configured sampling policy at the same hypothesized prefix. The verifier accepts if \(U_i q_{h_i}(y_i)<p_{h_i}(y_i)\) with independent uniform \(U_i\). This gives accepted mass \(\min(p_h(x),q_h(x))\). On first rejection the verifier samples from
+\[
+ \begin{aligned}r_h(x)&=\frac{[p_h(x)-q_h(x)]_+}{Z_h},
+ \\ Z_h&=\sum_x [p_h(x)-q_h(x)]_+ .\end{aligned}
+\]
+The total probability after correction is \(\min(p_h,q_h)+Z_h r_h=p_h\). With no rejection, one bonus can be sampled directly from the target at the new prefix. EOS and the output budget stop the round. This is the established conditional mass identity, assuming aligned laws. It establishes neither cross-kernel equality of computed logits nor cross-engine equality for the same seed. Greedy verification instead commits the proposal while it agrees with the target argmax, and commits the target choice at the first disagreement.
+
+\section{Retrieval-based proposals}
+A token suffix queries bounded occurrence lists for prior continuations. Longer matching suffixes take priority and frequency ranks candidate continuations. Independent build, calibration, and test inputs reduce direct leakage. A lookup miss falls back to cached generation. Linear retrieval checks one candidate continuation. The isolated tree reference forks target state to test branch alternatives. Its additional state and calls are part of its cost. Stochastic retrieval requests use the cached fallback, which is disclosed by the serving layer.
+
+\section{Adaptive controller}
+At a committed boundary, the policy estimates the cost of a method and lookahead \(a\) in the current context bucket. With remaining budget \(R\), productive time \(\hat t_a\), expected committed count \(\hat n_a\) and transition charge \(\hat e_a\), it compares
+\[
+ \frac{\hat t_a+\hat e_a}{\min(\hat n_a,R)}.
+\]
+A minimum evidence threshold, improvement margin, and cooldown limit switching. Completed rounds update estimates. A neural entry catches the draft cache up to the committed history, and leaving neural releases that state. The target history persists. Additional projected tensor growth and a reserve must fit driver-reported free memory on CUDA. The normal policy also applies a soft device cap to alternatives, and bounds host-side retrieval memory. Admission is an estimate and allocator workspace and concurrent device activity can still vary.
+
+\section{Numerical parity repair}
+The historical adaptive trace for the Dracula request used a 1,024-token input. The first aligned retained KV and logit differences appeared at predictor position 1,027 during a width-nine verification block. The first different greedy choice was at zero-based output index 66, by which time the immediate forward was width one. Cached scoring tied the two candidate logits. The mixed trace separated them by 0.015625, one FP16 step at that magnitude. The diagnostic checked masks, positions, resident lengths, and aligned retained entries after crop. No invalid cache cursor or surviving rejected token was observed in the investigated trace.
+
+Independent width-one versus width-two controls showed first-row score differences with both default and math SDPA. Changing the suffix token of the width-two control left the first row unchanged. This supports a shape-sensitive numerical explanation and does not isolate a particular kernel. The repaired adaptive path prefills like cached and appends one accepted predecessor per target step under the cached masks and positions. Rejected proposal tokens never enter its greedy target cache. Given the same deterministic scores and argmax under that execution schedule, induction on the committed prefix yields the same greedy tokens. The empirical contract is pinned to the tested stack and histories. The strict replay matched all 128 output tokens.
+
+\section{Experimental setup}
+\begin{table}[h]
+\centering\small
+\caption{Pinned evaluation configuration. Full revisions and hashes are in the manifests.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Target / draft & SmolLM2-360M / SmolLM2-135M\\
+Hardware & RTX 2050, 4 GiB VRAM\\
+Platform & Windows, Python 3.12.10\\
+Torch & 2.11.0+cu128\\
+Transformers & 5.6.2\\
+Arithmetic & FP16, SDPA, batch one\\
+\bottomrule
+\end{tabular}
+\end{table}
+The stratified workload had eight fixed-budget prompts from six source clusters. Two Gutenberg works supplied held-out excerpts, with independent controlled prompts for code, mathematics, repetition, and low overlap. Input lengths were 32, 128, 512, and 1,024, and output budgets were 16, 32, 64, and 128. The manifest identifies the actual pairs. Two EOS-enabled checks are reported separately. Paired blocks shared input, budget, sampler, and model residency. Warmup observations were excluded. The timing grid used five measured repetitions per fixed-budget prompt after one warmup. Speedup is the median of within-block ratios \(t_{\rm cached}/t_{\rm method}\). The marginal 95\% percentile intervals from 5,000 source-cluster resamples use seed 702.
+
+\section{Results}
+\begin{table}[h]
+\centering\small
+\caption{Historical Phase 7. Fixed-arm comparisons use eligible paired cached baselines.}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Arm & Pairs & Ratio & 95\% interval\\
+\midrule
+Neural 1 & 10 & .906 & [.902, .960]\\
+Neural 2 & 10 & .906 & [.878, .935]\\
+Neural 4 & 15 & .711 & [.677, .748]\\
+Neural 8 & 10 & .606 & [.449, .709]\\
+Linear 4 & 40 & 1.080 & [1.017, 1.422]\\
+External subset & 25 & 1.051 & [.972, 1.200]\\
+High-overlap subset & 10 & 1.878 & [1.086, 3.357]\\
+Isolated tree 4 & 10 & .626 & [.273, .943]\\
+\bottomrule
+\end{tabular}
+\end{table}
+The v1 fixed methods passed the token gate. Overall, 263/270 measured fixed-budget executions matched, with all seven failures on the long Dracula prompt in the adaptive arms. The default adaptive estimate conditions on its 36 valid pairs out of 40. The v2 parity matrix passed 60/60 executions. The independent v2 timing grid passed all 135 measured fixed-budget executions. The default repaired policy measured \(0.975\times\) and added a median paired 227.8 ms. Comparing pooled v1 and v2 ratios does not isolate the cost of the repair because valid-pair membership and timing conditions differ.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.77\textwidth]{../../experiments/phase7/figures/02-paired-speedup.png}
+\caption{Archived Phase 7 paired ratios and source-cluster intervals. Historical adaptive intervals condition on valid runs. Phase 7.1 repaired measurements are reported separately.}
+\end{figure*}
+
+\section{Ablations}
+\begin{table}[h]
+\centering\small
+\caption{Independent Phase 7.1 speedups against paired cached.}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Arm & Pairs & Ratio & 95\% interval\\
+\midrule
+Cached & 40 & 1.000 & [1.000, 1.000]\\
+Default adaptive & 40 & .975 & [.947, .984]\\
+No hysteresis & 40 & .949 & [.881, .998]\\
+No soft cap & 15 & .902 & [.800, .959]\\
+\bottomrule
+\end{tabular}
+\end{table}
+The soft-cap comparison retained the hard memory reserve and covered only its eligible cells. The historical no-hysteresis result compares shared valid trials and applies to a different policy. The v2 timing run retained both models in memory and peaked at 1175.1 MiB allocated and 1790.0 MiB reserved. These allocator metrics measure different quantities.
+
+\section{Discussion and validity}
+Retrieval gains depended on workload overlap. The external subset interval includes unity. Neural arm medians were below unity on their measured cells. The repaired controller maintained the reference execution schedule, leaving proposal, controller, and transition work to recover without batched greedy target verification. Its observed paired median was below unity.
+
+One GPU and one model pair constrain external validity. Source-cluster resampling respects part of the dependency structure, but repeated timings do not add document diversity and secondary arms have few sources. The stratified design cannot isolate all context, task, and budget effects. The synthetic controls deliberately favor some hits. Pretraining overlap was not established. The EOS-enabled benchmark cases reached their budget, so a separate deterministic fixture exercises actual EOS termination.
+
+\section{Conclusion}
+Fixed retrieval improved paired median latency in the historical combined grid. The corrected adaptive policy preserved greedy parity in the frozen grid and incurred a median overhead against its independent paired baseline. Numerical validation belongs beside performance measurements whenever target execution changes shape.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\appendix
+\input{appendix}
+\end{document}

@@ -17,3 +17,7 @@ Send exactly one of `prompt` or `input_ids`. Token IDs enable replay of frozen i
 The result identifies requested and executed modes, any fallback, revision, device, precision, policy, termination, text, committed IDs, and timings. Engine latency and TTFT begin after admission and model/index preparation. Queue, preparation, and request time are separate measurements. Stochastic retrieval executes cached target-only and reports `stochastic_retrieval_cached`.
 
 Public errors contain `code`, `message`, and `status`. Codes include `invalid_settings`, `unsupported_model`, `unsupported_mode`, `missing_index`, `incompatible_index`, `incompatible_tokenizer`, `context_limit`, `resource_admission`, `server_busy`, `model_unavailable`, `request_cancelled`, `queue_timeout`, `request_timeout`, and `internal_inference_error`. Cancellation after a request leaves the registry returns `unknown_request`. [Streaming protocol](sse-protocol.md) · [Resource bounds](resource-admission.md)
+
+## Release validation
+
+The release workflow exercises request validation, SSE, cleanup, and cancellation with synthetic fixtures on Windows and Ubuntu. The archived pretrained smoke covers real HTTP generation and CUDA replay. [Phase 8 measurements](phase8-validation.md) · [Release checklist](release-checklist.md)

@@ -1,0 +1,20 @@
+\section{Stochastic and serving checks}
+\begin{table}[h]
+\centering\small
+\caption{Correctness and reliability checks outside the paired throughput study.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\columnwidth}>{\raggedright\arraybackslash}p{.65\columnwidth}@{}}
+\toprule
+Check & Observation\\
+\midrule
+Categorical fixture & Three law pairs, 2,500 samples each, seven outcomes per pair, absolute tolerance 0.04.\\
+Pinned CUDA smoke & Maximum aligned probability error 0.000812 at the checked positions, tolerance 0.03. Both reported residual masses normalized.\\
+HTTP coverage & Five decoding modes on CPU and CUDA. Cached and adaptive CUDA replay matched 128 archived IDs.\\
+Queue and cleanup & Overflow returned HTTP 429. Explicit cancellation and disconnect were exercised. The queue drained.\\
+CUDA HTTP memory & Peak allocation about 1175 MiB, peak process working set about 2567 MiB.\\
+\bottomrule
+\end{tabular}
+\end{table}
+The stochastic checks evaluate law alignment and seeded repeatability within an engine. The HTTP checks are single-host reliability smoke measurements.
+
+\section{Reproduction and availability}
+The repository publishes manifests, setup and calibration snapshots, interval summaries, figures, an evidence ledger, and reproduction commands. The two frozen policies require their respective engine identities and calibration snapshots. Local raw blocks, index bytes, checkpoints and generated tokens are excluded from the source release. Rebuilding workload inputs requires editions matching the manifest hashes. Ordinary offline tests require none of those assets. The serving interface binds to loopback and assumes a trusted local user.
