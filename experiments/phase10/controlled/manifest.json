@@ -1,0 +1,890 @@
+{
+  "admission": {
+    "reserve_mib": 256,
+    "workspace": "dense_fp32_attention_heads_times_prompt_squared"
+  },
+  "checkpoint_sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+  "decoding": {
+    "eos_enabled": false,
+    "greedy": true,
+    "lookahead": 4,
+    "methods": [
+      "cached",
+      "experimental_mixed_width",
+      "canonical_adaptive"
+    ],
+    "proposal": "fixed_history_tail",
+    "seed": 1001
+  },
+  "diagnostics": {
+    "channels": 8,
+    "kv_heads_sampled": [
+      0
+    ],
+    "layers": "all",
+    "logits": "full",
+    "positions": "all committed predictors",
+    "repeat_policy": "first and any mismatch"
+  },
+  "experiment_id": "9eca07bcfca6688e704bc4fa923581bb51bef8b1568a78d1d691dacc55afb790",
+  "grid": [
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 0,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 2048,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 2048,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 2048,
+      "order": [
+        "canonical_adaptive",
+        "cached",
+        "experimental_mixed_width"
+      ],
+      "repetition": 0,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 1,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "canonical_adaptive",
+        "cached",
+        "experimental_mixed_width"
+      ],
+      "repetition": 1,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 2,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 2048,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 2,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 4096,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 0,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 4096,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 0,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 4096,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 4096,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 4096,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "canonical_adaptive",
+        "cached",
+        "experimental_mixed_width"
+      ],
+      "repetition": 1,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 1,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 1,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 2,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 2,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 2,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 2,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 4096,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 0,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 0,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 8064,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 0,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 128,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 0,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 1,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 1,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "canonical_adaptive",
+        "cached"
+      ],
+      "repetition": 1,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "cached",
+        "canonical_adaptive",
+        "experimental_mixed_width"
+      ],
+      "repetition": 1,
+      "source": "low_overlap"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "canonical_adaptive",
+        "cached",
+        "experimental_mixed_width"
+      ],
+      "repetition": 2,
+      "source": "natural"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "cached",
+        "experimental_mixed_width",
+        "canonical_adaptive"
+      ],
+      "repetition": 2,
+      "source": "technical"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "experimental_mixed_width",
+        "cached",
+        "canonical_adaptive"
+      ],
+      "repetition": 2,
+      "source": "code"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "repetitive"
+    },
+    {
+      "budget": 128,
+      "diagnostic_rows": 0,
+      "input": 8064,
+      "order": [
+        "canonical_adaptive",
+        "experimental_mixed_width",
+        "cached"
+      ],
+      "repetition": 2,
+      "source": "low_overlap"
+    }
+  ],
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "device_bytes": 4294443008,
+    "driver": "610.88",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "implementation": {
+    "benchmarks/long_context/__init__.py": "68e44e46baa77a17860faf94357f4e93547153a704e0dd044c692bc30c50bb47",
+    "benchmarks/long_context/analysis.py": "a06c5497d74a4a4aae2df802fb255c5bc4e259cf410910efdcc1bb6da1ae4f75",
+    "benchmarks/long_context/config.py": "f606545d66b43b0ad2022f20e7f5b982bee429340a2794bd07c8a5266d04c464",
+    "benchmarks/long_context/diagnostics.py": "3b5a3ae5c5750e56ff87139ac367b8d1b304949727f2c925c80962c06a89e567",
+    "benchmarks/long_context/memory.py": "ecc3e30b78a18ce42a2835f6c500ebc07bc5ac5af45119a21acdc881df973847",
+    "benchmarks/long_context/phase10_2.py": "879c1bd0a073fb5a471508836a39e9c48dafc8b22f04433ee791a9fb08462d02",
+    "benchmarks/long_context/runner.py": "737fd74167b057b01c0a77c23126f64cf389f4a348bf560f98a3743ff7743e7b",
+    "benchmarks/phase3_draft.py": "5c737acbe54cc8684204e1fe8b45a6fad498453a4923203f543c34729dec571e",
+    "benchmarks/phase7_diagnose.py": "cf94d6f996fd4c3a365fe368812b909a0978ef39d1cdf2861cd7a80557088ca6",
+    "specforge/__init__.py": "bd9d0ddf36891a423162946578001b301c50392e095d6f28ee3a8018cc01dbee",
+    "specforge/__main__.py": "0d0451c322e5ac02851c6eaea08b3dabf2069efb7cbf283ce6cd6852539b6c30",
+    "specforge/adaptive.py": "3eebe9c92610ae15024b3e02ca5b16bf22ef6ef9a2aa636505a37013c660753d",
+    "specforge/api.py": "c6f6cadfb8a9735470bd65b74f4947b28e8c00097b5b29876f6e8bdfb2d91350",
+    "specforge/controller.py": "69e44803adf8d55f2c7ee47a2837c0f4dea68c2fecc50d7169b837f885e716a5",
+    "specforge/dashboard_client.py": "eef9c44323d554b6a0dfb47cec0062ad8bd31603767a283f286d3dc2968ce6dd",
+    "specforge/drafting.py": "5cf508e87dd791be3c39beb024fe907317e84e038b9d70a399b87e55ac98c710",
+    "specforge/generation.py": "c59d054fa3ff96e3a7764ec8550f4f179530398021ab17573319b3c3dd13df3f",
+    "specforge/kv_cache.py": "89fb9cf0ec9d489d154c428d8c451a59df121306d2dea913b4781a8ddbf605e3",
+    "specforge/model.py": "b51135b336b83eea327199d5b7eb776c11eb2ffac724e4d6a036eff5c7b2ac66",
+    "specforge/retrieval.py": "14e58e1676eef3a3d012712257d3f288348077f744ecc213266901e0345a6fa8",
+    "specforge/retrieval_index.py": "cbfd30c5a3acd08e1ef07fb50cf76fbfbfc1f9df110a66dcef93d03a01cb3228",
+    "specforge/sampling.py": "92fd1b2d617e65aba8265ba1122c420935b069f6e8d41e05669383fc84e17deb",
+    "specforge/serving.py": "8756fe120610b12f8969fc456d55a6f070a713973571a89920ebd588526b6d15",
+    "specforge/speculative.py": "1b8536b996a8cba49c57e94372b82639e95b7c3adde551a0ae2192ca8cfb79f4"
+  },
+  "model": {
+    "architecture": "LlamaForCausalLM",
+    "attention_heads": 15,
+    "backend": "sdpa",
+    "cache": "DynamicCache",
+    "configured_context": 8192,
+    "device_map": null,
+    "effective_limit": 8192,
+    "expected_kv_dtype": "torch.float16",
+    "identifier": "HuggingFaceTB/SmolLM2-360M",
+    "layers": [
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      }
+    ],
+    "model_type": "llama",
+    "offloading": false,
+    "parameters": 361821120,
+    "placement": [
+      "cuda:0"
+    ],
+    "quantization": null,
+    "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+    "rope": {
+      "rope_theta": 100000,
+      "rope_type": "default"
+    },
+    "sliding_window": null,
+    "validated_context": null,
+    "weight_dtype": "torch.float16",
+    "weight_storage": {
+      "cuda:0": {
+        "logical": 723642240,
+        "storage": 723642240
+      }
+    }
+  },
+  "phase": "10.2",
+  "runtime": {
+    "cuda": "12.8",
+    "python": "3.12.10",
+    "sdpa_flags": {
+      "efficient": true,
+      "flash": true,
+      "math": true
+    },
+    "threads": 2,
+    "torch": "2.11.0+cu128",
+    "transformers": "5.6.2"
+  },
+  "schema": 1,
+  "sources": {
+    "code": {
+      "license": "PSF-2.0",
+      "nested": {
+        "2048": "96b8dfe0e9345be30fd28765a099cf70b8ebbbee90be5bc36de11288f64be18b",
+        "4096": "c6150fee2e2d10eb84155b12d155f311917a49d5cdf59377880ef4f1bd7b4220",
+        "8064": "540228f4df67f9373aa408f6900fa86455cacc8fa5004e5c1bccdc6ac7110671"
+      },
+      "source": "CPython 3.12.10 Lib/argparse.py; license SHA-256 e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+      "source_sha256": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30",
+      "tokenizer": {
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+        "width": 49152
+      }
+    },
+    "low_overlap": {
+      "license": "Apache-2.0",
+      "nested": {
+        "2048": "9a8bf12565f2aea6c9f4d738ba915f46eaef575def8f111d38f6786ce7672477",
+        "4096": "e67f192136262213b224e6723b3c7c48d55f42b0de1c3117b06cb40c55f38480",
+        "8064": "873527aca6ef2ba77848e11a9b64e476d605072d64176b6cbfb5c378134119bf"
+      },
+      "source": "SpecForge deterministic independent hex records v1, seed 935552",
+      "source_sha256": "7c6b054d3e0c56c36b2e7544b866d41f43cb2ba0d011fd0827df90b1ced131f8",
+      "tokenizer": {
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+        "width": 49152
+      }
+    },
+    "natural": {
+      "license": "US public domain; Gutenberg terms",
+      "nested": {
+        "2048": "847582f3cd4a4eb943b1c3cee4978af7ca3e6d6d53946b0b6bf8a752b1093bdc",
+        "4096": "a14e0270ab80e51e11ccd130d05f6a7182fd182b046facec3b3180dcc7a76fd3",
+        "8064": "8fa6bf203dd4cc877136e3d6c8bb00e39f3d5acad5dcb969a6323c1498423d9e"
+      },
+      "source": "Project Gutenberg 345, Dracula, raw UTF-8 edition",
+      "source_sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "tokenizer": {
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+        "width": 49152
+      }
+    },
+    "repetitive": {
+      "license": "Apache-2.0",
+      "nested": {
+        "2048": "43d0a14109e86cc21858000daa59821799adce70ee9754f9e52a6a7000227918",
+        "4096": "4c74ef934f3babca45ff0bb3c12704ad9bffe3102671097ec9961ef6fc3722f9",
+        "8064": "669d3896352b677251fecae9956235dc578a60a51c34fd616b66fab0b03ea4d5"
+      },
+      "source": "SpecForge periodic control v1",
+      "source_sha256": "6412b881913e34a264a473ae5e8fcddbce9c9d2df1e1b0f3248af875337f9410",
+      "tokenizer": {
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+        "width": 49152
+      }
+    },
+    "technical": {
+      "license": "Apache-2.0",
+      "nested": {
+        "2048": "340bdb43392f4f714becf4fe5e647936019c2ebc752216088131f7c67a967632",
+        "4096": "e4417ef1b98b9b1b1144b79e4650abb6550895abc3e75acc42754b480c48c897",
+        "8064": "1fc8ed32d30a41bf5b060635a11987ed82a7e4cc987fe297a5cd41c2563ee1db"
+      },
+      "source": "SpecForge independent documentation corpus, ordered by TECHNICAL",
+      "source_sha256": "bf9f72600675e02abbf1c1c9222fdd0f377d7762169c74e0cffdd5770e35e8a9",
+      "tokenizer": {
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+        "width": 49152
+      }
+    }
+  }
+}

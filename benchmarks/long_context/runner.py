@@ -111,11 +111,15 @@ def evaluate(target, profile, tokens, budget, args, index, order):
     for name, row in rows.items():
         row["parity"] = parity(baseline, row["output"], len(tokens))
         row["theoretical_final_bytes"] = payload(layout, row["cursor"]["resident"], itemsize=itemsize)
-    if args.diagnostic_rows:
+    diagnostic_rows = args.diagnostic_rows
+    if getattr(args, "diagnose_on_mismatch", False) and any(not row["parity"]["exact"] for row in rows.values()):
+        diagnostic_rows = budget
+    if diagnostic_rows:
         reference = None
         try:
             for name in METHODS:
-                output, report = trace(runs[name], len(tokens), args.diagnostic_rows, args.sample_elements)
+                output, report = trace(runs[name], len(tokens), diagnostic_rows, args.sample_elements,
+                                       full_logits=getattr(args, "full_logits", False))
                 row = rows[name]
                 row["diagnostic_replay_parity"] = parity(row["output"], output, len(tokens))
                 if name == "cached":
@@ -123,7 +127,8 @@ def evaluate(target, profile, tokens, budget, args, index, order):
                 if not row["diagnostic_replay_parity"]["exact"]:
                     result["status"] = "diagnostic_replay_mismatch"
                 row["diagnostics"] = aligned(reference, report)
-                row["diagnostics"].update(forwards=report["forwards"], top_rows=report["rows"])
+                row["diagnostics"].update(forwards=report["forwards"], top_rows=report["rows"],
+                                          rollback=report["rollback"])
                 row["cache_storage"] = report["cache"]
                 ratio = {}
                 for domain, counts in report["cache"]["devices"].items():
