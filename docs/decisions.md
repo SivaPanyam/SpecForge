@@ -66,3 +66,7 @@ Use one local inference worker, bounded admission, and cooperative request cance
 ## Phase 9 release decisions
 
 Use a venue-neutral two-column manuscript and characterize SpecForge as an empirical study and scaled reproduction. Keep historical v1 and repaired v2 artifact identities frozen. Publish the source under the project owner's authorized Apache-2.0 terms and preserve existing dataset, model and fixture declarations. Place the dashboard and study assets in the source package and keep the runtime wheel focused on importable modules.
+
+## Phase 10.1 isolation
+
+Keep the production schedule and historical data intact. Reuse the archived diagnostic subclass for the mixed-width arm and force matching lookaheads through the existing controller gates. Keep synchronized timing and sampled numerical diagnostics in separate passes. Publish immutable summaries and identify started but incomplete cells explicitly.

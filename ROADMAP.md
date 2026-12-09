@@ -47,4 +47,9 @@ The canonical v2 policy passed the full frozen greedy matrix and the archived mi
 
 Use the measured Phase 7 and 7.1 artifacts for research claims. Audit model and dataset provenance, package the local deployment instructions, and confirm that published claims remain within the validated numerical and operational scope. Keep the Phase 8 HTTP snapshots separate from the research timing dataset. [Validation](docs/phase8-validation.md)
 
-The Phase 9 candidate adds the audited manuscript and reproducibility package. The [release checklist](docs/release-checklist.md) tracks validation and publication. The project roadmap ends at the research release candidate, with broader hardware and serving evaluation recorded as limitations.
+The Phase 9 candidate adds the audited manuscript and reproducibility package. The [release checklist](docs/release-checklist.md) tracks validation and publication. The research release candidate closes the original roadmap. The extension below studies long-context numerical parity.
+
+
+## Phase 10 research extension
+
+The extension focuses exclusively on numerical parity as KV cache grows. Phase 10.1 provides the harness. Before Phase 10.2, freeze independent sources and nested prefixes, verify admission for every request, and require actual mixed-width coverage. Use the same pinned SmolLM2 FP16 CUDA SDPA configuration. [Phase 10 roadmap](research/phase10/research-plan.md)

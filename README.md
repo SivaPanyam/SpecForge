@@ -70,3 +70,7 @@ Phase 8 exposes the existing inference engines through a localhost-only FastAPI 
 The v1.0.0-rc1 candidate packages the local inference engine and preserves the separate historical and repaired studies. Fixed retrieval reached **1.080× [1.017, 1.422]** in Phase 7. Canonical adaptive greedy preserved tested parity and measured **0.975× [0.947, 0.984]** against cached decoding in Phase 7.1.
 
 [Release notes](RELEASE_NOTES.md) · [Manuscript](research/manuscript/README.md) · [Evidence audit](research/evidence-audit.md) · [Reproduction](docs/reproducibility.md) · [Limitations](docs/limitations.md) · [Apache-2.0 license](LICENSE)
+
+## Long-context numerical parity extension
+
+Phase 10 investigates exact greedy token parity as KV storage grows. The research harness pairs cached target, experimental mixed-width and canonical adaptive execution and reports parity, sampled numerical differences and memory by device. [Research plan](research/phase10/research-plan.md) · [Benchmark instructions](docs/long-context-benchmarking.md)

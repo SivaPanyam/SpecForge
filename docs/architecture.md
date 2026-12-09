@@ -59,3 +59,7 @@ FastAPI admits bounded requests to a single inference worker. The model manager 
 ## Release scope
 
 The candidate packages inference and serving modules in a Python wheel. The source distribution also includes experiment manifests, benchmark runners and the dashboard entry point. The manuscript traces the engineering components and studied schedules. [Release notes](../RELEASE_NOTES.md) · [Manuscript](../research/manuscript/README.md)
+
+## Phase 10 research harness
+
+The benchmark layer profiles model geometry, freezes prompt and runtime identities, and calls the existing cached and adaptive engines. Mixed-width verification is exposed through the archived diagnostic subclass. Separate diagnostic passes inspect same-history KV samples and backing storage. [Benchmark structure](long-context-benchmarking.md)

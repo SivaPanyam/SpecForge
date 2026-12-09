@@ -1,0 +1,17 @@
+{
+  "kind": "analytical",
+  "model": "meta-llama/Llama-3.1-8B",
+  "architecture": "LlamaForCausalLM",
+  "configured_context": 131072,
+  "validated_context": null,
+  "attention_heads": 32,
+  "kv_heads": 8,
+  "layers": 32,
+  "head_dim": 128,
+  "batch": 1,
+  "kv_dtype": "float16",
+  "kv_itemsize": 2,
+  "approximate_weight_bytes": 4900000000,
+  "configuration_reference": "https://huggingface.co/unsloth/Llama-3.1-8B/blob/main/config.json",
+  "official_model": "https://huggingface.co/meta-llama/Llama-3.1-8B"
+}
