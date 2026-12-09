@@ -334,3 +334,7 @@ Added the named author and contact details to the manuscript. Tectonic compiled 
 ## Manuscript layout update
 
 Moved references after both appendices and kept Table 4 in Appendix A. The five-page Tectonic build passed citation and overflow checks, and all pages were inspected after Poppler rendering.
+
+## Phase 10.1 long-context parity infrastructure
+
+Implementation checkpoint ed306dc. The baseline passed 99 tests and the expanded suite passed 111 with zero failures or skips. Ran unittest discovery, the pinned CPU BF16 and RTX 2050 CUDA FP16 smoke commands, paired analysis, and the release link and hash checks. All four cells had exact parity against cached for both verification paths. Mixed-width sampled differences appeared in all four, with none observed in canonical. At 1,024 inputs plus 16 outputs, CUDA canonical KV storage was 40.586 MiB and mixed-width storage was 40.625 MiB. Maximum allocated CUDA memory was 917.542 MiB, and maximum reservation was 1,052 MiB. The hosted Windows and Ubuntu jobs and manuscript build passed. No Llama weights were acquired. [Validation, commands and limitations](docs/phase10-validation.md)

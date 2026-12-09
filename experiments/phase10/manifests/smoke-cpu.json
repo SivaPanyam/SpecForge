@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "budget": 16,
+      "effective_input": 64,
+      "requested_input": 64,
+      "token_sha": "52268426026fa6ba635a9cba87b93711b8ceebf2de77fafebaeb18b735215039"
+    },
+    {
+      "budget": 16,
+      "effective_input": 256,
+      "requested_input": 256,
+      "token_sha": "673d9de4762a50e308b8a3466bd31cf8baf54fb2b66aae715a783cd356912e60"
+    }
+  ],
+  "checkpoint_sha": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+  "diagnostics": {
+    "elements": 8,
+    "rows": 4
+  },
+  "experiment_id": "5ce8c3c6165c0d3d7880716c1da1e87ebbcff719ca1dd2a0b094c51c6bd81a1b",
+  "git": "ed306dc51f616ef4d6835fe1d847dc97c8276dc5",
+  "implementation": {
+    "benchmarks/long_context/__init__.py": "68e44e46baa77a17860faf94357f4e93547153a704e0dd044c692bc30c50bb47",
+    "benchmarks/long_context/analysis.py": "a06c5497d74a4a4aae2df802fb255c5bc4e259cf410910efdcc1bb6da1ae4f75",
+    "benchmarks/long_context/config.py": "f606545d66b43b0ad2022f20e7f5b982bee429340a2794bd07c8a5266d04c464",
+    "benchmarks/long_context/diagnostics.py": "84fc085846ed229990f662f5a1e8d221af056708c149c8e1a696f491da667daa",
+    "benchmarks/long_context/memory.py": "ecc3e30b78a18ce42a2835f6c500ebc07bc5ac5af45119a21acdc881df973847",
+    "benchmarks/long_context/runner.py": "9867291cb69bb6278e941bab9237767f8f7705a5cfcf0d8e6aebd63096e4b854",
+    "benchmarks/phase3_draft.py": "5c737acbe54cc8684204e1fe8b45a6fad498453a4923203f543c34729dec571e",
+    "benchmarks/phase7_diagnose.py": "cf94d6f996fd4c3a365fe368812b909a0978ef39d1cdf2861cd7a80557088ca6",
+    "specforge/__init__.py": "bd9d0ddf36891a423162946578001b301c50392e095d6f28ee3a8018cc01dbee",
+    "specforge/__main__.py": "0d0451c322e5ac02851c6eaea08b3dabf2069efb7cbf283ce6cd6852539b6c30",
+    "specforge/adaptive.py": "3eebe9c92610ae15024b3e02ca5b16bf22ef6ef9a2aa636505a37013c660753d",
+    "specforge/api.py": "c6f6cadfb8a9735470bd65b74f4947b28e8c00097b5b29876f6e8bdfb2d91350",
+    "specforge/controller.py": "69e44803adf8d55f2c7ee47a2837c0f4dea68c2fecc50d7169b837f885e716a5",
+    "specforge/dashboard_client.py": "eef9c44323d554b6a0dfb47cec0062ad8bd31603767a283f286d3dc2968ce6dd",
+    "specforge/drafting.py": "5cf508e87dd791be3c39beb024fe907317e84e038b9d70a399b87e55ac98c710",
+    "specforge/generation.py": "c59d054fa3ff96e3a7764ec8550f4f179530398021ab17573319b3c3dd13df3f",
+    "specforge/kv_cache.py": "89fb9cf0ec9d489d154c428d8c451a59df121306d2dea913b4781a8ddbf605e3",
+    "specforge/model.py": "b51135b336b83eea327199d5b7eb776c11eb2ffac724e4d6a036eff5c7b2ac66",
+    "specforge/retrieval.py": "14e58e1676eef3a3d012712257d3f288348077f744ecc213266901e0345a6fa8",
+    "specforge/retrieval_index.py": "cbfd30c5a3acd08e1ef07fb50cf76fbfbfc1f9df110a66dcef93d03a01cb3228",
+    "specforge/sampling.py": "92fd1b2d617e65aba8265ba1122c420935b069f6e8d41e05669383fc84e17deb",
+    "specforge/serving.py": "8756fe120610b12f8969fc456d55a6f070a713973571a89920ebd588526b6d15",
+    "specforge/speculative.py": "1b8536b996a8cba49c57e94372b82639e95b7c3adde551a0ae2192ca8cfb79f4"
+  },
+  "index_sha": null,
+  "lookahead": 4,
+  "methods": [
+    "cached",
+    "experimental_mixed_width",
+    "canonical_adaptive"
+  ],
+  "model": {
+    "architecture": "LlamaForCausalLM",
+    "attention_heads": 15,
+    "backend": "sdpa",
+    "cache": "DynamicCache",
+    "configured_context": 8192,
+    "device_map": null,
+    "effective_limit": 8192,
+    "expected_kv_dtype": "torch.bfloat16",
+    "identifier": "HuggingFaceTB/SmolLM2-360M",
+    "layers": [
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 5,
+        "window": null
+      }
+    ],
+    "model_type": "llama",
+    "offloading": false,
+    "parameters": 361821120,
+    "placement": [
+      "cpu"
+    ],
+    "quantization": null,
+    "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+    "rope": {
+      "rope_theta": 100000,
+      "rope_type": "default"
+    },
+    "sliding_window": null,
+    "validated_context": null,
+    "weight_dtype": "torch.bfloat16",
+    "weight_storage": {
+      "cpu": {
+        "logical": 723642240,
+        "storage": 723642240
+      }
+    }
+  },
+  "provenance": {
+    "available_tokens": 237923,
+    "kind": "natural",
+    "license": "US public domain; Gutenberg terms",
+    "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+    "source": "Gutenberg 345",
+    "tokenizer": {
+      "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+      "width": 49152
+    }
+  },
+  "repetitions": 1,
+  "reserve_mib": 256,
+  "runtime": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cuda": null,
+    "gpu": null,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "threads": 2,
+    "torch": "2.11.0+cpu",
+    "transformers": "5.6.2"
+  },
+  "schedule": "fixed_history_tail",
+  "schema": 1,
+  "seed": 1001
+}

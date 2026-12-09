@@ -53,3 +53,5 @@ The Phase 9 candidate adds the audited manuscript and reproducibility package. T
 ## Phase 10 research extension
 
 The extension focuses exclusively on numerical parity as KV cache grows. Phase 10.1 provides the harness. Before Phase 10.2, freeze independent sources and nested prefixes, verify admission for every request, and require actual mixed-width coverage. Use the same pinned SmolLM2 FP16 CUDA SDPA configuration. [Phase 10 roadmap](research/phase10/research-plan.md)
+
+Phase 10.2 entry requirements are the pinned CUDA FP16 SDPA model and tokenizer, a predeclared multi-source grid with exact source hashes and one fixed proposal schedule, and recorded live headroom for each cell. Start at 2,048 and 4,096 input tokens and test up to 8,064 with a 128-token generation budget only when admitted. Freeze a separately validated workspace estimate before lifting the conservative dense-attention allowance. Keep diagnostic passes separate from timing, retain all parity failures, and mark cells without a wide decode forward. [Phase 10.1 validation](docs/phase10-validation.md)

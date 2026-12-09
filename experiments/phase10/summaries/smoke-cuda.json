@@ -1,0 +1,152 @@
+{
+  "comparison_sha": "9089883698ba208e3e39b852d3577f72dc152dec73fbd4459bfc8960b0509172",
+  "experiment_id": "cde29229e9b4d683ea2bb1192960280f673db448a58176930554922600d97b29",
+  "groups": [
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        1
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cuda:0": 0.004471601878851074
+      },
+      "median_latency": 1.3584411998745054,
+      "median_logit_margin": 5.5234375,
+      "median_throughput": 11.778205785777184,
+      "method": "cached",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 756103168,
+      "peak_host_bytes": 2391130112,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.29085032619428486
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cuda:0": 0.004471601878851074
+      },
+      "median_latency": 4.670585100073367,
+      "median_logit_margin": 5.5234375,
+      "median_throughput": 3.4256949947767072,
+      "method": "canonical_adaptive",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 755831296,
+      "peak_host_bytes": 2391126016,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.9095861675014183
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0.025390625,
+      "median_cache_to_weight": {
+        "cuda:0": 0.004528204434279569
+      },
+      "median_latency": 1.4934716999996454,
+      "median_logit_margin": 5.51953125,
+      "median_throughput": 10.7132930607281,
+      "method": "experimental_mixed_width",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 755831296,
+      "peak_host_bytes": 2446848000,
+      "runs": 1,
+      "sampled_first_differences": [
+        64
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        1
+      ],
+      "input": 1024,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cuda:0": 0.0588100550902059
+      },
+      "median_latency": 1.4755391001235694,
+      "median_logit_margin": 0.9140625,
+      "median_throughput": 10.843494420893405,
+      "method": "cached",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 962113024,
+      "peak_host_bytes": 2507726848,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        1.2528426804995199
+      ],
+      "input": 1024,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cuda:0": 0.0588100550902059
+      },
+      "median_latency": 1.1777528999373317,
+      "median_logit_margin": 0.9140625,
+      "median_throughput": 13.585192616253682,
+      "method": "canonical_adaptive",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 962112000,
+      "peak_host_bytes": 2507649024,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.895634542286499
+      ],
+      "input": 1024,
+      "max_sampled_kv_delta": 0.0079345703125,
+      "median_cache_to_weight": {
+        "cuda:0": 0.058866657645634396
+      },
+      "median_latency": 1.6474790000356734,
+      "median_logit_margin": 0.921875,
+      "median_throughput": 9.71180816244307,
+      "method": "experimental_mixed_width",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": 961661440,
+      "peak_host_bytes": 2507583488,
+      "runs": 1,
+      "sampled_first_differences": [
+        1024
+      ]
+    }
+  ],
+  "interval_reason": "one independently pinned source per manifest",
+  "intervals": null,
+  "source_cluster": "Gutenberg 345",
+  "source_clusters": 1,
+  "status_counts": {
+    "measured": 2
+  },
+  "validated_canonical_context": 1040
+}

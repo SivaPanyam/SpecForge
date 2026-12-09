@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.1 · Long-context parity infrastructure
+
+- Added model-derived KV memory profiles, immutable resumption, three paired execution paths and bounded matched-prefix diagnostics. Passed 111 offline tests and four pinned CPU/CUDA smoke cells. [Validation](docs/phase10-validation.md)
+
 ## Manuscript layout update
 
 - Moved the bibliography to the final page and kept Table 4 in Appendix A. Rebuilt and inspected the five-page manuscript.

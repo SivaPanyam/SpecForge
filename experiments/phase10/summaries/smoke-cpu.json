@@ -1,0 +1,152 @@
+{
+  "comparison_sha": "c5cf33222ceae5524ac141538aa41911bf1ecbf6d26a325d557faad8b0b81b8a",
+  "experiment_id": "5ce8c3c6165c0d3d7880716c1da1e87ebbcff719ca1dd2a0b094c51c6bd81a1b",
+  "groups": [
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        1
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cpu": 0.004471601878851074
+      },
+      "median_latency": 5.308033100096509,
+      "median_logit_margin": 5.28125,
+      "median_throughput": 3.0142992137161113,
+      "method": "cached",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1115615232,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.9951981613133332
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cpu": 0.004471601878851074
+      },
+      "median_latency": 5.333644400117919,
+      "median_logit_margin": 5.28125,
+      "median_throughput": 2.9998250351385,
+      "method": "canonical_adaptive",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1115435008,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.6071601464810451
+      ],
+      "input": 64,
+      "max_sampled_kv_delta": 0.1796875,
+      "median_cache_to_weight": {
+        "cpu": 0.004528204434279569
+      },
+      "median_latency": 8.74239379982464,
+      "median_logit_margin": 5.34375,
+      "median_throughput": 1.8301623521375732,
+      "method": "experimental_mixed_width",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1116180480,
+      "runs": 1,
+      "sampled_first_differences": [
+        65
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        1
+      ],
+      "input": 256,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cpu": 0.015339292521122039
+      },
+      "median_latency": 15.444590599974617,
+      "median_logit_margin": 0.6875,
+      "median_throughput": 1.0359614193998963,
+      "method": "cached",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1153789952,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.9752741710811937
+      ],
+      "input": 256,
+      "max_sampled_kv_delta": 0,
+      "median_cache_to_weight": {
+        "cpu": 0.015339292521122039
+      },
+      "median_latency": 15.836152599891648,
+      "median_logit_margin": 0.6875,
+      "median_throughput": 1.0103464145773307,
+      "method": "canonical_adaptive",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1153789952,
+      "runs": 1,
+      "sampled_first_differences": [
+        null
+      ]
+    },
+    {
+      "budget": 16,
+      "eligible_paired_speedups": [
+        0.7805876606669783
+      ],
+      "input": 256,
+      "max_sampled_kv_delta": 0.140625,
+      "median_cache_to_weight": {
+        "cpu": 0.015395895076550535
+      },
+      "median_latency": 19.785850299987942,
+      "median_logit_margin": 0.75,
+      "median_throughput": 0.8086587009106073,
+      "method": "experimental_mixed_width",
+      "mismatches": [],
+      "parity_rate": 1,
+      "peak_cuda_bytes": null,
+      "peak_host_bytes": 1149812736,
+      "runs": 1,
+      "sampled_first_differences": [
+        256
+      ]
+    }
+  ],
+  "interval_reason": "one independently pinned source per manifest",
+  "intervals": null,
+  "source_cluster": "Gutenberg 345",
+  "source_clusters": 1,
+  "status_counts": {
+    "measured": 2
+  },
+  "validated_canonical_context": 272
+}

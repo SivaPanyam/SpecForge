@@ -10,11 +10,13 @@ $base = @('--model','models/tokenizers/SmolLM2-360M',
   '--source','data/phase7/345.txt',
   '--source-sha','96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28',
   '--source-id','Gutenberg 345','--license','US public domain; Gutenberg terms',
-  '--lengths','64','1024','--budgets','16','--diagnostic-rows','16',
-  '--output','results/phase10-smoke')
-.\.venv-phase9\Scripts\python.exe -m benchmarks.long_context.runner @base --device cpu --dtype bfloat16
-.\.venv-cuda\Scripts\python.exe -m benchmarks.long_context.runner @base --device cuda --dtype float16
+  '--budgets','16','--diagnostic-rows','4',
+  '--output','results/phase10-validation')
+.\.venv-phase9\Scripts\python.exe -m benchmarks.long_context.runner @base --lengths 64 256 --device cpu --dtype bfloat16
+.\.venv-cuda\Scripts\python.exe -m benchmarks.long_context.runner @base --lengths 64 1024 --device cuda --dtype float16
 .\.venv-phase9\Scripts\python.exe -m benchmarks.long_context.analysis $run --output "$run/summary.json"
 ```
 
 Set `$run` to the hashed run directory printed by the runner. Reuse the same options and repository state to resume unclaimed cells. A started cell with no complete JSON stays marked incomplete. Use a fresh output root to repeat failed or interrupted attempts without replacing evidence. The manifest records frozen configuration and tokenizer/source hashes; cell records retain local exact prompt and output token IDs. Pass `--diagnostic-rows 0` for timing-only runs. Set `--kind` to natural, technical, code, repetitive, or low_overlap so conditions remain visible. Pass both `--index` and `--index-sha` for a pinned index. The output schema is paired by prompt, context, budget and repetition. [Methodology](../research/phase10/methodology.md)
+
+Tokenizing the full source may emit a tokenizer context warning. Only the validated prefix is forwarded to the model. [Measured smoke results](phase10-validation.md)
