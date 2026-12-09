@@ -21,3 +21,5 @@ Dependency versions are fixed in the lock. Validate declared license expressions
 | HTTPX | 0.29.0 | BSD-3-Clause |
 
 The audit uses installed distribution metadata and license files where present. Transitive software is resolved by the lock and installed separately. Distribution metadata is an inventory rather than a legal opinion or exhaustive audit of vendored native components.
+
+The [installed distribution inventory](dependency-licenses.csv) records 68 distributions, including SpecForge. All except protobuf contained an expression, classifier or license-file declaration. Protobuf's upstream BSD-3-Clause license is documented separately because the installed wheel metadata provides no declaration in those fields. [Protobuf license](https://github.com/protocolbuffers/protobuf/blob/main/LICENSE)

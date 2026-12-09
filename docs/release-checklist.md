@@ -9,3 +9,9 @@ Candidate version is `1.0.0rc1` in Python packaging and `v1.0.0-rc1` for the Git
 - Integration scope is loopback. The Phase 8 CPU, CUDA and dashboard integration logs are archived locally. [Integration results](phase8-validation.md) · [Limitations](limitations.md)
 
 The release candidate is intended for research evaluation. A stable release is a separate publication decision.
+
+## Release validation results
+
+The isolated Windows Python 3.12.10 environment installed 68 locked distributions and passed dependency consistency. The wheel and source archive built successfully. The first release CI run at `358466b` passed the full offline suite, verified the wheel from outside the source checkout, and built packages on Windows and Ubuntu. The Ubuntu manuscript job also passed. The Windows Tectonic 0.17 build produced four pages with one archived figure, four tables, and six resolved references. All four pages were inspected after rendering with Poppler. [GitHub Actions](https://github.com/SivaPanyam/SpecForge/actions/runs/48235903380) · [Artifact inventory](../research/release-artifacts.md)
+
+Hosted checks use CPU fixtures. The pretrained CPU BF16, CUDA FP16 and live dashboard evidence comes from the separately scoped localhost validation, with the inference and serving modules unchanged through Phase 9. The staged file review checked for accidental weights, environment files, generated research dumps and credentials. This was a targeted repository review.
