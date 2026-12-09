@@ -330,3 +330,7 @@ The final local replays passed CPU BF16, RTX 2050 CUDA FP16 and live Streamlit i
 ## Manuscript authorship update
 
 Added the named author and contact details to the manuscript. Tectonic compiled the four-page PDF and Poppler rendered all pages for visual inspection.
+
+## Manuscript layout update
+
+Moved references after both appendices and kept Table 4 in Appendix A. The five-page Tectonic build passed citation and overflow checks, and all pages were inspected after Poppler rendering.

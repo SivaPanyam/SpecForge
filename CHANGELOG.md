@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuscript layout update
+
+- Moved the bibliography to the final page and kept Table 4 in Appendix A. Rebuilt and inspected the five-page manuscript.
+
 ## Manuscript authorship update
 
 - Credited Panyam Siva and added author contact details. Recompiled and inspected the four-page manuscript.

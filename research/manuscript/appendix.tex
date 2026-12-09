@@ -1,5 +1,7 @@
 \section{Stochastic and serving checks}
-\begin{table}[h]
+The stochastic checks evaluate law alignment and seeded repeatability within an engine. The HTTP checks are single-host reliability smoke measurements.
+
+\begin{table}[H]
 \centering\small
 \caption{Correctness and reliability checks outside the paired throughput study.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\columnwidth}>{\raggedright\arraybackslash}p{.65\columnwidth}@{}}
@@ -14,7 +16,8 @@ CUDA HTTP memory & Peak allocation about 1175 MiB, peak process working set abou
 \bottomrule
 \end{tabular}
 \end{table}
-The stochastic checks evaluate law alignment and seeded repeatability within an engine. The HTTP checks are single-host reliability smoke measurements.
 
+
+\newpage
 \section{Reproduction and availability}
 The repository publishes manifests, setup and calibration snapshots, interval summaries, figures, an evidence ledger, and reproduction commands. The two frozen policies require their respective engine identities and calibration snapshots. Local raw blocks, index bytes, checkpoints and generated tokens are excluded from the source release. Rebuilding workload inputs requires editions matching the manifest hashes. Ordinary offline tests require none of those assets. The serving interface binds to loopback and assumes a trusted local user.

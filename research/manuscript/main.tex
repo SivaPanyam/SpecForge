@@ -1,6 +1,6 @@
 \documentclass[10pt,twocolumn]{article}
 \usepackage[letterpaper,margin=.8in,columnsep=.25in]{geometry}
-\usepackage{amsmath,array,booktabs,graphicx}
+\usepackage{amsmath,array,booktabs,float,graphicx}
 \usepackage[hidelinks]{hyperref}
 \title{SpecForge: Numerical Parity and Speculative Decoding\\ on a Memory-Constrained GPU}
 \author{Panyam Siva\\[2pt]\small \href{mailto:sivapanyam1@gmail.com}{sivapanyam1@gmail.com}\quad\textbar\quad 9742999635}
@@ -121,8 +121,10 @@ One GPU and one model pair constrain external validity. Source-cluster resamplin
 \section{Conclusion}
 Fixed retrieval improved paired median latency in the historical combined grid. The corrected adaptive policy preserved greedy parity in the frozen grid and incurred a median overhead against its independent paired baseline. Numerical validation belongs beside performance measurements whenever target execution changes shape.
 
-\bibliographystyle{plain}
-\bibliography{references}
+\newpage
 \appendix
 \input{appendix}
+\onecolumn
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
