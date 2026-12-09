@@ -56,3 +56,7 @@ The Phase 6 controller chooses among cached target-only decoding, exact neural s
 ### Reproducible evaluation
 
 Phase 7 records a frozen workload matrix, source hashes, paired measurements, confidence intervals and controller regret. [Experiment design](docs/phase7-experiment-design.md) · [Reproduction](docs/phase7-reproduction.md) · [Research results](research/phase7-results.md)
+
+### Adaptive greedy numerical contract
+
+The corrected adaptive greedy policy verifies proposals using the canonical cached target schedule. The target prefills once and scores only committed predecessors, one token per post-prefill forward. The standalone fixed paths retain their existing schedules. [Numerical correctness](docs/numerical-correctness.md) · [Parity investigation](docs/phase7-parity-investigation.md) · [V2 validation](docs/phase7-v2-validation.md)

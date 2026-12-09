@@ -23,3 +23,7 @@ python -m specforge generate --cache-mode adaptive --model models/tokenizers/Smo
 ```
 
 Supply the relevant local draft/index and matching `--calibration` snapshot for optional arms, or add `--explore` for live measurements. Use `--lookaheads`, `--adaptive-strategies`, `--reserve-mib`, `--min-observations`, `--min-improvement`, `--min-rounds` and `--cooldown-tokens` to configure selection. `--controller-telemetry` writes bounded request traces to standard error without including prompt text. [Calibration](controller-calibration.md) · [Memory policy](hardware-policy.md)
+
+## Greedy schedule and v2 calibration
+
+The current greedy controller scores accepted predecessors one at a time against the target, using the same prefill, mask and position semantics as cached target-only. Proposal selection and request-local strategy telemetry remain active. The target cache never receives a rejected greedy proposal. The v2 policy version invalidates old greedy calibration values because the verification work changed. The earlier packed-target timing applies to the historical v1 schedule. [V2 validation](phase7-v2-validation.md)

@@ -41,3 +41,7 @@ Freeze a short/medium calibration set before evaluating the controller on held-o
 ## Phase 7 formal paired evaluation
 
 The frozen Phase 7 manifest assigns source-level partitions and a compute-bounded stratified matrix. Primary comparisons use the same cached request, exact input IDs, fixed output budget and model residency. Source-cluster percentile intervals use 5000 resamples and are reported with their cluster counts. Failed parity checks invalidate performance claims while preserving the original records. [Design](../docs/phase7-experiment-design.md) · [Results](phase7-results.md)
+
+## Phase 7.1 parity and timing
+
+Preserve the frozen v1 run identity and record the canonical greedy policy as a separate implementation. Replay the failing input and archived choices against cached, equivalent-width and fresh cache controls. Require exact output equality on every original cell before collecting new repeated adaptive timings. A new bootstrap interval concerns only the new independent pairs. [Investigation](../docs/phase7-parity-investigation.md) · [V2 validation](../docs/phase7-v2-validation.md)

@@ -152,3 +152,25 @@ class Phase7Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "measured, valid"):
                 make_figures(directory, output)
             self.assertFalse(output.exists())
+
+    def test_v2_timing_gate_requires_every_arm_of_every_parity_block(self):
+        from benchmarks.phase7_v2 import require_parity
+
+        manifest, _ = design()
+        case = manifest["cases"][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "raw").mkdir()
+            manifest_bytes = json_bytes(manifest)
+            (path / "manifest.json").write_bytes(manifest_bytes)
+            sha = digest(manifest_bytes)
+            (path / "raw/ledger.json").write_bytes(json_bytes(dict(
+                manifest=sha, missing=[], invalid_arm_records=0, completed=["case--00"]
+            )))
+            block = dict(manifest=sha, case=case, repeat=0, rows={"B0": {"valid": True}})
+            (path / "raw/case--00.json").write_bytes(json_bytes(block))
+            with self.assertRaisesRegex(ValueError, "invalid parity block"):
+                require_parity(path, manifest)
+            block["rows"]["B7"] = {"valid": True}
+            (path / "raw/case--00.json").write_bytes(json_bytes(block))
+            self.assertEqual(require_parity(path, manifest), sha)

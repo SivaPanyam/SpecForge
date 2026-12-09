@@ -63,3 +63,8 @@
 
 - Added source-pinned preparation, frozen benchmark manifests, resumable paired evaluation, correctness gates, source-cluster confidence intervals, controller regret, and reproducible figures.
 - Ran all 50 planned CUDA blocks and the pinned CPU BF16 validation. Length-four retrieval reached 1.080× in the mixed grid and 1.051× on the external-index subset. Seven of 270 measured fixed-budget adaptive arm records diverged. Replay reproduced a one-FP16-step ranking change. Phase 7 is partially validated. [Detailed results and limitations](research/phase7-results.md)
+
+## Phase 7.1
+
+- Reproduced the long-context adaptive divergence and traced the first difference to a width-nine target block. Canonical single-token target verification restores greedy parity without reconstructing the target cache.
+- Passed all 60 v2 frozen-matrix arm executions and all 135 independent fixed-budget timing arms. Default adaptive measured 0.975× cached on the independent pairs. [Validation and results](docs/phase7-v2-validation.md)

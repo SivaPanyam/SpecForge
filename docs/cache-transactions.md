@@ -9,3 +9,7 @@ Exceptions and cancellations before commit restore entry boundaries, even after 
 ## Adaptive transitions
 
 The adaptive engine keeps the target transaction cursor across every strategy. A new strategy sees the same committed history and pending token. The target cache stays resident during method changes. Neural entry prefills only the independent draft cache. Retrieval lookup failures detected before target mutation can use a cached target step. A target-forward exception propagates after transaction cleanup. [Switching and sampling](adaptive-controller.md)
+
+## V2 greedy cache contract
+
+An adaptive greedy transaction scores the previously pending ID once. It then scores a proposed ID only after the target accepts it and needs the successor's law. The target cursor ends at the same resident boundary as cached autoregression, including a terminal accepted ID that remains pending. The v2 commit checks that it retains exactly one pending token and never crops a rejected target proposal. The draft remains independently transactional. [Numerical contract](numerical-correctness.md)

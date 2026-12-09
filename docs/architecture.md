@@ -47,3 +47,7 @@ SpeculativeEngine scores one target block per round and applies exact conditiona
 ## Phase 7
 
 The evaluation runner consumes a frozen manifest, verified token fixtures and indexes, and the existing decoding engines. It records complete paired blocks, resumes by block ID, and validates parity before deriving speedups. Analysis and plotting run offline from those records. [Frozen protocol](phase7-experiment-design.md)
+
+## Canonical adaptive greedy verification
+
+Phase 7.1 keeps the controller and proposal sources while using the cached target's one-token decode geometry for greedy decisions. Only accepted predecessors reach the target cache. Stochastic verified blocks retain the earlier execution path and calibration identity. [Correctness contract](numerical-correctness.md)

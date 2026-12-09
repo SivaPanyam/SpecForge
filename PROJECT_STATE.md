@@ -300,3 +300,7 @@ The 270 fixed-budget measured runs include 263 parity-valid outputs and seven ad
 Linear retrieval length four measured 1.080× [1.017, 1.422] across the mixed grid and 1.051× [0.972, 1.200] on the external-index subset. Default adaptive measured 1.001× [0.950, 1.024] on 36 valid pairs. Median regret against the same-pair cached/linear oracle was 13.28% [7.58%, 35.96%]. Published the frozen manifest, aggregate summary, calibration snapshots, and 11 real-measurement figures. Raw data remains local. [Results](research/phase7-results.md) · [Reproduction](docs/phase7-reproduction.md)
 
 Phase 7 is partially validated pending exact parity across the failing mixed-strategy long-context scenario and a fresh full-matrix gate. [Phase 8 prerequisites](ROADMAP.md#phase-8-prerequisites)
+
+## Phase 7.1 · Canonical adaptive greedy
+
+The original Phase 7 record remains immutable. The repair checkpoint is `93f0c8b4a8e8bf56ae86cc9fed52aa2cbc8312a9`. The archived mixed path reproduced a first aligned difference at position 1027 and a token divergence at output index 66. The repaired archived replay matched all 128 tokens. CUDA FP16 SDPA passed 60/60 arm executions in the separate parity grid. CPU BF16 passed all four smoke arms. Independent CUDA timing passed all 135 fixed-budget and four EOS-enabled arm executions. Default adaptive measured 0.975× [0.947, 0.984] versus its paired cached baseline. [Numerical evidence](docs/phase7-parity-investigation.md) · [Commands and results](docs/phase7-v2-validation.md)

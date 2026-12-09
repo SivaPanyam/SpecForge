@@ -52,3 +52,9 @@
 - Resample whole source works for paired confidence intervals. Repeated timings and multiple windows from one work share that work's cluster.
 - Compare adaptive regret with the fastest measured cached/linear length-four run in each fully shared primary block. Keep this hindsight result outside controller selection.
 - Publish the lightweight protocol, aggregates and figures. Store corpus bytes, model outputs and complete timing records under ignored paths.
+
+## Phase 7.1 decisions
+
+- Canonicalize greedy adaptive target forwards at every round, rather than guessing at near ties or rebuilding only when a switch occurs. The reproduced difference persisted after returning to a width-one forward, so checking only that round could preserve a noncanonical cache.
+- Keep stochastic verification and standalone fixed engines on their existing paths. Bind greedy calibration to the new execution policy and preserve the exact v1 measurements.
+- Run a separate correctness matrix before independent timing. Only passed parity artifacts may seed the v2 timing preparation.

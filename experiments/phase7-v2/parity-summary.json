@@ -1,0 +1,89 @@
+{
+  "arms": {
+    "B0": 10,
+    "B1": 2,
+    "B10": 10,
+    "B11": 8,
+    "B12": 3,
+    "B14": 2,
+    "B2": 2,
+    "B3": 3,
+    "B4": 2,
+    "B5": 2,
+    "B6": 2,
+    "B7": 10,
+    "B8": 2,
+    "B9": 2
+  },
+  "blocks": 10,
+  "fixed_budget": 54,
+  "identical_adaptive_geometry": 21,
+  "invalid": 0,
+  "invocation_seconds": 596.5221732000355,
+  "manifest": "141042eafa30d571e8ee18ce62b2060bbe49e940ab9c447f82209ce0c9f9d550",
+  "missing": [],
+  "natural_eos": 6,
+  "units": 60,
+  "values_by_case": {
+    "code": {
+      "budget": 16,
+      "context": 32,
+      "eos": false,
+      "valid": 13
+    },
+    "code-eos": {
+      "budget": 16,
+      "context": 32,
+      "eos": true,
+      "valid": 3
+    },
+    "dracula-long": {
+      "budget": 128,
+      "context": 1024,
+      "eos": false,
+      "valid": 4
+    },
+    "dracula-medium": {
+      "budget": 32,
+      "context": 128,
+      "eos": false,
+      "valid": 6
+    },
+    "holmes-long": {
+      "budget": 64,
+      "context": 512,
+      "eos": false,
+      "valid": 4
+    },
+    "holmes-short": {
+      "budget": 16,
+      "context": 32,
+      "eos": false,
+      "valid": 13
+    },
+    "holmes-short-eos": {
+      "budget": 16,
+      "context": 32,
+      "eos": true,
+      "valid": 3
+    },
+    "low-overlap": {
+      "budget": 16,
+      "context": 1024,
+      "eos": false,
+      "valid": 5
+    },
+    "math": {
+      "budget": 32,
+      "context": 128,
+      "eos": false,
+      "valid": 4
+    },
+    "repetition": {
+      "budget": 16,
+      "context": 512,
+      "eos": false,
+      "valid": 5
+    }
+  }
+}

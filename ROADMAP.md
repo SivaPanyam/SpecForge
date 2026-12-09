@@ -13,7 +13,7 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phases 0–6 are complete. Phase 7 has measured results and an open mixed-strategy greedy parity gate. See [project state](PROJECT_STATE.md) for the validation record.
+Phases 0–6 are complete. Phase 7 has historical measured results. Phase 7.1 closes the mixed-strategy greedy parity gate for the canonical v2 policy on the pinned stack. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
@@ -41,6 +41,4 @@ Phase 5 meets this gate with target-only stochastic fallback and a branch-isolat
 
 ## Phase 8 prerequisites
 
-- Reproduce and resolve the archived 1,024-token mixed-strategy greedy divergence under the pinned CUDA FP16 stack.
-- Require exact cached token parity on the entire frozen evaluation matrix and rerun stochastic, cancellation, and resource-admission regression coverage. Version any corrected policy and remeasure it independently.
-- Preserve the phase's source-pinned manifest, paired evidence and resource limits as the reference for deployment validation.
+The canonical v2 policy passed the full frozen greedy matrix and the archived mismatch replay. Carry that policy and its pinned runtime assumptions into deployment validation. Preserve stochastic verification, cache invariants, request cancellation and hard memory admission as regression gates. [Phase 7.1 validation](docs/phase7-v2-validation.md)

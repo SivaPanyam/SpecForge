@@ -44,6 +44,7 @@ def prepare(source, output, *, parity=None):
     validate_manifest(manifest, prompts)
     manifest["identity"] = dict(
         policy=GREEDY_POLICY_VERSION, source_workload_sha256=ORIGINAL_SHA,
+        created_utc=datetime.now(timezone.utc).isoformat(),
         git_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         source_sha256=engine_identity(), attention_backend="sdpa",
         purpose="parity" if parity is None else "independent-performance",

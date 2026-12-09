@@ -1,0 +1,893 @@
+{
+  "bootstrap_seed": 702,
+  "cases": [
+    {
+      "arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "budget": 16,
+      "category": "continuation",
+      "condition": "external",
+      "context": 32,
+      "eos": false,
+      "hash": "a148febd5e1108e25ef05a45fbaa3eb6e293fc5c7574105cfd95b6e576887d52",
+      "id": "holmes-short",
+      "inclusion": "predeclared stratified test",
+      "offset": 500,
+      "source": "1661",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11",
+        "B3",
+        "B12"
+      ],
+      "budget": 32,
+      "category": "continuation",
+      "condition": "external",
+      "context": 128,
+      "eos": false,
+      "hash": "f8b185c1b10d50cc95ea6400e06d702ab0dfa3d681af32021a229642a59f4b56",
+      "id": "dracula-medium",
+      "inclusion": "predeclared stratified test",
+      "offset": 1000,
+      "source": "345",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11"
+      ],
+      "budget": 64,
+      "category": "continuation",
+      "condition": "external",
+      "context": 512,
+      "eos": false,
+      "hash": "24be5a9a6ce956da737cc7f8da0b9599d5aa5eba23a72da390c4925082d51e2b",
+      "id": "holmes-long",
+      "inclusion": "predeclared stratified test",
+      "offset": 3000,
+      "source": "1661",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11"
+      ],
+      "budget": 128,
+      "category": "continuation",
+      "condition": "external",
+      "context": 1024,
+      "eos": false,
+      "hash": "86edb1286f6d93d22125475425a79644ae0890e379c3b23eec42b8b29667f287",
+      "id": "dracula-long",
+      "inclusion": "predeclared stratified test",
+      "offset": 5000,
+      "source": "345",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "budget": 16,
+      "category": "code",
+      "condition": "high",
+      "context": 32,
+      "eos": false,
+      "hash": "3b73dfa3412342a967b0a1771dd52794444d43e4876fa8a625ab1136518558b0",
+      "id": "code",
+      "inclusion": "predeclared stratified test",
+      "offset": 0,
+      "source": "code",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11"
+      ],
+      "budget": 32,
+      "category": "mathematics",
+      "condition": "external",
+      "context": 128,
+      "eos": false,
+      "hash": "520a9dc655902f722ec88c270c1ff61ea4e5986c45a51a7328441149cb761194",
+      "id": "math",
+      "inclusion": "predeclared stratified test",
+      "offset": 0,
+      "source": "math",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11",
+        "B14"
+      ],
+      "budget": 16,
+      "category": "patterned",
+      "condition": "high",
+      "context": 512,
+      "eos": false,
+      "hash": "275da3d56c173e992ed9e76c08a74290dbad79f2c5fcd530001d0e5cce60c16e",
+      "id": "repetition",
+      "inclusion": "predeclared stratified test",
+      "offset": 0,
+      "source": "repetition",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10",
+        "B11",
+        "B14"
+      ],
+      "budget": 16,
+      "category": "technical",
+      "condition": "low",
+      "context": 1024,
+      "eos": false,
+      "hash": "fbae5bd1d4b804f2a6be770c4ab4622797b8efaa7944bbd111d8663dd5bb2ab8",
+      "id": "low-overlap",
+      "inclusion": "predeclared stratified test",
+      "offset": 0,
+      "source": "low-overlap",
+      "split": "test"
+    },
+    {
+      "arms": [],
+      "budget": 8,
+      "category": "continuation",
+      "condition": "external",
+      "context": 32,
+      "eos": false,
+      "hash": "f383cbd20d5c587740d58f661a5b7128943267f2e0e7b9963ae9ff4b80669c82",
+      "id": "cal-short",
+      "inclusion": "predeclared non-test split",
+      "offset": 600,
+      "source": "84",
+      "split": "calibration"
+    },
+    {
+      "arms": [],
+      "budget": 8,
+      "category": "continuation",
+      "condition": "external",
+      "context": 512,
+      "eos": false,
+      "hash": "b9f7957e430b0e25a35b0e187317b07070820317b5727d67e6710ab9e40d60a1",
+      "id": "cal-long",
+      "inclusion": "predeclared non-test split",
+      "offset": 600,
+      "source": "84",
+      "split": "calibration"
+    },
+    {
+      "arms": [],
+      "budget": 8,
+      "category": "continuation",
+      "condition": "external",
+      "context": 128,
+      "eos": false,
+      "hash": "8876d3947ea25416b6a2204c5b512044079ace6c910490519c020f1261c41f88",
+      "id": "validation",
+      "inclusion": "predeclared non-test split",
+      "offset": 600,
+      "source": "11",
+      "split": "validation"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10"
+      ],
+      "budget": 16,
+      "category": "continuation",
+      "condition": "external",
+      "context": 32,
+      "eos": true,
+      "hash": "a148febd5e1108e25ef05a45fbaa3eb6e293fc5c7574105cfd95b6e576887d52",
+      "id": "holmes-short-eos",
+      "inclusion": "predeclared stratified test",
+      "offset": 500,
+      "source": "1661",
+      "split": "test"
+    },
+    {
+      "arms": [
+        "B0",
+        "B7",
+        "B10"
+      ],
+      "budget": 16,
+      "category": "code",
+      "condition": "high",
+      "context": 32,
+      "eos": true,
+      "hash": "3b73dfa3412342a967b0a1771dd52794444d43e4876fa8a625ab1136518558b0",
+      "id": "code-eos",
+      "inclusion": "predeclared stratified test",
+      "offset": 0,
+      "source": "code",
+      "split": "test"
+    }
+  ],
+  "cluster": "source",
+  "draft": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "environment": {
+    "cpu_threads": 4,
+    "device": "NVIDIA GeForce RTX 2050",
+    "dtype": "float16",
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.6.2"
+  },
+  "exclusions": "Reject parity, budget, nonfinite timing, and allocation ceiling failures from speedup only. Retain raw failures.",
+  "frozen_utc": "2026-12-08T13:44:58.564257+00:00",
+  "identity": {
+    "attention_backend": "sdpa",
+    "git_revision": "93f0c8b4a8e8bf56ae86cc9fed52aa2cbc8312a9",
+    "policy": "phase7-parity-v2",
+    "purpose": "parity",
+    "rationale": "Use the same target prefill and sequential token forwards as cached greedy decoding.",
+    "source_sha256": {
+      "adaptive.py": "111f4ec317449a3a4be392142d7c59ef7ab52c4559b7a08b9ffeb47ced846fbb",
+      "controller.py": "597bfc94f67a3520c447356fd458d9cc4c84a3423db5b47173602ac48ab30ebe",
+      "generation.py": "68fd21355da232d0ab6685bbea3b4ef55349f68df3e99b5f058479219eaf9126",
+      "kv_cache.py": "c07ca22b5cf9acd398cc6cc27b2da96c4388e05f7c78c4fccd5a2c2fed75fe69",
+      "model.py": "3f06e8d7a0aaf344e29189d206f39ab1c2df89dc1d6f384e0c1dfe3cc72971b8",
+      "retrieval.py": "69c967a9ef9774167dc4ad5634329b2fefb6755f54f355444c7f4c0e46bcd097",
+      "sampling.py": "30b6309f0efe9dbddc592c1bebadb2c7932c2f8a2d85a249eba7c25e971b9048",
+      "speculative.py": "33d3069262c9d15cf1427c46c0e07e8ea80f1330eb388938d1cfefee554b8beb"
+    },
+    "source_workload_sha256": "8cb49c2e3b4e34bf1ed4d2f24122ec3155bcb1d00bd6af8478efc5ff1eb92673"
+  },
+  "indexes": {
+    "external": {
+      "file": "external.sfi",
+      "hash": "05c905a4f86c02d0b31d5fd4ce35f6e356942ae240d26a2238c0c61aac386eb0",
+      "metadata": {
+        "config": {
+          "max_suffix": 16,
+          "max_tokens": 50000,
+          "memory_bytes": 67108864
+        },
+        "corpus_sha256": "bbd75642796c3f12004c25b3879b146d85c66444a4e9abf2bd8826d8ffa36c21",
+        "documents": [
+          {
+            "id": "11-validation",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+            "sha256": "4b03bff870bb7a65da77e823b25d284e3705a9027ae8941562c85154dc1549e7",
+            "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+            "split": "validation"
+          },
+          {
+            "end": 1397,
+            "id": "1342-0",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "7bcf3cfd0d84c9c6e940c822b687610cacd0ef4377a0205db218f7877f34f432",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "end": 2693,
+            "id": "1342-1000",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "b4f10ddcced72aa2067c20105502f32f88e4e88f73dae7ff50dcb7b530ffcd6a",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "end": 3999,
+            "id": "1342-2000",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "c787d874558703380986add5862d444058419a8c7cb2d2e30b522d76ab1a7a1c",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "end": 5272,
+            "id": "1342-3000",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "42ebe3b786d6d90f0eaa4808bbda18a66500818ea3b91cf96569bd40cd53628e",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "end": 6935,
+            "id": "1342-4000",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "5ed95d11f3c48213b4444bb349c7a750758f2aefb6782d977baa2112f3167c46",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "end": 8272,
+            "id": "1342-5000",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+            "sha256": "668a2c58498392f3bee6eda7f52202b113bf1927cec2a72af948a0281f6c6895",
+            "source": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+            "split": "build"
+          },
+          {
+            "id": "1661-holmes-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "33e27a0eb7d17028850d52f8cf55545f3e564d70c093d0787cabf0a97801a98f",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "1661-holmes-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "7bf508afe17912f3682e9fed5bead76eb16aac7db1d096f682307ea39ea6b314",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "e88e2abf6d80d2ea7126fc95aae63a246766d7d5f3b7c053ff3b8201e8edc649",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-medium",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "b2bc009f90c99eb60b26a6e3bb5985d6f25fe766c4d39d48ca9d0f1c74ccd95c",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "84-cal-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "507424a124076a0a06cbfaea70073433664080f31bcdccd4cbe2d9340b76f143",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "84-cal-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "ca5157cd9c6fd887998a4ba8ef7cf557aa02f6fd8ea2789534da61e3e9d43e1f",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "code-code",
+            "license": "MIT",
+            "revision": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "sha256": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "low-overlap-low-overlap",
+            "license": "MIT",
+            "revision": "0bf56a996b97057e2ef887b97f2db9d5e92a9a6fb841c6f0402282a7a9d967c0",
+            "sha256": "52a8d911fae85c07b9905b632c76844d84386e66a7e442766e35157b5be62e0b",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "math-math",
+            "license": "MIT",
+            "revision": "0b15cbe4f240b3ae2360714961ee29532a6f7252235883c8a579c8ab0159b417",
+            "sha256": "2e6256c36e9cebe56208bdd69e44442ff79ea2d310b90df6cbc3e510463a13ff",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "repetition-repetition",
+            "license": "MIT",
+            "revision": "4703d64b525df2c336c7231228809a3742e45afcdf952c9991e33f9cfa50500d",
+            "sha256": "678da1a93d817a2800b2bda65c2d32580e253f362da993d0bf172cba9336e239",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          }
+        ],
+        "format": 1,
+        "kind": "external",
+        "token_count": 8272,
+        "tokenizer": {
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+          "width": 49152
+        }
+      }
+    },
+    "high": {
+      "file": "high.sfi",
+      "hash": "786c991cb693d276851f909a7cb3315e82d73051e671531ee0db7c82fd28811e",
+      "metadata": {
+        "config": {
+          "max_suffix": 16,
+          "max_tokens": 50000,
+          "memory_bytes": 67108864
+        },
+        "corpus_sha256": "0dc99d32b38c9e3a88645b6daad7e9ea7629a53c8f76f9f0f18b96ff11fbe3fb",
+        "documents": [
+          {
+            "id": "11-validation",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+            "sha256": "4b03bff870bb7a65da77e823b25d284e3705a9027ae8941562c85154dc1549e7",
+            "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+            "split": "validation"
+          },
+          {
+            "id": "1661-holmes-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "33e27a0eb7d17028850d52f8cf55545f3e564d70c093d0787cabf0a97801a98f",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "1661-holmes-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "7bf508afe17912f3682e9fed5bead76eb16aac7db1d096f682307ea39ea6b314",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "e88e2abf6d80d2ea7126fc95aae63a246766d7d5f3b7c053ff3b8201e8edc649",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-medium",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "b2bc009f90c99eb60b26a6e3bb5985d6f25fe766c4d39d48ca9d0f1c74ccd95c",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "84-cal-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "507424a124076a0a06cbfaea70073433664080f31bcdccd4cbe2d9340b76f143",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "84-cal-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "ca5157cd9c6fd887998a4ba8ef7cf557aa02f6fd8ea2789534da61e3e9d43e1f",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "code-code",
+            "license": "MIT",
+            "revision": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "sha256": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "end": 36,
+            "id": "high-code",
+            "license": "MIT",
+            "revision": "05e670e5b2f34a97af9d67a2cde4bc4463526038cf6f3b81f2b036dcadcb5d0d",
+            "sha256": "05e670e5b2f34a97af9d67a2cde4bc4463526038cf6f3b81f2b036dcadcb5d0d",
+            "source": "benchmarks/phase7_design.py",
+            "split": "build"
+          },
+          {
+            "end": 78,
+            "id": "high-pattern",
+            "license": "MIT",
+            "revision": "v1",
+            "sha256": "e77582c2e6b96bca1ec2421ce266c5c98e71eaba29dee950125f2a8fee29e23c",
+            "source": "benchmarks/phase7_design.py",
+            "split": "build"
+          },
+          {
+            "id": "low-overlap-low-overlap",
+            "license": "MIT",
+            "revision": "0bf56a996b97057e2ef887b97f2db9d5e92a9a6fb841c6f0402282a7a9d967c0",
+            "sha256": "52a8d911fae85c07b9905b632c76844d84386e66a7e442766e35157b5be62e0b",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "math-math",
+            "license": "MIT",
+            "revision": "0b15cbe4f240b3ae2360714961ee29532a6f7252235883c8a579c8ab0159b417",
+            "sha256": "2e6256c36e9cebe56208bdd69e44442ff79ea2d310b90df6cbc3e510463a13ff",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "repetition-repetition",
+            "license": "MIT",
+            "revision": "4703d64b525df2c336c7231228809a3742e45afcdf952c9991e33f9cfa50500d",
+            "sha256": "678da1a93d817a2800b2bda65c2d32580e253f362da993d0bf172cba9336e239",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          }
+        ],
+        "format": 1,
+        "kind": "synthetic",
+        "token_count": 78,
+        "tokenizer": {
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+          "width": 49152
+        }
+      }
+    },
+    "low": {
+      "file": "low.sfi",
+      "hash": "e97a23acf6a5b466302b08ac73ece73451120294eb77de9cbd450abeb88d76d5",
+      "metadata": {
+        "config": {
+          "max_suffix": 16,
+          "max_tokens": 50000,
+          "memory_bytes": 67108864
+        },
+        "corpus_sha256": "46b301352056044304d43ac74d975d71b3bda68186763b6bfc6f12fc00b4b234",
+        "documents": [
+          {
+            "id": "11-validation",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+            "sha256": "4b03bff870bb7a65da77e823b25d284e3705a9027ae8941562c85154dc1549e7",
+            "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+            "split": "validation"
+          },
+          {
+            "id": "1661-holmes-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "33e27a0eb7d17028850d52f8cf55545f3e564d70c093d0787cabf0a97801a98f",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "1661-holmes-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+            "sha256": "7bf508afe17912f3682e9fed5bead76eb16aac7db1d096f682307ea39ea6b314",
+            "source": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "e88e2abf6d80d2ea7126fc95aae63a246766d7d5f3b7c053ff3b8201e8edc649",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "345-dracula-medium",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+            "sha256": "b2bc009f90c99eb60b26a6e3bb5985d6f25fe766c4d39d48ca9d0f1c74ccd95c",
+            "source": "https://www.gutenberg.org/cache/epub/345/pg345.txt",
+            "split": "test"
+          },
+          {
+            "id": "84-cal-long",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "507424a124076a0a06cbfaea70073433664080f31bcdccd4cbe2d9340b76f143",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "84-cal-short",
+            "license": "Public domain in the USA; Project Gutenberg terms apply",
+            "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+            "sha256": "ca5157cd9c6fd887998a4ba8ef7cf557aa02f6fd8ea2789534da61e3e9d43e1f",
+            "source": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+            "split": "validation"
+          },
+          {
+            "id": "code-code",
+            "license": "MIT",
+            "revision": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "sha256": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "low-overlap-low-overlap",
+            "license": "MIT",
+            "revision": "0bf56a996b97057e2ef887b97f2db9d5e92a9a6fb841c6f0402282a7a9d967c0",
+            "sha256": "52a8d911fae85c07b9905b632c76844d84386e66a7e442766e35157b5be62e0b",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "end": 300,
+            "id": "low-symbols",
+            "license": "MIT",
+            "revision": "v1",
+            "sha256": "208a71350ba76d377399a68c1739f7a2ae26ffc2e6dd024f553d382dea928b6c",
+            "source": "benchmarks/phase7_design.py",
+            "split": "build"
+          },
+          {
+            "id": "math-math",
+            "license": "MIT",
+            "revision": "0b15cbe4f240b3ae2360714961ee29532a6f7252235883c8a579c8ab0159b417",
+            "sha256": "2e6256c36e9cebe56208bdd69e44442ff79ea2d310b90df6cbc3e510463a13ff",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          },
+          {
+            "id": "repetition-repetition",
+            "license": "MIT",
+            "revision": "4703d64b525df2c336c7231228809a3742e45afcdf952c9991e33f9cfa50500d",
+            "sha256": "678da1a93d817a2800b2bda65c2d32580e253f362da993d0bf172cba9336e239",
+            "source": "SpecForge controlled fixtures",
+            "split": "test"
+          }
+        ],
+        "format": 1,
+        "kind": "synthetic",
+        "token_count": 300,
+        "tokenizer": {
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+          "width": 49152
+        }
+      }
+    },
+    "prompt-low-overlap": {
+      "file": "prompt-low-overlap.sfi",
+      "hash": "bccfb974a04adb71589681e437934e0391f229be151c41cc9a33bdd0e153e95b",
+      "metadata": {
+        "config": {
+          "max_suffix": 16,
+          "max_tokens": 50000,
+          "memory_bytes": 67108864
+        },
+        "corpus_sha256": "8fe93fd52c3f0d67298cccc7445bf039f2c1471fd84df73f5e3a1e0c0ec41ddb",
+        "documents": [
+          {
+            "end": 1024,
+            "id": "prompt-low-overlap",
+            "license": "MIT",
+            "revision": "fbae5bd1d4b804f2a6be770c4ab4622797b8efaa7944bbd111d8663dd5bb2ab8",
+            "sha256": "966c60c07663344abe7f61c73634fbebc0df5c8521a19df55d90654a3c3d7df9",
+            "source": "request prefix",
+            "split": "build"
+          }
+        ],
+        "format": 1,
+        "kind": "synthetic",
+        "token_count": 1024,
+        "tokenizer": {
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+          "width": 49152
+        }
+      }
+    },
+    "prompt-repetition": {
+      "file": "prompt-repetition.sfi",
+      "hash": "09f1f9d7cdc1a98f75dececd4e0cf5baf993557381af3168b928a1d7899b5b32",
+      "metadata": {
+        "config": {
+          "max_suffix": 16,
+          "max_tokens": 50000,
+          "memory_bytes": 67108864
+        },
+        "corpus_sha256": "208281ab1f96cdbb4f9085f09a73356965f68e47f72e43452cbebbfb904d505b",
+        "documents": [
+          {
+            "end": 512,
+            "id": "prompt-repetition",
+            "license": "MIT",
+            "revision": "275da3d56c173e992ed9e76c08a74290dbad79f2c5fcd530001d0e5cce60c16e",
+            "sha256": "7c802fb5eef72e30b75a063cc77b07ea453f6a78f01feb52693fbf5846902ed9",
+            "source": "request prefix",
+            "split": "build"
+          }
+        ],
+        "format": 1,
+        "kind": "synthetic",
+        "token_count": 512,
+        "tokenizer": {
+          "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+          "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+          "width": 49152
+        }
+      }
+    }
+  },
+  "limits": {
+    "estimated_disk_mib": 64,
+    "estimated_draft_forwards": 4000,
+    "estimated_target_forwards": 18000,
+    "estimated_target_positions": 90000,
+    "expected_runtime_minutes": 55,
+    "hard_peak_allocated_limit_mib": 3072,
+    "max_gpu_hours": 2,
+    "reserve_mib": 256
+  },
+  "methods": {
+    "B0": "cached",
+    "B1": "neural-1",
+    "B10": "adaptive",
+    "B11": "adaptive-no-hysteresis",
+    "B12": "adaptive-no-soft-cap",
+    "B13": "adaptive-validation-tuned",
+    "B14": "prompt-only-linear-4",
+    "B2": "neural-2",
+    "B3": "neural-4",
+    "B4": "neural-8",
+    "B5": "linear-1",
+    "B6": "linear-2",
+    "B7": "linear-4",
+    "B8": "linear-8",
+    "B9": "tree-reference-4"
+  },
+  "oracle": "Fastest measured B0/B7 per same prompt and repetition across the whole primary stratum",
+  "order_seed": 701,
+  "primary": {
+    "arms": [
+      "B7",
+      "B10",
+      "B11"
+    ],
+    "endpoint": "median paired B0 seconds / arm seconds",
+    "hypotheses": {
+      "B10": "short budgets and entry cost may leave median ratio at or below 1",
+      "B11": "removing hysteresis may improve short-request latency",
+      "B7": "benefit varies with agreement; median ratio may exceed 1"
+    },
+    "interval": "95% marginal source-cluster percentile bootstrap",
+    "null": 1.0
+  },
+  "repetitions": 1,
+  "resamples": 5000,
+  "sensitivity": "Other fixed arms and EOS runs are exploratory; intervals are marginal and unadjusted.",
+  "sources": {
+    "11": {
+      "bytes": 174311,
+      "dataset": "Project Gutenberg",
+      "license": "Public domain in the USA; Project Gutenberg terms apply",
+      "revision": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "split": "validation",
+      "title": "Alice's Adventures in Wonderland",
+      "url": "https://www.gutenberg.org/cache/epub/11/pg11.txt"
+    },
+    "1342": {
+      "bytes": 772386,
+      "dataset": "Project Gutenberg",
+      "license": "Public domain in the USA; Project Gutenberg terms apply",
+      "revision": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+      "split": "build",
+      "title": "Pride and Prejudice",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    "1661": {
+      "bytes": 607606,
+      "dataset": "Project Gutenberg",
+      "license": "Public domain in the USA; Project Gutenberg terms apply",
+      "revision": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      "split": "test",
+      "title": "The Adventures of Sherlock Holmes",
+      "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt"
+    },
+    "345": {
+      "bytes": 890348,
+      "dataset": "Project Gutenberg",
+      "license": "Public domain in the USA; Project Gutenberg terms apply",
+      "revision": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "split": "test",
+      "title": "Dracula",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+    },
+    "84": {
+      "bytes": 448885,
+      "dataset": "Project Gutenberg",
+      "license": "Public domain in the USA; Project Gutenberg terms apply",
+      "revision": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "split": "calibration",
+      "title": "Frankenstein",
+      "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt"
+    },
+    "code": {
+      "dataset": "SpecForge controlled fixtures",
+      "license": "MIT",
+      "revision": "edecd9ba608afb45fdf89a93518756b554b616c8479df5e8c5528bc8f868d1ca",
+      "split": "test",
+      "title": "code"
+    },
+    "low-overlap": {
+      "dataset": "SpecForge controlled fixtures",
+      "license": "MIT",
+      "revision": "0bf56a996b97057e2ef887b97f2db9d5e92a9a6fb841c6f0402282a7a9d967c0",
+      "split": "test",
+      "title": "low-overlap"
+    },
+    "math": {
+      "dataset": "SpecForge controlled fixtures",
+      "license": "MIT",
+      "revision": "0b15cbe4f240b3ae2360714961ee29532a6f7252235883c8a579c8ab0159b417",
+      "split": "test",
+      "title": "math"
+    },
+    "repetition": {
+      "dataset": "SpecForge controlled fixtures",
+      "license": "MIT",
+      "revision": "4703d64b525df2c336c7231228809a3742e45afcdf952c9991e33f9cfa50500d",
+      "split": "test",
+      "title": "repetition"
+    }
+  },
+  "target": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "unrun": [
+    "B13 validation-tuned variant",
+    "context/transition/acceptance/telemetry policy ablations",
+    "small versus larger matched-corpus index",
+    "summarization benchmark and external code/math dataset"
+  ],
+  "version": 1,
+  "warmups": 0
+}

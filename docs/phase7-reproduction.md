@@ -37,3 +37,7 @@ For an adaptive mismatch, run the untimed diagnostic after the primary sweep. It
 ```
 
 A nonzero runner exit indicates missing blocks or invalid arm records. Recorded blocks remain available for analysis and are never overwritten on resume.
+
+## Historical checkout
+
+Reproducing the original v1 timing and calibration policy requires the Phase 7 implementation at commit `3c45789ff81e309eb194c162b89678ff810cd556`. The current adaptive greedy engine uses a different target schedule and rejects historical greedy calibration identities. Use the [separate Phase 7.1 procedure](phase7-v2-validation.md) for the current policy and the extended archived-path replay.

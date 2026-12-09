@@ -100,8 +100,9 @@ def replay(directory, block_id, arm, output, *, assert_parity=False):
                     logits=values.tolist(), top_ids=top_ids.tolist(), margin=float(values[0] - values[1]),
                     compared_logits=pairs, shape=list(result.shape), greedy=int(scores.argmax()),
                 ))
-                if position == predictor_position and position == positions[-1]:
-                    layers[:] = [(k.cpu(), v.cpu()) for k, v, _ in cache.storage]
+                if position == predictor_position:
+                    layers[:] = [(k[..., :position + 1, :].cpu(), v[..., :position + 1, :].cpu())
+                                 for k, v, _ in cache.storage]
             return result
 
         def inspect_commit(transaction, committed, resident):
@@ -168,14 +169,16 @@ def replay(directory, block_id, arm, output, *, assert_parity=False):
             from contextlib import nullcontext
             results = []
             with nullcontext() if backend is None else sdpa_kernel(backend):
-                for width in (1, 2):
+                alternate = [repeated[0], (repeated[1] + 1) % target.metadata.vocabulary_size]
+                for block_ids in (repeated[:1], repeated, alternate):
                     with RequestCache(target.model, target.metadata.context_window, boundary) as cache:
                         prompt = torch.tensor([history], device=target.device)
                         cache.forward(prompt, torch.ones_like(prompt))
                         with cache.transaction() as txn:
-                            results.append(txn.append(repeated[:width])[0].float().cpu())
+                            results.append(txn.append(block_ids)[0].float().cpu())
             backends[name] = dict(max_abs_first_row_difference=float((results[0] - results[1]).abs().max()),
-                                  equal=torch.equal(*results), position=boundary)
+                                  equal=torch.equal(results[0], results[1]), position=boundary,
+                                  same_width_future_token_max_abs=float((results[1] - results[2]).abs().max()))
     reproduced = suspect_replay["prefix_matches_cached"] and suspect_replay["emitted"] == pick_ids[1]
     full_parity = repaired_replay["committed_ids"] == reference["output"] if assert_parity else None
     write_new(output, dict(

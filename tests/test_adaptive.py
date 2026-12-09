@@ -284,3 +284,13 @@ class AdaptiveTests(unittest.TestCase):
             result = self.engine.generate_ids((2,) * 15, replace(config, eos_token_ids=()))
         self.assertEqual(result.termination, "context_window")
         self.assertEqual(result.final_cache_position.pending, 1)
+
+    def test_greedy_calibration_identity_is_versioned_without_changing_stochastic(self):
+        import json
+        from specforge.adaptive import GREEDY_POLICY_VERSION
+
+        greedy = json.loads(calibration_identity(self.target, self.draft, self.index, self.config))
+        self.assertEqual(greedy["greedy_execution"], GREEDY_POLICY_VERSION)
+        sampled = json.loads(calibration_identity(self.target, self.draft, self.index,
+                                                  replace(self.config, do_sample=True)))
+        self.assertNotIn("greedy_execution", sampled)

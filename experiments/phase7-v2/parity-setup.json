@@ -1,0 +1,86 @@
+{
+  "calibration_hashes": {
+    "external": "c1c3ff365493784cc7f9169ea668d5a10ed687781ecd5464010b0f39456d29f0",
+    "high": "ace55015bbdb0d558c495712d1ffe7b2ba0fe6080045ff81cf9b226ae010b298",
+    "low": "88d1986cfa018ac9c3c787983c566ef05dd58d89c841ce21f91b33fec06161c5"
+  },
+  "calibration_seconds": {
+    "external": 95.16287070000544,
+    "high": 102.12773499987088,
+    "low": 85.79221839993261
+  },
+  "device": "cuda",
+  "driver_and_total": "610.88, 4096 MiB",
+  "dtype": "float16",
+  "hash": "141042eafa30d571e8ee18ce62b2060bbe49e940ab9c447f82209ce0c9f9d550",
+  "index_load_seconds": {
+    "external": 0.041821799939498305,
+    "high": 0.0030110999941825867,
+    "low": 0.003407800104469061,
+    "prompt-low-overlap": 0.005081800045445561,
+    "prompt-repetition": 0.004107799846678972
+  },
+  "loads": {
+    "draft": {
+      "after": {
+        "allocated_bytes": 1008696832,
+        "available_ram_bytes": 1961791488,
+        "free_vram_bytes": 2421895988,
+        "peak_allocated_bytes": 1008696832,
+        "peak_reserved_bytes": 1044381696,
+        "process_peak_rss_bytes": 2207457280,
+        "process_rss_bytes": 1503465472,
+        "reserved_bytes": 1044381696,
+        "total_vram_bytes": 4294443008
+      },
+      "before": {
+        "allocated_bytes": 738274304,
+        "available_ram_bytes": 1922633728,
+        "free_vram_bytes": 2696622900,
+        "peak_allocated_bytes": 738274304,
+        "peak_reserved_bytes": 769654784,
+        "process_peak_rss_bytes": 2207457280,
+        "process_rss_bytes": 1495556096,
+        "reserved_bytes": 769654784,
+        "total_vram_bytes": 4294443008
+      },
+      "delta_allocated_bytes": 270422528,
+      "dtype": "float16",
+      "seconds": 1.0223127000499517,
+      "weight_bytes": 269030016
+    },
+    "target": {
+      "after": {
+        "allocated_bytes": 738274304,
+        "available_ram_bytes": 1830318080,
+        "free_vram_bytes": 2696622900,
+        "peak_allocated_bytes": 738274304,
+        "peak_reserved_bytes": 769654784,
+        "process_peak_rss_bytes": 2207457280,
+        "process_rss_bytes": 1495289856,
+        "reserved_bytes": 769654784,
+        "total_vram_bytes": 4294443008
+      },
+      "before": {
+        "allocated_bytes": 0,
+        "available_ram_bytes": 2566561792,
+        "free_vram_bytes": 3466277684,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "process_peak_rss_bytes": 616574976,
+        "process_rss_bytes": 616574976,
+        "reserved_bytes": 0,
+        "total_vram_bytes": 4294443008
+      },
+      "delta_allocated_bytes": 738274304,
+      "dtype": "float16",
+      "seconds": 2.932295700069517,
+      "weight_bytes": 723642240
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "target_attention": "sdpa",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.6.2"
+}
