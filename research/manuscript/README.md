@@ -1,6 +1,6 @@
 # Manuscript
 
-**SpecForge: Numerical Parity and Speculative Decoding on a Memory-Constrained GPU** uses the standard two-column LaTeX article class for a venue-neutral research draft. Authorship remains a neutral placeholder.
+**SpecForge: Numerical Parity and Speculative Decoding on a Memory-Constrained GPU** uses the standard two-column LaTeX article class for a venue-neutral research draft. The manuscript credits Panyam Siva and lists his contact details on the title page.
 
 From the repository root on Windows:
 

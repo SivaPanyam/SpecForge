@@ -326,3 +326,7 @@ The Windows and Ubuntu release CI and hosted LaTeX build passed on candidate che
 The clean Windows runtime passed 99 tests (zero failures or skips), and a separate dependency-free environment passed the built wheel's package import, version, license metadata, and CLI help checks. The initial localhost attempt stalled during PyTorch's native DLL load. A later attempt reached admission and correctly returned HTTP 503 when host RAM was insufficient for the pinned checkpoint and reserve.
 
 The final local replays passed CPU BF16, RTX 2050 CUDA FP16 and live Streamlit integration. CUDA matched all 128 archived IDs in both cached and adaptive decoding. The release checklist contains commands, resource results and the earlier recovered startup and headroom issues.
+
+## Manuscript authorship update
+
+Added the named author and contact details to the manuscript. Tectonic compiled the four-page PDF and Poppler rendered all pages for visual inspection.

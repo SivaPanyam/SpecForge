@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuscript authorship update
+
+- Credited Panyam Siva and added author contact details. Recompiled and inspected the four-page manuscript.
+
 ## v1.0.0-rc1 · Phase 9
 
 - Added the two-column research manuscript, primary-source citation ledger, claim ledger, release notes and reproduction guide. Reanalyzed the frozen v1 and v2 timing records byte for byte and verified all 155 inventoried local artifacts.
