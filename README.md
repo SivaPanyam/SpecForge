@@ -60,3 +60,7 @@ Phase 7 records a frozen workload matrix, source hashes, paired measurements, co
 ### Adaptive greedy numerical contract
 
 The corrected adaptive greedy policy verifies proposals using the canonical cached target schedule. The target prefills once and scores only committed predecessors, one token per post-prefill forward. The standalone fixed paths retain their existing schedules. [Numerical correctness](docs/numerical-correctness.md) · [Parity investigation](docs/phase7-parity-investigation.md) · [V2 validation](docs/phase7-v2-validation.md)
+
+### Local API and dashboard
+
+Phase 8 exposes the existing inference engines through a localhost-only FastAPI service and a Streamlit research console. [Launch locally](docs/deployment.md) · [API](docs/api.md) · [Validation](docs/phase8-validation.md)

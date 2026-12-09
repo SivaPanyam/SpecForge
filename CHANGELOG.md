@@ -68,3 +68,8 @@
 
 - Reproduced the long-context adaptive divergence and traced the first difference to a width-nine target block. Canonical single-token target verification restores greedy parity without reconstructing the target cache.
 - Passed all 60 v2 frozen-matrix arm executions and all 135 independent fixed-budget timing arms. Default adaptive measured 0.975× cached on the independent pairs. [Validation and results](docs/phase7-v2-validation.md)
+
+## Phase 8
+
+- Added a localhost-only inference API and Streamlit research dashboard, optional locked serving dependencies, bounded admission and SSE cancellation, and read-only benchmark provenance checks.
+- Passed the offline suite and pinned CPU/CUDA HTTP validation, including exact 128-token adaptive greedy parity on the archived long-context request. [Validation](docs/phase8-validation.md)

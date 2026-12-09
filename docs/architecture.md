@@ -51,3 +51,7 @@ The evaluation runner consumes a frozen manifest, verified token fixtures and in
 ## Canonical adaptive greedy verification
 
 Phase 7.1 keeps the controller and proposal sources while using the cached target's one-token decode geometry for greedy decisions. Only accepted predecessors reach the target cache. Stochastic verified blocks retain the earlier execution path and calibration identity. [Correctness contract](numerical-correctness.md)
+
+## Phase 8 serving layer
+
+FastAPI admits bounded requests to a single inference worker. The model manager verifies and retains approved checkpoints and one optional index. A bounded queue transports committed engine events to JSON or SSE responses. The Streamlit console consumes the API for generation, provenance-separated benchmark evidence and hardware readings. [Resource admission](resource-admission.md) · [SSE](sse-protocol.md)

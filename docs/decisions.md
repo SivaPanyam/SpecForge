@@ -58,3 +58,7 @@
 - Canonicalize greedy adaptive target forwards at every round, rather than guessing at near ties or rebuilding only when a switch occurs. The reproduced difference persisted after returning to a width-one forward, so checking only that round could preserve a noncanonical cache.
 - Keep stochastic verification and standalone fixed engines on their existing paths. Bind greedy calibration to the new execution policy and preserve the exact v1 measurements.
 - Run a separate correctness matrix before independent timing. Only passed parity artifacts may seed the v2 timing preparation.
+
+## Phase 8 decisions
+
+Use one local inference worker, bounded admission, and cooperative request cancellation. Load verified assets on demand through server aliases. Keep serving outside the inference core and show v1/v2 experiment identities separately in the read-only dashboard.

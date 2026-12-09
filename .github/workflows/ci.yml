@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.12.2
-      - run: uv sync --locked --extra inference
+      - run: uv sync --locked --extra inference --extra server --extra dev
       - run: uv pip check
+      - run: uv run --no-sync python -c "import specforge.api, specforge.dashboard_client"
       - name: Run offline suite and long-context greedy parity regression
         run: uv run --no-sync python -m unittest discover -s tests -v

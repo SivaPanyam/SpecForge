@@ -306,3 +306,11 @@ Phase 7 is partially validated pending exact parity across the failing mixed-str
 The original Phase 7 record remains immutable. The repair checkpoint is `93f0c8b4a8e8bf56ae86cc9fed52aa2cbc8312a9`. The archived mixed path reproduced a first aligned difference at position 1027 and a token divergence at output index 66. The repaired archived replay matched all 128 tokens. CUDA FP16 SDPA passed 60/60 arm executions in the separate parity grid. CPU BF16 passed all four smoke arms. Independent CUDA timing passed all 135 fixed-budget and four EOS-enabled arm executions. Default adaptive measured 0.975× [0.947, 0.984] versus its paired cached baseline. [Numerical evidence](docs/phase7-parity-investigation.md) · [Commands and results](docs/phase7-v2-validation.md)
 
 Phase 7.1 is complete on the pinned stack. All 89 offline tests passed. The separate CUDA stochastic regression passed the existing alignment, residual normalization and seeded repeatability checks.
+
+## Phase 8 · Local inference service
+
+The server keeps one active worker, a bounded waiting queue, pinned local model aliases, and cooperative cancellation. It exposes collected and committed-only SSE generation without changing the inference engine. The Streamlit console consumes the local API and separates the v1 and v2 research artifacts.
+
+The 89 baseline and 10 new offline tests passed. CPU BF16 and CUDA FP16 HTTP smoke runs passed all five modes, SSE reconstruction, cancellation, disconnect cleanup and model/index reuse. CUDA reproduced the exact archived 128-token adaptive greedy output through the API. The live bounded-load run returned HTTP 429 when full and released all slots. [Phase 8 validation](docs/phase8-validation.md)
+
+The live dashboard smoke passed generation through the CPU API, both benchmark versions and hardware monitoring. Phase 8 meets the local serving gate. [Deployment](docs/deployment.md)

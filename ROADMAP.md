@@ -13,7 +13,7 @@
 | 8 | FastAPI/SSE, Streamlit, hardening | API/stream contracts, cancellation, bounded resources and CI |
 | 9 | Manuscript and release | Claims trace to logged runs, clean installation, artifact audit |
 
-Phases 0–6 are complete. Phase 7 has historical measured results. Phase 7.1 closes the mixed-strategy greedy parity gate for the canonical v2 policy on the pinned stack. See [project state](PROJECT_STATE.md) for the validation record.
+Phases 0–6 are complete. Phase 7 has historical measured results. Phase 7.1 closes the mixed-strategy greedy parity gate for the canonical v2 policy on the pinned stack. Phase 8 is validated for local serving. See [project state](PROJECT_STATE.md) for the validation record.
 
 ## Phase 3 prerequisites
 
@@ -42,3 +42,7 @@ Phase 5 meets this gate with target-only stochastic fallback and a branch-isolat
 ## Phase 8 prerequisites
 
 The canonical v2 policy passed the full frozen greedy matrix and the archived mismatch replay. Carry that policy and its pinned runtime assumptions into deployment validation. Preserve stochastic verification, cache invariants, request cancellation and hard memory admission as regression gates. [Phase 7.1 validation](docs/phase7-v2-validation.md)
+
+## Phase 9 prerequisites
+
+Use the measured Phase 7 and 7.1 artifacts for research claims. Audit model and dataset provenance, package the local deployment instructions, and confirm that published claims remain within the validated numerical and operational scope. Keep the Phase 8 HTTP snapshots separate from the research timing dataset. [Validation](docs/phase8-validation.md)
