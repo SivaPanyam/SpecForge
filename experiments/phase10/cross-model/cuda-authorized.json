@@ -1,0 +1,92 @@
+{
+  "analytical_matrix": [
+    {
+      "budget": 16,
+      "cache_copies": 17825792,
+      "incremental": 108658688,
+      "input": 256,
+      "kv": 8912896,
+      "logits": 65667072,
+      "reserve": 268435456,
+      "workspace": 25165824
+    },
+    {
+      "budget": 16,
+      "cache_copies": 34603008,
+      "incremental": 266600448,
+      "input": 512,
+      "kv": 17301504,
+      "logits": 131334144,
+      "reserve": 268435456,
+      "workspace": 100663296
+    },
+    {
+      "budget": 16,
+      "cache_copies": 68157440,
+      "incremental": 733478912,
+      "input": 1024,
+      "kv": 34078720,
+      "logits": 262668288,
+      "reserve": 268435456,
+      "workspace": 402653184
+    },
+    {
+      "budget": 16,
+      "cache_copies": 135266304,
+      "incremental": 2271215616,
+      "input": 2048,
+      "kv": 67633152,
+      "logits": 525336576,
+      "reserve": 268435456,
+      "workspace": 1610612736
+    },
+    {
+      "budget": 16,
+      "cache_copies": 269484032,
+      "incremental": 7762608128,
+      "input": 4096,
+      "kv": 134742016,
+      "logits": 1050673152,
+      "reserve": 268435456,
+      "workspace": 6442450944
+    }
+  ],
+  "checkpoint": {
+    "complete": true,
+    "sha256": {
+      "LICENSE.txt": "0b4284c1f87029e67654c7953afa16279961632cf73dcfe33374c4c2f298fa35",
+      "USE_POLICY.md": "40e2777d7faa6beaf98400654170f414d8ab29b921b5163ad4ea0a1d39894201",
+      "config.json": "bfb5d39c327ee5c3a65e3574596ff30b052a445cfc59a25bdf3b4c0c5a44f4d2",
+      "generation_config.json": "da81b0dd4001a8e19fb5840d2b524f6957f44ddde6f5c3fe32b1f36cef5205bf",
+      "model.safetensors": "68a2e4be76fa709455a60272fba8e512c02d81c46e6c671cc9449e374fd6809a",
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+    },
+    "status": "checkpoint_available"
+  },
+  "device": "cuda",
+  "hardware": {
+    "allocated_bytes": 0,
+    "available_ram_bytes": 3782615040,
+    "free_vram_bytes": 3466277684,
+    "peak_allocated_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "process_peak_rss_bytes": 619667456,
+    "process_rss_bytes": 601501696,
+    "reserved_bytes": 0,
+    "total_vram_bytes": 4294443008
+  },
+  "kv_bytes_per_position": 32768,
+  "load_domains": {
+    "device": [
+      3466277684,
+      2471645608
+    ],
+    "host": [
+      3782615040,
+      4943291216
+    ]
+  },
+  "load_estimate": "insufficient_memory",
+  "weight_file_bytes": 2471645608
+}

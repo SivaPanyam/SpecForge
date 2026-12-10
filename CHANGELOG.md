@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.3 · Authorized snapshot follow-up
+
+- Verified the approved official checkpoint and tokenizer locally. CPU and CUDA probes rejected loading under the existing host staging allowance. [Evidence](research/phase10/phase10-3-results.md)
+
 ## Phase 10.3 · Cross-model feasibility
 
 - Added official checkpoint identity checks, portable dense-cache admission and synthetic GQA coverage. The 120-test offline suite passed. Actual Llama execution remains blocked by checkpoint availability. [Feasibility evidence](research/phase10/phase10-3-results.md)

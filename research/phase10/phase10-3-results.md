@@ -1,11 +1,11 @@
 # Phase 10.3 results
 
-**Partially complete · BLOCKED — CHECKPOINT ACCESS.** The checkpoint and admission tooling, analytical profile, and offline portability tests are complete. No authorized Llama 3.2 1B snapshot was found in the repository model tree or configured/default Hugging Face caches. Account-level access was not tested. The official public metadata confirmed manual gating and the revision, license, and file identities. No checkpoint files were downloaded. [Official pinned tree](https://huggingface.co/meta-llama/Llama-3.2-1B/tree/4e20de362430cd3b72f300e6b0f18e50e7166e08) · [Pinned identity](../../experiments/phase10/cross-model/candidate.json)
+**Partially complete · BLOCKED — HOST MEMORY ADMISSION.** The checkpoint and admission tooling, analytical profile, and offline portability tests are complete. The initial audit found no authorized local snapshot. The approved follow-up acquired the exact official revision and verified all seven files. CPU and CUDA admission stopped before loading. [Official pinned tree](https://huggingface.co/meta-llama/Llama-3.2-1B/tree/4e20de362430cd3b72f300e6b0f18e50e7166e08) · [Pinned identity](../../experiments/phase10/cross-model/candidate.json)
 
 | Gate | Reached state |
 | --- | --- |
 | Configuration and revision | Analytical profile for the official 1B base checkpoint |
-| Authorized checkpoint available | Blocked. Expected upstream hashes are recorded. Local weight and tokenizer identities remain unverified. |
+| Authorized checkpoint available | Available. All seven local files matched the pinned identities, including the weight SHA-256 and tokenizer blob IDs. |
 | Model loaded and cached smoke | Not attempted on CPU or CUDA |
 | Complete paired admission | Not attempted after a load. The conservative host staging estimate rejected both observed snapshots. |
 | Exact Llama parity and mixed-width coverage | Not evaluated |
@@ -30,4 +30,8 @@ The RTX 2050 snapshot showed 3,466,277,684 free device bytes after CUDA initiali
 
 The offline baseline passed 115 tests and the expanded suite passed 120. The synthetic GQA fixture tested attention-head geometry, absolute positions, cache shape and logical bytes, and canonical token parity relative to the fixture cached path. It does not measure pretrained Llama 3.2 behavior. Phase 10.1/10.2 experiment files remain byte-identical to the published baseline. [Protocol and commands](cross-model-protocol.md)
 
-To finish Phase 10.3, provide authorized access to the exact local snapshot, match its model and tokenizer digests, demonstrate measured host and device headroom, and complete the cached smoke and three-arm paired validation with observed mixed-width decode. Phase 10.4 additionally requires a separately authorized pinned Llama 3.1 8B artifact and a feasible compute and placement configuration. Phase 10.4 was not started.
+To finish Phase 10.3, demonstrate sufficient live host and device headroom for the verified local snapshot, and complete the cached smoke and three-arm paired validation with observed mixed-width decode. Phase 10.4 additionally requires a separately authorized pinned Llama 3.1 8B artifact and a feasible compute and placement configuration. Phase 10.4 was not started.
+
+## Authorized snapshot follow-up
+
+After user approval, the local checkpoint verifier returned `checkpoint_available` for revision `4e20de362430cd3b72f300e6b0f18e50e7166e08`. The weight file was 2,471,645,608 bytes and matched its official SHA-256. The snapshot lives under Git-ignored `models/`. Both `--authorized-local --smoke` probes returned `insufficient_memory` before model loading. Available host RAM was 3,782,615,040 bytes for the CUDA probe and 4,038,750,208 bytes for the CPU probe, below the unchanged 5,211,726,672-byte staging allowance. CUDA reported 3,466,277,684 free device bytes. No cached or paired inference was reached. [CPU admission](../../experiments/phase10/cross-model/cpu-authorized.json) · [CUDA admission](../../experiments/phase10/cross-model/cuda-authorized.json)

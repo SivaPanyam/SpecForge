@@ -346,3 +346,7 @@ Frozen protocol checkpoint `542c4a2`, run `9eca07bcfca6688e704bc4fa923581bb51bef
 ## Phase 10.3 cross-model feasibility
 
 Implementation and analytical work complete. Live Llama validation is blocked by checkpoint access. The official base revision is `4e20de362430cd3b72f300e6b0f18e50e7166e08`. Repository and configured cache checks found no authorized local snapshot. The RTX 2050 had 3,466,277,684 free VRAM bytes after CUDA initialization. Both host probes were below the conservative 5,211,726,672-byte load allowance. No candidate was loaded or timed. The baseline and expanded unittest discovery passed 115 and 120 tests respectively. Ran the CPU and CUDA `benchmarks.phase10_3` analytical entry points and preserved all prior experiment files. [Protocol and results](research/phase10/phase10-3-results.md)
+
+### Phase 10.3 authorized snapshot follow-up
+
+All seven official local snapshot files passed pinned identity checks. The authorized CPU and CUDA smoke entry points rejected host loading at 4,038,750,208 and 3,782,615,040 free bytes respectively. The existing 5,211,726,672-byte staging allowance was retained. [Evidence](research/phase10/phase10-3-results.md)

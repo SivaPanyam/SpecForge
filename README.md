@@ -77,4 +77,4 @@ Phase 10 investigates exact greedy token parity as KV storage grows. The researc
 
 Phase 10.2 completed both adaptive comparisons at 2,048 inputs on the RTX 2050, with 15/15 exact greedy pairs for each path. The longer cells hit the frozen memory gate. [Controlled results and plots](research/phase10/controlled-results.md)
 
-Phase 10.3 records the official Llama 3.2 1B profile, verifies local checkpoint identity before loading, and evaluates admission. Live Llama parity remains blocked by checkpoint access. [Integration and feasibility](docs/phase10-model-integration.md)
+Phase 10.3 records the official Llama 3.2 1B profile, verifies local checkpoint identity before loading, and evaluates admission. The pinned local checkpoint is verified. Live Llama parity remains blocked by host memory admission. [Integration and feasibility](docs/phase10-model-integration.md)
