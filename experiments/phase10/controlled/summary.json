@@ -1,0 +1,64 @@
+{
+  "groups": [
+    {
+      "acceptance": null,
+      "diagnostics": 5,
+      "executions": 15,
+      "input": 2048,
+      "max_backing_bytes": 89088000,
+      "max_kv_abs": 0.0,
+      "max_logit_abs": 0.0,
+      "median_tokens_per_second": 14.009492744940824,
+      "median_ttft": 1.2933016000315547,
+      "method": "cached",
+      "parity": 15,
+      "peak_allocated": 1468747264,
+      "peak_reserved": 1543503872,
+      "sources": 5,
+      "wide_runs": 0
+    },
+    {
+      "acceptance": 0.11897852582704585,
+      "diagnostics": 5,
+      "executions": 15,
+      "input": 2048,
+      "max_backing_bytes": 89088000,
+      "max_kv_abs": 0.0,
+      "max_logit_abs": 0.0,
+      "median_tokens_per_second": 13.36898842544033,
+      "median_ttft": 1.2949119999539107,
+      "method": "canonical_adaptive",
+      "parity": 15,
+      "peak_allocated": 1468745216,
+      "peak_reserved": 1543503872,
+      "sources": 5,
+      "wide_runs": 0
+    },
+    {
+      "acceptance": 0.11897852582704585,
+      "diagnostics": 5,
+      "executions": 15,
+      "input": 2048,
+      "max_backing_bytes": 89128960,
+      "max_kv_abs": 0.205078125,
+      "max_logit_abs": 0.449951171875,
+      "median_tokens_per_second": 14.984558470939943,
+      "median_ttft": 1.3782643000595272,
+      "method": "experimental_mixed_width",
+      "parity": 15,
+      "peak_allocated": 1468745216,
+      "peak_reserved": 1543503872,
+      "sources": 5,
+      "wide_runs": 15
+    }
+  ],
+  "initial_status_counts": {
+    "measured": 15,
+    "rejected": 30
+  },
+  "status_counts": {
+    "failed": 1,
+    "measured": 15,
+    "rejected": 29
+  }
+}

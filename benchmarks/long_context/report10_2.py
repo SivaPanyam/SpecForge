@@ -37,6 +37,8 @@ def metrics(method, row, base):
     margin = next((p["reference_margin"] for p in positions if p["position"] == mismatch_position-1), None) if first is not None else None
     return dict(method=method, token_parity=row["parity"]["exact"], matching_prefix=row["parity"]["matching_prefix"],
                 first_token_mismatch=first, absolute_output_position=mismatch_position,
+                distinct_output_ids=len(set(row["output"])),
+                constant_tail_after_16=len(set(row["output"][16:])) == 1,
                 first_kv_difference=trace.get("first_sampled_kv_difference"),
                 first_logit_difference=trace.get("first_full_logit_difference"),
                 max_kv_abs=maximum(x["max_abs"] for x in layers),
@@ -75,16 +77,36 @@ def read_results(run):
             status = "incomplete" if file.with_suffix(".started").exists() else "missing"
             cells.append(dict(**keys, status=status))
             continue
-        record = json.loads(file.read_bytes())
+        raw = file.read_bytes()
+        record = json.loads(raw)
         if (record["experiment_id"] != run_id or record["case"] != case or record["cell"] != cell
                 or record["prompt_sha256"] != manifest["sources"][case["source"]]["nested"][str(case["input"])]):
             raise ValueError(f"result differs from its frozen case: {cell}")
-        cells.append(dict(**keys, status=record["status"], admission=record["admission"],
-                          failure=record.get("error"), mixed_width_observed=record.get("mixed_width_observed")))
+        entry = dict(**keys, status=record["status"], admission=record["admission"],
+                     raw_sha256=sha256(raw).hexdigest(), failure=record.get("error"),
+                     mixed_width_observed=record.get("mixed_width_observed"))
+        cells.append(entry)
+        recovery = run / f"{case['input']}-{case['budget']}-{1000+index}.json"
+        attempt = "initial"
+        if entry["status"] == "rejected" and recovery.is_file():
+            raw_recovery = recovery.read_bytes()
+            recovered = json.loads(raw_recovery)
+            for key in ("experiment_id","cell","case","prompt_sha256"):
+                if recovered[key] != record[key]:
+                    raise ValueError(f"fresh-process result differs from the original cell: {cell}")
+            entry["recovery"] = dict(status=recovered["status"], admission=recovered["admission"],
+                                     mixed_width_observed=recovered.get("mixed_width_observed"),
+                                     failure=recovered.get("error"), failed_method=recovered.get("failed_method"),
+                                     partial_arms={name: row["memory_after"] for name, row in
+                                                   recovered.get("methods", {}).items()}
+                                     if recovered["status"] == "failed" else {},
+                                     raw_sha256=sha256(raw_recovery).hexdigest())
+            record = recovered
+            attempt = "fresh_process"
         methods = record.get("methods", {})
         if "parity" not in methods.get(CACHED, {}):
             continue
-        rows.extend(dict(**keys, status=record["status"], **metrics(method, row, methods[CACHED]))
+        rows.extend(dict(**keys, status=record["status"], attempt=attempt, **metrics(method, row, methods[CACHED]))
                     for method, row in methods.items() if "parity" in row)
     return frozen, cells, rows
 
@@ -110,10 +132,11 @@ def summarize(cells, rows):
                            median_tokens_per_second=median(r["tokens_per_second"] for r in records),
                            median_ttft=median(r["ttft"] for r in records),
                            acceptance=accepted/proposed if proposed else None))
-    return dict(status_counts=dict(Counter(c["status"] for c in cells)), groups=output)
+    return dict(initial_status_counts=dict(Counter(c["status"] for c in cells)),
+                status_counts=dict(Counter(c.get("recovery", c)["status"] for c in cells)), groups=output)
 
 
-def plots(summary, rows, output):
+def plots(summary, rows, cells, output):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -125,6 +148,11 @@ def plots(summary, rows, output):
     fig.suptitle("SpecForge 10.2   |   SmolLM2-360M · RTX 2050 · FP16 SDPA",
                  fontsize=16, fontweight="bold", x=.03, ha="left")
     keys = ("cached", "canonical_adaptive", "experimental_mixed_width")
+    statuses = defaultdict(set)
+    for cell in cells:
+        statuses[cell["input"]].add(cell.get("recovery", cell)["status"])
+    rejected = {n for n, values in statuses.items() if values == {"rejected"}}
+    no_pairs = {n for n, values in statuses.items() if values == {"rejected", "failed"}}
     styles = dict(zip(keys, [("Cached","#475569","o"), ("Canonical","#007c76","s"), ("Mixed-width","#ac5421","D")]))
     for axis, (title, label, value) in zip(panels.flat, [
         ("A  Exact token parity","Share of executions",lambda r:r["parity"]/r["executions"]),
@@ -152,16 +180,27 @@ def plots(summary, rows, output):
             axis.set_yticks([0,1],["Parity","Divergence"])
             continue
         axis.set_xlabel("Input tokens")
-        axis.set_xticks([2048,4096,8064], ["2,048","4,096","8,064"])
-        x_by_method = dict(zip(keys,(-65,0,65)))
+        ticks = (2048,4096,8064)
+        axis.set_xticks(ticks,[f"{n:,}\nAdmission rejected" if n in rejected else
+                               f"{n:,}\nNo complete pairs" if n in no_pairs else f"{n:,}" for n in ticks])
+        x_by_method = dict(zip(keys,(-100,0,100)))
         for method, (tag,color,marker) in styles.items():
             members = [(r["input"],value(r)) for r in summary if r["method"] == method and value(r) is not None]
             if members:
                 axis.plot([x+x_by_method[method] for x,y in members], [y for x,y in members],
                           label=tag,color=color,marker=marker,linewidth=1.5,markersize=5)
+        if title.startswith("D"):
+            for n in sorted(no_pairs):
+                partial = [arm["peak_allocated_bytes"] / MIB for cell in cells if cell["input"] == n
+                           for arm in cell.get("recovery", {}).get("partial_arms", {}).values()]
+                if partial:
+                    axis.scatter([n], [max(partial)], marker="^", c="#a21caf",
+                                 label="Partial pair · cached arm", zorder=5)
+            if no_pairs:
+                axis.legend(frameon=False, fontsize=8)
         if title.startswith("E"):
             lengths = sorted({r["input"] for r in summary if r["max_backing_bytes"] is not None})
-            axis.plot(lengths, [(n+127)*40960/MIB for n in lengths], linestyle="--", color="#252a30",
+            axis.plot(lengths, [(n+127)*40960/MIB for n in lengths], linestyle="--", marker="_", markersize=14, color="#252a30",
                       label="Theoretical logical payload")
             axis.legend(frameon=False, fontsize=8)
         if title.startswith(("A","H")):
@@ -169,7 +208,13 @@ def plots(summary, rows, output):
             axis.yaxis.set_major_formatter(PercentFormatter(1))
         if title.startswith("A"):
             axis.legend(frameon=False, fontsize=8)
-    fig.savefig(output / "controlled-parity.svg", metadata={"Date":None})
+        if title.startswith(("D","E","F")):
+            axis.set_ylim(0, axis.get_ylim()[1] * 1.10)
+        axis.set_xlim(1700, 8550)
+    path = output / "controlled-parity.svg"
+    fig.savefig(path, metadata={"Date":None})
+    svg = path.read_text(encoding="utf-8")
+    path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf-8")
     plt.close(fig)
 
 
@@ -184,7 +229,7 @@ def export(run, output):
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-        plots(summary["groups"], rows, output)
+        plots(summary["groups"], rows, cells, output)
 
 
 if __name__ == "__main__":

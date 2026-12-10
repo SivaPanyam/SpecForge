@@ -3,7 +3,7 @@ include .streamlit/config.toml
 recursive-include benchmarks *.py
 recursive-include configs *.toml
 recursive-include docs *.md
-recursive-include experiments *.json *.png
+recursive-include experiments *.json *.csv *.png *.svg
 recursive-include research *.md *.csv *.tex *.bib
 recursive-include scripts *.py
 recursive-include tests *.py

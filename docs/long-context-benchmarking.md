@@ -20,3 +20,7 @@ $base = @('--model','models/tokenizers/SmolLM2-360M',
 Set `$run` to the hashed run directory printed by the runner. Reuse the same options and repository state to resume unclaimed cells. A started cell with no complete JSON stays marked incomplete. Use a fresh output root to repeat failed or interrupted attempts without replacing evidence. The manifest records frozen configuration and tokenizer/source hashes; cell records retain local exact prompt and output token IDs. Pass `--diagnostic-rows 0` for timing-only runs. Set `--kind` to natural, technical, code, repetitive, or low_overlap so conditions remain visible. Pass both `--index` and `--index-sha` for a pinned index. The output schema is paired by prompt, context, budget and repetition. [Methodology](../research/phase10/methodology.md)
 
 Tokenizing the full source may emit a tokenizer context warning. Only the validated prefix is forwarded to the model. [Measured smoke results](phase10-validation.md)
+
+## Phase 10.2 controlled sweep
+
+Use the dedicated driver to freeze exact nested prefixes across the five source clusters and execute in length-major order. One fresh-process retry preserved the original admission rejections. [Frozen protocol](../research/phase10/controlled-protocol.md) · [Measured results](../research/phase10/controlled-results.md)

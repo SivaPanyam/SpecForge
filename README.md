@@ -74,3 +74,5 @@ The v1.0.0-rc1 candidate packages the local inference engine and preserves the s
 ## Long-context numerical parity extension
 
 Phase 10 investigates exact greedy token parity as KV storage grows. The research harness pairs cached target, experimental mixed-width and canonical adaptive execution and reports parity, sampled numerical differences and memory by device. [Research plan](research/phase10/research-plan.md) · [Benchmark instructions](docs/long-context-benchmarking.md)
+
+Phase 10.2 completed both adaptive comparisons at 2,048 inputs on the RTX 2050, with 15/15 exact greedy pairs for each path. The longer cells hit the frozen memory gate. [Controlled results and plots](research/phase10/controlled-results.md)

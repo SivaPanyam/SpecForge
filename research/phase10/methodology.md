@@ -9,3 +9,5 @@ Time the paired runs with synchronized forward timing. Run bounded numerical tra
 Group repeats within a source. Summaries from a single source are descriptive and carry no confidence interval. Passing multiple comparable run directories to the analysis entry point enables a 5,000-draw, seed-702 source-cluster bootstrap of parity-gated paired speedups. Intervals require at least two eligible independently declared source identities. Treat missing, incomplete, unsupported and admission-rejected cells as distinct outcomes; retain failed observations.
 
 [Benchmark commands](../../docs/long-context-benchmarking.md) · [KV accounting](../../docs/kv-memory-accounting.md)
+
+Phase 10.2 additionally saves full aligned logits for diagnostic predictors and exports independent case and method ledgers. See the exact controls and memory handling in the [frozen protocol](controlled-protocol.md).

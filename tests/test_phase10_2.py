@@ -59,6 +59,14 @@ class ControlledGridTests(unittest.TestCase):
             _, cells, rows = read_results(directory)
             self.assertEqual(summarize(cells,rows)["status_counts"],
                              dict(missing=1,incomplete=1,rejected=1))
+            recovery = dict(record, status="failed", failed_method="experimental_mixed_width",
+                            methods={"cached":{"memory_after":{"free_vram_bytes":0}}})
+            (directory/"8064-128-1001.json").write_bytes(canonical(recovery))
+            _, attempts, metrics = read_results(directory)
+            self.assertEqual(attempts[1]["status"], "rejected")
+            self.assertEqual(attempts[1]["recovery"]["status"], "failed")
+            self.assertEqual(metrics, [])
+            self.assertEqual(summarize(attempts,metrics)["status_counts"]["failed"],1)
             record["prompt_sha256"] = "bad"
             path.write_text(json.dumps(record),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"frozen case"):

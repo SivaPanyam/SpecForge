@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.2 · Controlled CUDA parity
+
+- Froze a five-source, three-repetition grid. Both adaptive paths matched cached in all 15 admitted 2,048-token cells. Recorded the 4,096 and 8,064 input admission blocks and the partial fresh-process 4,096 retry. Published JSON, CSV and figures and updated the manuscript. [Research results](research/phase10/controlled-results.md)
+
 ## Phase 10.1 · Long-context parity infrastructure
 
 - Added model-derived KV memory profiles, immutable resumption, three paired execution paths and bounded matched-prefix diagnostics. Passed 111 offline tests and four pinned CPU/CUDA smoke cells. [Validation](docs/phase10-validation.md)

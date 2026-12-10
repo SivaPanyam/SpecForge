@@ -70,3 +70,7 @@ Use a venue-neutral two-column manuscript and characterize SpecForge as an empir
 ## Phase 10.1 isolation
 
 Keep the production schedule and historical data intact. Reuse the archived diagnostic subclass for the mixed-width arm and force matching lookaheads through the existing controller gates. Keep synchronized timing and sampled numerical diagnostics in separate passes. Publish immutable summaries and identify started but incomplete cells explicitly.
+
+## Phase 10.2 memory gate
+
+Retain the Phase 10.1 dense workspace estimate and engine headroom checks. A fresh process can establish whether allocator carry-over explains an initial rejection. The cached arm completed in the 4,096-token retry, but the next adaptive arm hit the hard gate at zero driver-reported free VRAM. Preserve that partial result separately and avoid reducing the estimate or resetting allocator state within the measured pair. [Evidence](../research/phase10/controlled-results.md)
