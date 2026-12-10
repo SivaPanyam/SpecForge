@@ -74,3 +74,7 @@ Keep the production schedule and historical data intact. Reuse the archived diag
 ## Phase 10.2 memory gate
 
 Retain the Phase 10.1 dense workspace estimate and engine headroom checks. A fresh process can establish whether allocator carry-over explains an initial rejection. The cached arm completed in the 4,096-token retry, but the next adaptive arm hit the hard gate at zero driver-reported free VRAM. Preserve that partial result separately and avoid reducing the estimate or resetting allocator state within the measured pair. [Evidence](../research/phase10/controlled-results.md)
+
+## Phase 10.3 local checkpoint and admission
+
+Verify the official published revision, weight checksum, and tokenizer/config blob identities before loading. Preserve the dense SDPA path and recheck live capacity before each arm and diagnostic replay. Keep representation changes in a separate experiment identity. [Cross-model protocol](../research/phase10/cross-model-protocol.md)

@@ -24,3 +24,7 @@ Tokenizing the full source may emit a tokenizer context warning. Only the valida
 ## Phase 10.2 controlled sweep
 
 Use the dedicated driver to freeze exact nested prefixes across the five source clusters and execute in length-major order. One fresh-process retry preserved the original admission rejections. [Frozen protocol](../research/phase10/controlled-protocol.md) · [Measured results](../research/phase10/controlled-results.md)
+
+## Phase 10.3 cross-model feasibility
+
+The local-only driver verifies the candidate checkpoint and records analytical admission when no authorized snapshot is provided. [Integration guide](phase10-model-integration.md)

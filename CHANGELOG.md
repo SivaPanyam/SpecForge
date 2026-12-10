@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.3 · Cross-model feasibility
+
+- Added official checkpoint identity checks, portable dense-cache admission and synthetic GQA coverage. The 120-test offline suite passed. Actual Llama execution remains blocked by checkpoint availability. [Feasibility evidence](research/phase10/phase10-3-results.md)
+
 ## Phase 10.2 · Controlled CUDA parity
 
 - Froze a five-source, three-repetition grid. Both adaptive paths matched cached in all 15 admitted 2,048-token cells. Recorded the 4,096 and 8,064 input admission blocks and the partial fresh-process 4,096 retry. Published JSON, CSV and figures and updated the manuscript. [Research results](research/phase10/controlled-results.md)

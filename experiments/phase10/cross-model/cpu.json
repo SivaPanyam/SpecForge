@@ -1,0 +1,73 @@
+{
+  "analytical_matrix": [
+    {
+      "budget": 16,
+      "cache_copies": 17825792,
+      "incremental": 108658688,
+      "input": 256,
+      "kv": 8912896,
+      "logits": 65667072,
+      "reserve": 268435456,
+      "workspace": 25165824
+    },
+    {
+      "budget": 16,
+      "cache_copies": 34603008,
+      "incremental": 266600448,
+      "input": 512,
+      "kv": 17301504,
+      "logits": 131334144,
+      "reserve": 268435456,
+      "workspace": 100663296
+    },
+    {
+      "budget": 16,
+      "cache_copies": 68157440,
+      "incremental": 733478912,
+      "input": 1024,
+      "kv": 34078720,
+      "logits": 262668288,
+      "reserve": 268435456,
+      "workspace": 402653184
+    },
+    {
+      "budget": 16,
+      "cache_copies": 135266304,
+      "incremental": 2271215616,
+      "input": 2048,
+      "kv": 67633152,
+      "logits": 525336576,
+      "reserve": 268435456,
+      "workspace": 1610612736
+    },
+    {
+      "budget": 16,
+      "cache_copies": 269484032,
+      "incremental": 7762608128,
+      "input": 4096,
+      "kv": 134742016,
+      "logits": 1050673152,
+      "reserve": 268435456,
+      "workspace": 6442450944
+    }
+  ],
+  "checkpoint": {
+    "complete": false,
+    "status": "blocked_checkpoint_access"
+  },
+  "device": "cpu",
+  "hardware": {
+    "available_ram_bytes": 3133063168,
+    "process_peak_rss_bytes": 303099904,
+    "process_rss_bytes": 303099904
+  },
+  "kv_bytes_per_position": 32768,
+  "load_domains": {
+    "host": [
+      3133063168,
+      4943291216
+    ]
+  },
+  "load_estimate": "insufficient_memory",
+  "weight_file_bytes": 2471645608
+}
