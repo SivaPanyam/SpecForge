@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 10.3 · Qwen2.5 lightweight validation
+
+- Verified and downloaded the pinned Apache-2.0 Qwen2.5-0.5B base snapshot. Froze five source families, added candidate selection and an offline Qwen2 three-arm regression. All 121 offline tests passed.
+- Recorded CPU BF16 and CUDA FP16 host staging rejections under the unchanged admission policy. Preserved the earlier Llama and SmolLM2 results and added an analytical Qwen3-0.6B profile. [Results](research/phase10/qwen25-results-v1.md)
+
 ## Phase 10.3 · Authorized snapshot follow-up
 
 - Verified the approved official checkpoint and tokenizer locally. CPU and CUDA probes rejected loading under the existing host staging allowance. [Evidence](research/phase10/phase10-3-results.md)

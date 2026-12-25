@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import torch
-from transformers import LlamaConfig, LlamaForCausalLM
+from transformers import LlamaConfig, LlamaForCausalLM, Qwen2Config, Qwen2ForCausalLM
 
 from benchmarks.long_context.config import model_profile, prompt_source
 from benchmarks.long_context.memory import geometry, payload
@@ -75,6 +75,21 @@ class PortableAdapterTests(unittest.TestCase):
         self.assertEqual(canon["trace"][0]["position_ids"],[0,3])
         self.assertEqual(canon["cache_storage"]["layers"][0][0]["shape"],[1,2,7,4])
         self.assertEqual(canon["logical_cache_bytes"],payload(geometry(config),7,itemsize=4))
+
+    def test_qwen2_three_paths_preserve_position_and_storage(self):
+        base = tiny_adapter(context_window=32)
+        config = Qwen2Config(vocab_size=7, hidden_size=16, intermediate_size=32,
+                             num_hidden_layers=2, num_attention_heads=4,
+                             num_key_value_heads=2, max_position_embeddings=32)
+        with torch.random.fork_rng():
+            torch.manual_seed(2)
+            target = ModelAdapter(Qwen2ForCausalLM(config), base.tokenizer, "tiny-qwen2", "b"*40)
+        result = paired(target, (2, 3, 2, 3), 8)
+        self.assertEqual(result["status"], "evaluated")
+        canonical = result["methods"]["canonical_adaptive"]
+        self.assertTrue(canonical["parity"]["exact"])
+        self.assertEqual(canonical["cache_storage"]["layers"][0][0]["shape"], [1, 2, 11, 4])
+        self.assertEqual(canonical["logical_cache_bytes"], payload(geometry(config), 11, itemsize=4))
 
     def test_no_headroom_does_not_enter_inference(self):
         target = tiny_adapter()

@@ -6,7 +6,7 @@ The sole objective is to test whether canonical greedy verification preserves ex
 | --- | --- |
 | 10.1 | Validate the configurable harness on offline fixtures and small pinned SmolLM2 CPU/CUDA smoke cases. |
 | 10.2 | Freeze SmolLM2 source clusters, fixed proposal schedule and context/budget grid, then test increasing context lengths on the pinned runtime. |
-| 10.3 | Validate a pinned Llama 3.2 1B model and tokenizer under the same parity protocol. |
+| 10.3 | Qualify pinned Qwen2.5-0.5B as the primary live cross-model condition. Preserve the host-memory-limited Llama 3.2 1B evidence. |
 | 10.4 | Establish a memory-feasible Llama 3.1 8B configuration with a pinned representation and placement. |
 | 10.5 | Measure parity in a cache-dominated memory domain, targeting 64K and 128K where admitted. |
 | 10.6 | Publish the research evidence and limits. |

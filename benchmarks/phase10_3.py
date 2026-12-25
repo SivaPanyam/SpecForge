@@ -113,7 +113,7 @@ def paired(target, tokens, budget):
 
 
 def execute(args):
-    pin = json.loads(CANDIDATE.read_bytes())
+    pin = json.loads(args.candidate.read_bytes())
     snapshot = checkpoint_state(args.checkpoint, pin, args.authorized_local)
     device = torch.device(args.device)
     before = memory(device)
@@ -171,6 +171,7 @@ def execute(args):
                                         backend=profile["backend"], placement=profile["placement"],
                                         weight_dtype=profile["weight_dtype"], kv_dtype=profile["expected_kv_dtype"]),
                                     sources=selection, lengths=list(LENGTHS),
+                                    candidate_sha256=hash_file(args.candidate),
                                     budget=args.budget, repetitions=1, schedule=list(METHODS),
                                     reserve=RESERVE, seed=1001, diagnostics={"rows":args.budget,"channels":8},
                                     runtime={"torch":str(torch.__version__),"device":str(device)}))
@@ -191,6 +192,7 @@ def execute(args):
 
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", type=Path, default=CANDIDATE)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--authorized-local", action="store_true")
     parser.add_argument("--device", choices=("cpu","cuda"), default="cpu")

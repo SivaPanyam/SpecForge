@@ -78,3 +78,7 @@ Retain the Phase 10.1 dense workspace estimate and engine headroom checks. A fre
 ## Phase 10.3 local checkpoint and admission
 
 Verify the official published revision, weight checksum, and tokenizer/config blob identities before loading. Preserve the dense SDPA path and recheck live capacity before each arm and diagnostic replay. Keep representation changes in a separate experiment identity. [Cross-model protocol](../research/phase10/cross-model-protocol.md)
+
+## Phase 10.3 primary cross-model candidate
+
+Use the official pinned Qwen2.5-0.5B base snapshot for live qualification because the verified Llama snapshot requires substantially more host staging memory. Reuse the existing resident SDPA adapter and admission formula, and keep the Qwen sources and ledger separate from historical runs. The smaller KV geometry tests architecture transfer in a weight-dominated regime. The Qwen3 profile tracks a potential future cache-dominated condition. [Qwen protocol](../research/phase10/qwen25-protocol-v1.md) · [Qwen3 feasibility](../research/phase10/qwen3-0.6b-feasibility.md)

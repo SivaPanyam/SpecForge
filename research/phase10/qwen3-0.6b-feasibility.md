@@ -1,0 +1,7 @@
+# Qwen3-0.6B analytical feasibility
+
+The [official checkpoint](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) at `c1899de289a04d12100db370d81485cdf75e47ca` is Apache-2.0. The published safetensors file is 1,503,300,328 bytes with SHA-256 `f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`. The official config has Git blob ID `f5c3703b78ae2a478ae15b247e9f855e0ce2107b`. Only public metadata was inspected. No snapshot was downloaded or executed.
+
+The [pinned configuration](https://huggingface.co/Qwen/Qwen3-0.6B/raw/c1899de289a04d12100db370d81485cdf75e47ca/config.json) declares 28 full-attention layers, 16 query heads, eight KV heads, head width 128, and a 40,960-position context. At batch one, dense FP16 or BF16 KV uses 114,688 bytes (112 KiB) per position. Using file size as a residency proxy, one KV payload first exceeds weights at 13,108 positions. At 40,960 positions the payload alone is 4.375 GiB. This exceeds nominal RTX 2050 VRAM before weight residency or scratch allocations. Qwen2.5-0.5B uses 12 KiB per position and its single dense cache stays below its weight-file size throughout its configured context.
+
+The unchanged host load allowance is 3,275,036,112 bytes (3.05 GiB), including the 256 MiB floor. At 4,096 inputs and 16 generated tokens, the unchanged context projection requires about 5.29 GiB free after loading (two caches, logits, three FP32 score buffers, and the reserve). The crossover is therefore an analytical target for a future hardware/backend feasibility study.

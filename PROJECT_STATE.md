@@ -350,3 +350,7 @@ Implementation and analytical work complete. Live Llama validation is blocked by
 ### Phase 10.3 authorized snapshot follow-up
 
 All seven official local snapshot files passed pinned identity checks. The authorized CPU and CUDA smoke entry points rejected host loading at 4,038,750,208 and 3,782,615,040 free bytes respectively. The existing 5,211,726,672-byte staging allowance was retained. [Evidence](research/phase10/phase10-3-results.md)
+
+### Phase 10.3 lightweight Qwen2.5 condition
+
+Verified the official Apache-2.0 Qwen2.5-0.5B base snapshot and froze source hashes and token prefixes at 256, 512, 1,024, 2,048 and 4,096 positions. Initial isolated CPU BF16 and CUDA FP16 probes reported 1.75 GiB and 1.42 GiB available host memory, below the unchanged 2.09 GiB staging threshold. CUDA had 3.23 GiB free VRAM at the first check. The 121-test offline suite passed, including the new Qwen2 GQA three-arm regression. The pretrained completion gate remains open. Historical Phase 10.1, 10.2 and Llama 10.3 evidence is preserved. Qwen3-0.6B feasibility is analytical. [Research report and reproduction](research/phase10/qwen25-results-v1.md)

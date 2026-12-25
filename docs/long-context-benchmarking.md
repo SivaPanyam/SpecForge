@@ -28,3 +28,7 @@ Use the dedicated driver to freeze exact nested prefixes across the five source 
 ## Phase 10.3 cross-model feasibility
 
 The local-only driver verifies the candidate checkpoint and records analytical admission when no authorized snapshot is provided. [Integration guide](phase10-model-integration.md)
+
+### Qwen2.5 replacement condition
+
+Use the separate pinned candidate and five-source protocol. Run admitted CPU BF16 and CUDA FP16 feasibility smokes before any paired study. The CUDA grid starts at 256 and 512 inputs, with the same per-arm checks at longer lengths. [Protocol](../research/phase10/qwen25-protocol-v1.md) · [Results and reproduction](../research/phase10/qwen25-results-v1.md)

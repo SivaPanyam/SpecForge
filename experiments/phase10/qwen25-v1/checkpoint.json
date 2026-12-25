@@ -1,0 +1,72 @@
+{
+  "identifier": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "license": "apache-2.0",
+  "gated": false,
+  "files": {
+    "LICENSE": {
+      "size": 11343,
+      "blob": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+    },
+    "README.md": {
+      "size": 3850,
+      "blob": "2d22b523f8968e42fc6b805e656133fa83f771ab"
+    },
+    "config.json": {
+      "size": 681,
+      "blob": "141506237b9022c4ab3e01734cfafb9310b57d2d"
+    },
+    "generation_config.json": {
+      "size": 138,
+      "blob": "cbbb3133034e192527e5321b4c679154e4819ab8"
+    },
+    "merges.txt": {
+      "size": 1671839,
+      "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+    },
+    "model.safetensors": {
+      "size": 988097824,
+      "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+    },
+    "tokenizer.json": {
+      "size": 7031645,
+      "blob": "443909a61d429dff23010e5bddd28ff530edda00"
+    },
+    "tokenizer_config.json": {
+      "size": 7228,
+      "blob": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e"
+    },
+    "vocab.json": {
+      "size": 2776833,
+      "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    }
+  },
+  "config": {
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "eos_token_id": 151643,
+    "hidden_act": "silu",
+    "hidden_size": 896,
+    "initializer_range": 0.02,
+    "intermediate_size": 4864,
+    "max_position_embeddings": 32768,
+    "max_window_layers": 24,
+    "model_type": "qwen2",
+    "num_attention_heads": 14,
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 2,
+    "rms_norm_eps": 1E-06,
+    "rope_theta": 1000000.0,
+    "sliding_window": 32768,
+    "tie_word_embeddings": true,
+    "torch_dtype": "bfloat16",
+    "transformers_version": "4.40.1",
+    "use_cache": true,
+    "use_mrope": false,
+    "use_sliding_window": false,
+    "vocab_size": 151936
+  }
+}

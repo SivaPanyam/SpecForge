@@ -16,4 +16,6 @@ Each position consumes 128 KiB. The byte payload first exceeds a hypothetical **
 
 Phase 10.1 validates only the existing pinned SmolLM2-360M runtime. Its configured context is 8,192 and its FP16 or BF16 KV payload is 40,960 bytes per position. Requested prompt plus output must fit the effective context; e.g. the largest input with a 128-token budget is 8,064. An admission pass is an estimate. The runner takes a device/host snapshot and accounts for cache growth, dense logits, extra cache copies and a workspace allowance. Adaptive engine admission still checks the live budget.
 
+The analytical Qwen3-0.6B profile estimates the batch-one KV crossover at 13,108 positions and 4.375 GiB of KV at its configured limit. [Qwen3 feasibility](../research/phase10/qwen3-0.6b-feasibility.md)
+
 [Accounting scope](kv-memory-accounting.md)
