@@ -1,0 +1,272 @@
+{
+  "budget": 16,
+  "candidate_sha256": "c646d2e474c79289500836615e703ca489e41c3daff895d023121a662e89c271",
+  "checkpoint": {
+    "complete": true,
+    "sha256": {
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "README.md": "3c93cbc9f60417337fcbf093da872007586b9d886b0f0187f21aec35b869616a",
+      "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "status": "checkpoint_available"
+  },
+  "diagnostics": {
+    "channels": 8,
+    "rows": 16
+  },
+  "experiment_id": "0df32caed60c5e35a8801b8e0b54e52b6dbdbaf50730267b57a0bba5d4739bcd",
+  "lengths": [
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "model": {
+    "architecture": "Qwen2ForCausalLM",
+    "attention_heads": 14,
+    "backend": "sdpa",
+    "cache": "DynamicCache",
+    "configured_context": 32768,
+    "device_map": null,
+    "effective_limit": 32768,
+    "expected_kv_dtype": "torch.float16",
+    "identifier": "Qwen/Qwen2.5-0.5B",
+    "layers": [
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      }
+    ],
+    "model_type": "qwen2",
+    "offloading": false,
+    "parameters": 494032768,
+    "placement": [
+      "cuda:0"
+    ],
+    "quantization": null,
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "rope": {
+      "rope_theta": 1000000.0,
+      "rope_type": "default"
+    },
+    "sliding_window": null,
+    "validated_context": null,
+    "weight_dtype": "torch.float16",
+    "weight_storage": {
+      "cuda:0": {
+        "logical": 988065536,
+        "storage": 988065536
+      }
+    }
+  },
+  "phase": "10.3",
+  "repetitions": 1,
+  "representation": "743bdbf11712ce0044af2ce9bf78faeb6b7c92441f7ce024a257b9de82b587d5",
+  "reserve": 268435456,
+  "runtime": {
+    "device": "cuda",
+    "torch": "2.11.0+cu128"
+  },
+  "schedule": [
+    "cached",
+    "experimental_mixed_width",
+    "canonical_adaptive"
+  ],
+  "schema": 1,
+  "seed": 1001,
+  "sources": [
+    {
+      "label": "Project Gutenberg 345, Dracula, raw UTF-8 edition",
+      "license": "US public domain; Gutenberg terms",
+      "prefixes": {
+        "1024": "a647e417452de2a46aa5f763b2a58bd0deb7648d6e898add926979ccf9941277",
+        "2048": "e51b2d84fa103886cdb3736b216ce646ec8789e6229456e091259cb394385e51",
+        "256": "1ee341ff2861b6a19b397b7008a40119098730c71c8a4ff99862f558f6fb9691",
+        "4096": "bc4f355fbc35408f8463b66a1bd30c9038f3cd2590c6a81d982a1be892944db2",
+        "512": "8ea51ec54f8dd220cc250fba752411739e02f5878708cb4e8b9bdf96a416e498"
+      },
+      "sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "source": "natural"
+    },
+    {
+      "label": "SpecForge independent documentation corpus, ordered by TECHNICAL",
+      "license": "Apache-2.0",
+      "prefixes": {
+        "1024": "43350cd7d3dc328122f45cfc3a30bf289fdbe4634cb2fc93323b2515149f35ce",
+        "2048": "77470d99a3a62e15b88f381f2aa43ca6ee419364db8f5b90630a940d624577a8",
+        "256": "ffc11545f4047a4ee16d88a197e9f473bf229e20f18a86f985bf4b3a5336b95f",
+        "4096": "bf7d91055546f6cd5c8ea88b5bc1bbcb64e9e62dcb84b68bcbc3b4bc9dd3be54",
+        "512": "ce1c8610713e720702637a6dc5260f354ec943e1a31049a1b57f3229b9a62029"
+      },
+      "sha256": "bf9f72600675e02abbf1c1c9222fdd0f377d7762169c74e0cffdd5770e35e8a9",
+      "source": "technical"
+    },
+    {
+      "label": "CPython 3.12.10 Lib/argparse.py; license SHA-256 e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+      "license": "PSF-2.0",
+      "prefixes": {
+        "1024": "6ed63ba658e1c5ad4468ce2591f537768707b358a48e7e3df8173cadf2e3d79c",
+        "2048": "8daae2020883ea12f4c569d81b23b31cb94822855344aaeff21dab7aaf4c89c7",
+        "256": "2615ac0c91c7ed9870ce40930616070b43b9170194ae083c63bcac2dec190ca0",
+        "4096": "cb02548acccf5193d8a05ab57a9e29fab9593dc9e00ed991482756d01e1c16b8",
+        "512": "f58c97dddabac6e45376bd832cd95f5138db970b192482e2b872b70ac918b5fd"
+      },
+      "sha256": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30",
+      "source": "code"
+    },
+    {
+      "label": "SpecForge periodic control v1",
+      "license": "Apache-2.0",
+      "prefixes": {
+        "1024": "96c16f4aa7a46f904a99433c6e6569b66464d48046a401a1db4ddcbad63cf822",
+        "2048": "ece2fe165701307de1f073c8c5c84b3ffc3dc11dc862e695b00de99d540bb58f",
+        "256": "33175673d55f8fbec87aef072463ff48687fc0851c7f94ce83978cd81c83a153",
+        "4096": "9b07a72defe23f2858738382d772ae30551f3bab17916714103e1b0a25f40b44",
+        "512": "f0db05e7f4a61821a9871c8112519012d5570cd5fef8f266bc8fb913abdd93de"
+      },
+      "sha256": "6412b881913e34a264a473ae5e8fcddbce9c9d2df1e1b0f3248af875337f9410",
+      "source": "repetitive"
+    },
+    {
+      "label": "SpecForge deterministic independent hex records v1, seed 935552",
+      "license": "Apache-2.0",
+      "prefixes": {
+        "1024": "3a535d57f1b8ed0467d7d5e361842beb97d6310dca4eed25399ae80efedb225b",
+        "2048": "46a0c13ea776f4213fa35e69ff14f5aa4d80bfd229710f22abb6fd96b61a0eb4",
+        "256": "e87318aafaa1710c69fe286c554ec8b4709061a2bc21dabb4efeaecd44d3e3e6",
+        "4096": "238e48f0c261acb7629407a6c46132bfee71f9deab0862408a2a7e27df5c5105",
+        "512": "3b40172772551492afb954f4a2cfff3a2a7d8c347ec84bc2dfa062bda2be36a7"
+      },
+      "sha256": "7c6b054d3e0c56c36b2e7544b866d41f43cb2ba0d011fd0827df90b1ced131f8",
+      "source": "low_overlap"
+    }
+  ],
+  "tokenizer": {
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "tokenizer_sha256": "387b97044c66ab857362713ad3127d740a173a1334def43d06b9a30e1b93e0fe",
+    "width": 151936
+  }
+}

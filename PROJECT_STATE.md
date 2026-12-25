@@ -354,3 +354,7 @@ All seven official local snapshot files passed pinned identity checks. The autho
 ### Phase 10.3 lightweight Qwen2.5 condition
 
 Verified the official Apache-2.0 Qwen2.5-0.5B base snapshot and froze source hashes and token prefixes at 256, 512, 1,024, 2,048 and 4,096 positions. Initial isolated CPU BF16 and CUDA FP16 probes reported 1.75 GiB and 1.42 GiB available host memory, below the unchanged 2.09 GiB staging threshold. CUDA had 3.23 GiB free VRAM at the first check. The 121-test offline suite passed, including the new Qwen2 GQA three-arm regression. The pretrained completion gate remains open. Historical Phase 10.1, 10.2 and Llama 10.3 evidence is preserved. Qwen3-0.6B feasibility is analytical. [Research report and reproduction](research/phase10/qwen25-results-v1.md)
+
+### Phase 10.3 pretrained Qwen validation
+
+Fresh host headroom admitted the standard loader at unchanged thresholds. CPU BF16 and CUDA FP16 each completed a 256-input, 16-output cached smoke. The frozen sequential CUDA grid completed all five sources at 256, 512 and 1,024 inputs. Canonical matched cached 15/15. Mixed-width reached width five and matched 12/15, with divergence on all three low-overlap cells. The sequential 2,048 and 4,096 conditions hit admission. A fresh-process 2,048 natural-source comparison completed independently with three-arm parity and width-five coverage. The 121-test baseline passed before loading. [Memory investigation](research/phase10/low-memory-loading.md) · [Results and commands](research/phase10/qwen25-results-v2.md)

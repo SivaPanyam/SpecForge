@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sequential_experiment": "0df32caed60c5e35a8801b8e0b54e52b6dbdbaf50730267b57a0bba5d4739bcd",
+  "phase": "10.3",
+  "loader": "standard",
+  "checkpoint": "../qwen25-v1/checkpoint.json",
+  "inputs": "../qwen25-v1/inputs.json",
+  "admission": {
+    "policy": "original Phase 10.3",
+    "host_staging_file_multiplier": 2,
+    "reserve_bytes": 268435456
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "transformers": "5.6.2",
+    "torch": "2.11.0+cu128",
+    "safetensors": "0.8.0",
+    "attention_backend": "sdpa",
+    "weight_dtype": "float16",
+    "kv_dtype": "float16"
+  },
+  "protocols": {
+    "sequential": "manifest.json",
+    "fresh_boundary": "fresh-protocol.json"
+  }
+}

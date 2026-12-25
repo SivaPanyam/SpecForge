@@ -1,0 +1,42 @@
+{
+  "protocol": "fresh-process-per-arm-and-pass-v1",
+  "input": 2048,
+  "budget": 16,
+  "device": "cuda",
+  "dtype": "float16",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "source": {
+    "available_tokens": 219266,
+    "license": "US public domain; Gutenberg terms",
+    "prefixes": {
+      "1024": "a647e417452de2a46aa5f763b2a58bd0deb7648d6e898add926979ccf9941277",
+      "2048": "e51b2d84fa103886cdb3736b216ce646ec8789e6229456e091259cb394385e51",
+      "256": "1ee341ff2861b6a19b397b7008a40119098730c71c8a4ff99862f558f6fb9691",
+      "4096": "bc4f355fbc35408f8463b66a1bd30c9038f3cd2590c6a81d982a1be892944db2",
+      "512": "8ea51ec54f8dd220cc250fba752411739e02f5878708cb4e8b9bdf96a416e498"
+    },
+    "provenance": "Project Gutenberg 345, Dracula, raw UTF-8 edition",
+    "source": "natural",
+    "source_sha256": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28"
+  },
+  "tokenizer": {
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "tokenizer_sha256": "387b97044c66ab857362713ad3127d740a173a1334def43d06b9a30e1b93e0fe",
+    "width": 151936
+  },
+  "loader": "standard",
+  "admission": "unchanged Phase 10.3",
+  "reserve": 268435456,
+  "repetitions": 1,
+  "method_order": [
+    "cached",
+    "experimental_mixed_width",
+    "canonical_adaptive"
+  ],
+  "passes": [
+    "timing",
+    "diagnostics"
+  ],
+  "diagnostic_channels": 8,
+  "stop": "first rejection or failure"
+}

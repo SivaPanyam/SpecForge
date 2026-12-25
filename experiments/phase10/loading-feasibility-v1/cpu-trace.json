@@ -1,0 +1,147 @@
+{
+  "maximum_cuda_allocated_bytes": 0,
+  "maximum_cuda_reserved_bytes": 0,
+  "minimum_available_bytes": 2025590784,
+  "minimum_cuda_free_bytes": null,
+  "peak_private_bytes": 1913917440,
+  "peak_rss_bytes": 1525669888,
+  "sample_interval_seconds": 0.2,
+  "samples": 596,
+  "stages": [
+    {
+      "available": 3812130816,
+      "commit": 23062831104,
+      "limit": 35122667520,
+      "private": 10956800,
+      "rss": 21139456,
+      "seconds": 0.0,
+      "stage": "python_start"
+    },
+    {
+      "available": 3576737792,
+      "commit": 23611977728,
+      "limit": 35122667520,
+      "private": 554303488,
+      "rss": 204021760,
+      "seconds": 9.125,
+      "stage": "torch_import"
+    },
+    {
+      "available": 3192926208,
+      "commit": 23812476928,
+      "limit": 35122667520,
+      "private": 648015872,
+      "rss": 301015040,
+      "seconds": 67.64,
+      "stage": "transformers_import"
+    },
+    {
+      "available": 3211886592,
+      "commit": 23817007104,
+      "limit": 35122667520,
+      "private": 652230656,
+      "rss": 304586752,
+      "seconds": 68.312,
+      "stage": "benchmark_import"
+    },
+    {
+      "available": 3210260480,
+      "commit": 23809888256,
+      "limit": 35122667520,
+      "private": 652496896,
+      "rss": 304885760,
+      "seconds": 70.015,
+      "stage": "before_tokenizer"
+    },
+    {
+      "available": 3210280960,
+      "commit": 23809888256,
+      "limit": 35122667520,
+      "private": 652496896,
+      "rss": 304885760,
+      "seconds": 70.015,
+      "stage": "before_config"
+    },
+    {
+      "available": 3214565376,
+      "commit": 23805902848,
+      "limit": 35122667520,
+      "private": 652496896,
+      "rss": 305008640,
+      "seconds": 70.046,
+      "stage": "after_config"
+    },
+    {
+      "available": 3125805056,
+      "commit": 23892844544,
+      "limit": 35122667520,
+      "private": 740569088,
+      "rss": 392933376,
+      "seconds": 70.859,
+      "stage": "after_tokenizer"
+    },
+    {
+      "available": 3125846016,
+      "commit": 23892844544,
+      "limit": 35122667520,
+      "private": 740569088,
+      "rss": 392933376,
+      "seconds": 70.859,
+      "stage": "before_weights"
+    },
+    {
+      "available": 3125878784,
+      "commit": 23892844544,
+      "limit": 35122667520,
+      "private": 740569088,
+      "rss": 392933376,
+      "seconds": 70.859,
+      "stage": "before_config"
+    },
+    {
+      "available": 3125989376,
+      "commit": 23892844544,
+      "limit": 35122667520,
+      "private": 740569088,
+      "rss": 392933376,
+      "seconds": 70.875,
+      "stage": "after_config"
+    },
+    {
+      "available": 3180236800,
+      "commit": 24847454208,
+      "limit": 35122667520,
+      "private": 1764294656,
+      "rss": 396984320,
+      "seconds": 71.812,
+      "stage": "after_weights"
+    },
+    {
+      "available": 3151540224,
+      "commit": 24881147904,
+      "limit": 35122667520,
+      "private": 1817980928,
+      "rss": 447860736,
+      "seconds": 74.64,
+      "stage": "before_generation"
+    },
+    {
+      "available": 2176155648,
+      "commit": 24902692864,
+      "limit": 35122667520,
+      "private": 1831571456,
+      "rss": 1449160704,
+      "seconds": 103.937,
+      "stage": "after_generation"
+    },
+    {
+      "available": 3285008384,
+      "commit": 23882182656,
+      "limit": 35122667520,
+      "private": 746151936,
+      "rss": 363507712,
+      "seconds": 123.546,
+      "stage": "exit"
+    }
+  ]
+}

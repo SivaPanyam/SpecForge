@@ -1,0 +1,1131 @@
+{
+  "analytical_matrix": [
+    {
+      "budget": 16,
+      "cache_copies": 6684672,
+      "incremental": 95485952,
+      "input": 256,
+      "kv": 3342336,
+      "logits": 77791232,
+      "reserve": 268435456,
+      "workspace": 11010048
+    },
+    {
+      "budget": 16,
+      "cache_copies": 12976128,
+      "incremental": 212598784,
+      "input": 512,
+      "kv": 6488064,
+      "logits": 155582464,
+      "reserve": 268435456,
+      "workspace": 44040192
+    },
+    {
+      "budget": 16,
+      "cache_copies": 25559040,
+      "incremental": 512884736,
+      "input": 1024,
+      "kv": 12779520,
+      "logits": 311164928,
+      "reserve": 268435456,
+      "workspace": 176160768
+    },
+    {
+      "budget": 16,
+      "cache_copies": 50724864,
+      "incremental": 1377697792,
+      "input": 2048,
+      "kv": 25362432,
+      "logits": 622329856,
+      "reserve": 268435456,
+      "workspace": 704643072
+    },
+    {
+      "budget": 16,
+      "cache_copies": 101056512,
+      "incremental": 4164288512,
+      "input": 4096,
+      "kv": 50528256,
+      "logits": 1244659712,
+      "reserve": 268435456,
+      "workspace": 2818572288
+    }
+  ],
+  "cache_smoke": {
+    "admission": {
+      "estimate": {
+        "cache_copies": 6684672,
+        "incremental": 95485952,
+        "kv": 3342336,
+        "logits": 77791232,
+        "reserve": 268435456,
+        "workspace": 11010048
+      },
+      "observed": {
+        "available_ram_bytes": [
+          3152044032,
+          95485952
+        ]
+      },
+      "status": "feasible_estimate"
+    },
+    "result": {
+      "cache_management": null,
+      "controller": null,
+      "cursor": {
+        "committed": 272,
+        "resident": 271
+      },
+      "decode": 4.116815100191161,
+      "duration": 29.29245899990201,
+      "forward_count": 16,
+      "logical_cache_bytes": 3330048,
+      "memory_after": {
+        "available_ram_bytes": 2176155648,
+        "process_peak_rss_bytes": 1524436992,
+        "process_rss_bytes": 1449160704
+      },
+      "memory_before": {
+        "available_ram_bytes": 3151257600,
+        "process_peak_rss_bytes": 524775424,
+        "process_rss_bytes": 447860736
+      },
+      "output_sha256": "307687c870a34f90035e11ef115de40b74836c6cecae266bce4440c37e9e3430",
+      "prefill": 24.961781599908136,
+      "processed": 271,
+      "target_forward_widths": [
+        256,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tokens_per_second": 0.5462156659518931,
+      "ttft": 25.101140399929136,
+      "verification": null
+    },
+    "storage": {
+      "devices": {
+        "cpu": {
+          "logical": 3330048,
+          "storage": 3330048
+        }
+      },
+      "layers": [
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ],
+        [
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          },
+          {
+            "capacity": 69376,
+            "device": "cpu",
+            "dtype": "torch.bfloat16",
+            "logical": 69376,
+            "shape": [
+              1,
+              2,
+              271,
+              64
+            ],
+            "unique": 69376
+          }
+        ]
+      ],
+      "offloaded_bytes": 0,
+      "positions": [
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271,
+        271
+      ]
+    }
+  },
+  "checkpoint": {
+    "complete": true,
+    "sha256": {
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "README.md": "3c93cbc9f60417337fcbf093da872007586b9d886b0f0187f21aec35b869616a",
+      "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "status": "checkpoint_available"
+  },
+  "device": "cpu",
+  "hardware": {
+    "available_ram_bytes": 3210272768,
+    "process_peak_rss_bytes": 318951424,
+    "process_rss_bytes": 304885760
+  },
+  "kv_bytes_per_position": 12288,
+  "load": {
+    "after": {
+      "available_ram_bytes": 3177693184,
+      "process_peak_rss_bytes": 414273536,
+      "process_rss_bytes": 396963840
+    },
+    "before": {
+      "available_ram_bytes": 3210301440,
+      "process_peak_rss_bytes": 318951424,
+      "process_rss_bytes": 304885760
+    },
+    "delta_allocated_bytes": null,
+    "dtype": "bfloat16",
+    "seconds": 1.8793340000556782,
+    "weight_bytes": 988065536
+  },
+  "load_domains": {
+    "host": [
+      3210272768,
+      1976195648
+    ]
+  },
+  "load_estimate": "feasible_estimate",
+  "matrix": [
+    {
+      "budget": 16,
+      "estimate": {
+        "cache_copies": 6684672,
+        "incremental": 95485952,
+        "kv": 3342336,
+        "logits": 77791232,
+        "reserve": 268435456,
+        "workspace": 11010048
+      },
+      "input": 256,
+      "observed": {
+        "available_ram_bytes": [
+          3186966528,
+          95485952
+        ]
+      },
+      "status": "feasible_estimate"
+    },
+    {
+      "budget": 16,
+      "estimate": {
+        "cache_copies": 12976128,
+        "incremental": 212598784,
+        "kv": 6488064,
+        "logits": 155582464,
+        "reserve": 268435456,
+        "workspace": 44040192
+      },
+      "input": 512,
+      "observed": {
+        "available_ram_bytes": [
+          3186966528,
+          212598784
+        ]
+      },
+      "status": "feasible_estimate"
+    },
+    {
+      "budget": 16,
+      "estimate": {
+        "cache_copies": 25559040,
+        "incremental": 512884736,
+        "kv": 12779520,
+        "logits": 311164928,
+        "reserve": 268435456,
+        "workspace": 176160768
+      },
+      "input": 1024,
+      "observed": {
+        "available_ram_bytes": [
+          3186966528,
+          512884736
+        ]
+      },
+      "status": "feasible_estimate"
+    },
+    {
+      "budget": 16,
+      "estimate": {
+        "cache_copies": 50724864,
+        "incremental": 1377697792,
+        "kv": 25362432,
+        "logits": 622329856,
+        "reserve": 268435456,
+        "workspace": 704643072
+      },
+      "input": 2048,
+      "observed": {
+        "available_ram_bytes": [
+          3186966528,
+          1377697792
+        ]
+      },
+      "status": "feasible_estimate"
+    },
+    {
+      "budget": 16,
+      "estimate": {
+        "cache_copies": 101056512,
+        "incremental": 4164288512,
+        "kv": 50528256,
+        "logits": 1244659712,
+        "reserve": 268435456,
+        "workspace": 2818572288
+      },
+      "input": 4096,
+      "observed": {
+        "available_ram_bytes": [
+          3186966528,
+          4164288512
+        ]
+      },
+      "status": "insufficient_memory"
+    }
+  ],
+  "model": {
+    "architecture": "Qwen2ForCausalLM",
+    "attention_heads": 14,
+    "backend": "sdpa",
+    "cache": "DynamicCache",
+    "configured_context": 32768,
+    "device_map": null,
+    "effective_limit": 32768,
+    "expected_kv_dtype": "torch.bfloat16",
+    "identifier": "Qwen/Qwen2.5-0.5B",
+    "layers": [
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      },
+      {
+        "dimension": 64,
+        "heads": 2,
+        "window": null
+      }
+    ],
+    "model_type": "qwen2",
+    "offloading": false,
+    "parameters": 494032768,
+    "placement": [
+      "cpu"
+    ],
+    "quantization": null,
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "rope": {
+      "rope_theta": 1000000.0,
+      "rope_type": "default"
+    },
+    "sliding_window": null,
+    "validated_context": null,
+    "weight_dtype": "torch.bfloat16",
+    "weight_storage": {
+      "cpu": {
+        "logical": 988065536,
+        "storage": 988065536
+      }
+    }
+  },
+  "model_loaded": true,
+  "tokenizer": {
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "tokenizer_sha256": "387b97044c66ab857362713ad3127d740a173a1334def43d06b9a30e1b93e0fe",
+    "width": 151936
+  },
+  "weight_file_bytes": 988097824
+}

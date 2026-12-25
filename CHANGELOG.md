@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 10.3 · Pretrained Qwen2.5 validation
+
+- Completed CPU BF16 and CUDA FP16 cached generation using the standard loader and unchanged memory policy.
+- Recorded 15 canonical exact pairs and 12 mixed-width exact pairs in the frozen sequential CUDA grid. Preserved the three mixed-width divergences and the longer-context admission records. A separate fresh-process 2,048-input comparison matched across all three paths. [Results](research/phase10/qwen25-results-v2.md)
+
 ## Phase 10.3 · Qwen2.5 lightweight validation
 
 - Verified and downloaded the pinned Apache-2.0 Qwen2.5-0.5B base snapshot. Froze five source families, added candidate selection and an offline Qwen2 three-arm regression. All 121 offline tests passed.
