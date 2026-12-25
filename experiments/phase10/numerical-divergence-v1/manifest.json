@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "checkpoint": "../qwen25-v1/checkpoint.json",
+  "source": "low_overlap",
+  "frozen_input": "../qwen25-v1/inputs.json",
+  "reproduction_lengths": [
+    256,
+    512,
+    1024
+  ],
+  "budget": 16,
+  "seed": 1001,
+  "eos_enabled": false,
+  "tail_lookahead": 4,
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "controlled_alignment": "fresh prefill, first predictor, crop to one retained token, same subsequent width-one token",
+  "backend_probe_length": 256,
+  "precision_probe_length": 256,
+  "reserve_bytes": 268435456,
+  "resident_matrix": [
+    {
+      "length": 256,
+      "backend": "auto",
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "length": 512,
+      "backend": "auto",
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "length": 1024,
+      "backend": "auto",
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "length": 256,
+      "backend": "math",
+      "widths": [
+        1,
+        5
+      ]
+    },
+    {
+      "length": 256,
+      "backend": "eager",
+      "widths": [
+        1,
+        5
+      ]
+    },
+    {
+      "length": 256,
+      "backend": "efficient",
+      "widths": [
+        1,
+        5
+      ]
+    },
+    {
+      "length": 256,
+      "backend": "flash",
+      "widths": [
+        1,
+        5
+      ]
+    },
+    {
+      "length": 256,
+      "backend": "cudnn",
+      "widths": [
+        1,
+        5
+      ]
+    }
+  ],
+  "resident_policy": "One loaded CUDA FP16 model, fresh RequestCache per arm, unused allocator blocks released between conditions, unchanged admission before each arm.",
+  "smol_controls": [
+    "SmolLM2-135M CUDA FP16 and CPU FP32 where admitted",
+    "SmolLM2-360M CUDA FP16 where admitted"
+  ]
+}

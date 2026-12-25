@@ -1,6 +1,6 @@
 # Evidence audit
 
-The [ledger](evidence-ledger.csv) records 27 quantitative claim groups, with runtime, configured policy, model revisions, artifact paths, analysis, and interval or reason an interval is inapplicable. The [citation ledger](citation-ledger.md) traces the six external references. The paper describes an empirical systems study and scaled reproduction. It makes no priority claim and asserts no cross-backend numerical equivalence.
+The [ledger](evidence-ledger.csv) records 28 quantitative claim groups, with runtime, configured policy, model revisions, artifact paths, analysis, and interval or reason an interval is inapplicable. The [citation ledger](citation-ledger.md) traces the six external references. The paper describes an empirical systems study and scaled reproduction. It makes no priority claim and asserts no cross-backend numerical equivalence.
 
 | Evidence | Verification on the release host | Public access |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ The [ledger](evidence-ledger.csv) records 27 quantitative claim groups, with run
 | Phase 8 | Compared HTTP and dashboard statements with the retained local reports. | Validation report and executable harness. Response records are local. |
 
 Phase 10.3 adds standard-loader memory profiles and a pretrained Qwen three-arm grid. Its public ledger retains source identities, admission, output hashes and aligned numerical summaries. Timing belongs to this fixed-order feasibility protocol. [Qwen report](phase10/qwen25-results-v2.md)
+
+Phase 10.3.1 compares width-controlled operation outputs, retained cache data and independently scored logits only at aligned histories. The public artifacts distinguish experimentally reproduced outputs from archived evidence and admission rejections. [Divergence report](phase10/numerical-divergence-analysis.md)
 
 The release checks independently hash the public inventory during CI. The full local inventories had no missing entries on this machine. The five retained Gutenberg plaintext editions also matched their frozen source digests. A remote checkout has no raw corpus bytes, raw timing blocks, generated tokens, or local weights. The public aggregate is auditable against its hash and can be regenerated from a correctly reproduced workload. The local byte-for-byte comparison is a reanalysis of existing measurements and does not constitute a new timing run.
 

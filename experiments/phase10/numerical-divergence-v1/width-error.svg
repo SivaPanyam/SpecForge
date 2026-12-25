@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#18293a">
+<text x="20" y="26" font-size="17">Same-history Qwen full-logit error by forward width</text>
+<path d="M80 55V235H565" stroke="#263c50" fill="none"/>
+<text x="20" y="239">0</text>
+<text x="20" y="59">0.02002</text>
+<text x="230" y="282">Target forward width</text>
+<text x="76" y="256">1</text>
+<text x="191" y="256">2</text>
+<text x="306" y="256">3</text>
+<text x="421" y="256">4</text>
+<text x="536" y="256">5</text>
+<polyline points="80.00,235.00 195.00,94.51 310.00,94.51 425.00,94.51 540.00,94.51" fill="none" stroke="#146c94" stroke-width="2"/>
+<circle cx="80.00" cy="235.00" r="4" fill="#146c94"/>
+<circle cx="195.00" cy="94.51" r="4" fill="#146c94"/>
+<circle cx="310.00" cy="94.51" r="4" fill="#146c94"/>
+<circle cx="425.00" cy="94.51" r="4" fill="#146c94"/>
+<circle cx="540.00" cy="94.51" r="4" fill="#146c94"/>
+<text x="470" y="67" fill="#146c94">1024 input tokens</text>
+<polyline points="80.00,235.00 195.00,55.00 310.00,85.73 425.00,85.73 540.00,85.73" fill="none" stroke="#a23b58" stroke-width="2"/>
+<circle cx="80.00" cy="235.00" r="4" fill="#a23b58"/>
+<circle cx="195.00" cy="55.00" r="4" fill="#a23b58"/>
+<circle cx="310.00" cy="85.73" r="4" fill="#a23b58"/>
+<circle cx="425.00" cy="85.73" r="4" fill="#a23b58"/>
+<circle cx="540.00" cy="85.73" r="4" fill="#a23b58"/>
+<text x="470" y="84" fill="#a23b58">256 input tokens</text>
+<polyline points="80.00,235.00 195.00,76.95 310.00,94.51 425.00,94.51 540.00,94.51" fill="none" stroke="#28764b" stroke-width="2"/>
+<circle cx="80.00" cy="235.00" r="4" fill="#28764b"/>
+<circle cx="195.00" cy="76.95" r="4" fill="#28764b"/>
+<circle cx="310.00" cy="94.51" r="4" fill="#28764b"/>
+<circle cx="425.00" cy="94.51" r="4" fill="#28764b"/>
+<circle cx="540.00" cy="94.51" r="4" fill="#28764b"/>
+<text x="470" y="101" fill="#28764b">512 input tokens</text>
+</g>
+</svg>

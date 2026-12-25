@@ -1,0 +1,130 @@
+{
+  "after": {
+    "allocated_bytes": 9007616,
+    "available_ram_bytes": 1562820608,
+    "free_vram_bytes": 3401265972,
+    "peak_allocated_bytes": 11926016,
+    "peak_reserved_bytes": 25165824,
+    "process_peak_rss_bytes": 1142341632,
+    "process_rss_bytes": 1115074560,
+    "reserved_bytes": 25165824,
+    "total_vram_bytes": 4294443008
+  },
+  "before": {
+    "allocated_bytes": 0,
+    "available_ram_bytes": 2091347968,
+    "free_vram_bytes": 3466277684,
+    "peak_allocated_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "process_peak_rss_bytes": 618299392,
+    "process_rss_bytes": 618299392,
+    "reserved_bytes": 0,
+    "total_vram_bytes": 4294443008
+  },
+  "bf16_native": true,
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "rows": [
+    {
+      "finite": true,
+      "operators": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "auto",
+      "status": "measured",
+      "width": 1
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "math",
+      "status": "measured",
+      "width": 1
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "efficient",
+      "status": "measured",
+      "width": 1
+    },
+    {
+      "error": "No available kernel. Aborting execution.",
+      "requested": "flash",
+      "status": "unavailable_for_probe",
+      "width": 1
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_cudnn_attention_forward",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "cudnn",
+      "status": "measured",
+      "width": 1
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "auto",
+      "status": "measured",
+      "width": 5
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "math",
+      "status": "measured",
+      "width": 5
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "efficient",
+      "status": "measured",
+      "width": 5
+    },
+    {
+      "error": "No available kernel. Aborting execution.",
+      "requested": "flash",
+      "status": "unavailable_for_probe",
+      "width": 5
+    },
+    {
+      "finite": true,
+      "operators": [
+        "aten::_cudnn_attention_forward",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "requested": "cudnn",
+      "status": "measured",
+      "width": 5
+    }
+  ],
+  "status": "measured",
+  "synthetic": true,
+  "torch": "2.11.0+cu128"
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 10.3.1 · Numerical divergence diagnostics
+
+- Reproduced all three archived Qwen failures and measured the first observed width-dependent difference at the layer-0 query projection. Added bounded tracing, retained-cache controls, a backend availability probe and offline logit-margin analysis.
+- Preserved the prior Qwen evidence and recorded host staging rejections. The exact-tie flag missed a known failure, so no runtime fallback was enabled. [Results](research/phase10/numerical-divergence-analysis.md)
+
 ## Phase 10.3 · Pretrained Qwen2.5 validation
 
 - Completed CPU BF16 and CUDA FP16 cached generation using the standard loader and unchanged memory policy.

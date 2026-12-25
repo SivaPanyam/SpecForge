@@ -1,0 +1,11 @@
+# Numerical diagnostics
+
+Phase 10.3.1 isolates a pretrained Qwen divergence under a frozen greedy schedule. The diagnostic runner lives outside the inference engine and records load and generation admission before executing arms. It uses only verified local checkpoint files.
+
+The replay uses the cached, canonical adaptive and archived mixed-width paths. It retains exact generated IDs, top-two scores and full-logit comparison statistics locally. Public evidence includes hashes, mismatch positions and numerical summaries. A proposal scored at the right absolute position can still have a different token history. Logit rows are paired only with identical causal-prefix hashes. The operation-level replay captures the first forward at the comparison boundary whose first token matches the cached history. A provisional forward at that boundary with a different first token is excluded.
+
+The controlled width sweep independently prefills the same tokens, forwards a common continuation at widths one through five, compares the first predictor, crops to the first forwarded token, and then scores the same next token at width one. The first predictor shares its history across widths. The prefill cache comparison samples the last position across all layers and heads, and the post-crop comparison samples the retained appended position. CUDA profiler evidence records the CPU-dispatched ATen attention operator names. Requested backend selection alone does not identify the operator or low-level kernel.
+
+Operation hooks retain a single token row for each accessible module. Covered outputs include embeddings, RoPE cosine and sine tables, layer inputs and outputs, normalization, Q/K/V projections, output projection input and output, MLP projections, and logits. The hooks do not expose every fused internal or each residual addition as a separate operation. Separate uninstrumented passes check that observing a controlled width does not change first-row logits, retained KV, or subsequent width-one logits. Replay hooks also check exact generated IDs. Diagnostic timing is excluded from performance conclusions.
+
+[Phase 10.3.1 protocol and results](../research/phase10/numerical-divergence-analysis.md) · [Margin proof and feasibility](../research/phase10/logit-margin-stability.md)

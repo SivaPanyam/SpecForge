@@ -358,3 +358,7 @@ Verified the official Apache-2.0 Qwen2.5-0.5B base snapshot and froze source has
 ### Phase 10.3 pretrained Qwen validation
 
 Fresh host headroom admitted the standard loader at unchanged thresholds. CPU BF16 and CUDA FP16 each completed a 256-input, 16-output cached smoke. The frozen sequential CUDA grid completed all five sources at 256, 512 and 1,024 inputs. Canonical matched cached 15/15. Mixed-width reached width five and matched 12/15, with divergence on all three low-overlap cells. The sequential 2,048 and 4,096 conditions hit admission. A fresh-process 2,048 natural-source comparison completed independently with three-arm parity and width-five coverage. The 121-test baseline passed before loading. [Memory investigation](research/phase10/low-memory-loading.md) · [Results and commands](research/phase10/qwen25-results-v2.md)
+
+### Phase 10.3.1 numerical divergence
+
+The resident CUDA FP16 retry reproduced all cached, canonical and mixed-width archived outputs at 256, 512 and 1,024 inputs. Controlled widths two through five first differed at the layer-0 query projection in the measured Qwen case. The numerical differences survived crop and affected the subsequent width-one score. The original 512- and 1,024-input replay attempts and the resident CUDA matrix hit host staging. SmolLM2-135M and 360M added CUDA projection comparisons and the 135M model also ran in CPU FP32. [Evidence and commands](research/phase10/numerical-divergence-analysis.md)

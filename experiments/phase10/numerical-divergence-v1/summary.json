@@ -1,0 +1,1083 @@
+{
+  "cpu-bfloat16-auto-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured",
+      "measured",
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.o_proj:0",
+      "model.layers.0.self_attn.o_proj:0",
+      "model.layers.0.self_attn.o_proj:0",
+      "model.layers.0.self_attn.o_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "selected_ops": [
+      "aten::_scaled_dot_product_flash_attention_for_cpu",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 14,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 2,
+      "reference_margin": [
+        0.0,
+        3.875,
+        5.5
+      ],
+      "perturbation": [
+        0.0,
+        0.150390625,
+        0.25
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 2,
+      "changed_flagged": 0,
+      "unchanged_flagged": 2,
+      "changed_unflagged": 0
+    }
+  },
+  "cpu-float32-auto-256": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-bf16-auto-256": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-fp16-auto-1024": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-fp16-auto-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": 3,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured",
+      "measured",
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.02001953125,
+      0.0166015625,
+      0.0166015625,
+      0.0166015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.0166015625,
+      0.01953125,
+      0.01953125,
+      0.01953125
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 4,
+      "changed": 1,
+      "strict_bound": 1,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 1,
+      "reference_margin": [
+        0.0,
+        0.015625,
+        0.046875
+      ],
+      "perturbation": [
+        0.0,
+        0.015625,
+        0.0166015625
+      ],
+      "changed_reference_margins": [
+        0.0
+      ],
+      "zero_margin_flags": 1,
+      "changed_flagged": 0,
+      "unchanged_flagged": 1,
+      "changed_unflagged": 1
+    },
+    "exact_archived_outputs": {
+      "cached": true,
+      "canonical_adaptive": true,
+      "experimental_mixed_width": true
+    }
+  },
+  "cuda-fp16-auto-512": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-fp16-math-256": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-fp16-resident-retry": {
+    "load": "feasible_estimate",
+    "backend_status": "incomplete",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "cuda-fp16-resident": {
+    "load": "insufficient_memory",
+    "backend_status": "load_rejected",
+    "error": null,
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "matrix-auto-1024": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": 1,
+    "canonical_exact": true,
+    "actual_replay_earliest": "model.layers.0.self_attn.q_proj:0",
+    "width_statuses": [
+      "measured",
+      "measured",
+      "measured",
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.015625,
+      0.015625,
+      0.015625,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.0078125,
+      0.015625,
+      0.015625,
+      0.015625
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.015625,
+      0.017578125,
+      0.017578125,
+      0.017578125
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 2,
+      "changed": 1,
+      "strict_bound": 0,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 2,
+      "reference_margin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": [
+        0.0,
+        0.0078125,
+        0.015625
+      ],
+      "changed_reference_margins": [
+        0.0
+      ],
+      "zero_margin_flags": 2,
+      "changed_flagged": 1,
+      "unchanged_flagged": 1,
+      "changed_unflagged": 0
+    },
+    "exact_archived_outputs": {
+      "cached": true,
+      "canonical_adaptive": true,
+      "experimental_mixed_width": true
+    }
+  },
+  "matrix-auto-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": 3,
+    "canonical_exact": true,
+    "actual_replay_earliest": "model.layers.0.self_attn.q_proj:0",
+    "width_statuses": [
+      "measured",
+      "measured",
+      "measured",
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.02001953125,
+      0.0166015625,
+      0.0166015625,
+      0.0166015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.03125,
+      0.03125,
+      0.03125,
+      0.03125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.0166015625,
+      0.01953125,
+      0.01953125,
+      0.01953125
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 4,
+      "changed": 1,
+      "strict_bound": 1,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 1,
+      "reference_margin": [
+        0.0,
+        0.015625,
+        0.046875
+      ],
+      "perturbation": [
+        0.0,
+        0.015625,
+        0.0166015625
+      ],
+      "changed_reference_margins": [
+        0.0
+      ],
+      "zero_margin_flags": 1,
+      "changed_flagged": 0,
+      "unchanged_flagged": 1,
+      "changed_unflagged": 1
+    },
+    "exact_archived_outputs": {
+      "cached": true,
+      "canonical_adaptive": true,
+      "experimental_mixed_width": true
+    }
+  },
+  "matrix-auto-512": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": 1,
+    "canonical_exact": true,
+    "actual_replay_earliest": "model.layers.0.self_attn.q_proj:0",
+    "width_statuses": [
+      "measured",
+      "measured",
+      "measured",
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0",
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.017578125,
+      0.015625,
+      0.015625,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.015625,
+      0.015625,
+      0.015625,
+      0.015625
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.015625,
+      0.015625,
+      0.015625,
+      0.015625
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 2,
+      "changed": 1,
+      "strict_bound": 1,
+      "reference_exact_ties": 0,
+      "mixed_exact_ties": 1,
+      "reference_margin": [
+        0.015625,
+        0.7734375,
+        1.53125
+      ],
+      "perturbation": [
+        0.0,
+        0.0078125,
+        0.015625
+      ],
+      "changed_reference_margins": [
+        0.015625
+      ],
+      "zero_margin_flags": 1,
+      "changed_flagged": 1,
+      "unchanged_flagged": 0,
+      "changed_unflagged": 0
+    },
+    "exact_archived_outputs": {
+      "cached": true,
+      "canonical_adaptive": true,
+      "experimental_mixed_width": true
+    }
+  },
+  "matrix-cudnn-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.03125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "selected_ops": [
+      "aten::_cudnn_attention_forward",
+      "aten::_scaled_dot_product_cudnn_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 13,
+      "reference_exact_ties": 0,
+      "mixed_exact_ties": 0,
+      "reference_margin": [
+        0.015625,
+        3.64453125,
+        4.875
+      ],
+      "perturbation": [
+        0.0,
+        0.0205078125,
+        0.0318603515625
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 0,
+      "changed_flagged": 0,
+      "unchanged_flagged": 0,
+      "changed_unflagged": 0
+    }
+  },
+  "matrix-eager-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "selected_ops": [],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 13,
+      "reference_exact_ties": 0,
+      "mixed_exact_ties": 0,
+      "reference_margin": [
+        0.015625,
+        3.62890625,
+        4.859375
+      ],
+      "perturbation": [
+        0.0,
+        0.020751953125,
+        0.0322265625
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 0,
+      "changed_flagged": 0,
+      "unchanged_flagged": 0,
+      "changed_unflagged": 0
+    }
+  },
+  "matrix-efficient-256": {
+    "load": "feasible_estimate",
+    "backend_status": "unavailable_for_request",
+    "error": "No available kernel. Aborting execution.",
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "matrix-flash-256": {
+    "load": "feasible_estimate",
+    "backend_status": "unavailable_for_request",
+    "error": "No available kernel. Aborting execution.",
+    "unsupported": null,
+    "replay": null,
+    "mismatch": null,
+    "canonical_exact": null,
+    "actual_replay_earliest": null,
+    "width_statuses": [],
+    "width_earliest": [],
+    "width_logit_max_abs": [],
+    "post_crop_max_abs": [],
+    "subsequent_max_abs": [],
+    "selected_ops": [],
+    "aligned": null
+  },
+  "matrix-math-256": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": 3,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.03125
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.016387939453125
+    ],
+    "selected_ops": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 4,
+      "changed": 1,
+      "strict_bound": 1,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 1,
+      "reference_margin": [
+        0.0,
+        0.015625,
+        0.046875
+      ],
+      "perturbation": [
+        0.0,
+        0.01416015625,
+        0.015625
+      ],
+      "changed_reference_margins": [
+        0.0
+      ],
+      "zero_margin_flags": 1,
+      "changed_flagged": 0,
+      "unchanged_flagged": 1,
+      "changed_unflagged": 1
+    }
+  },
+  "smol135-cpu-fp32": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.q_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      3.814697265625e-05
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      9.5367431640625e-06
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      1.71661376953125e-05
+    ],
+    "selected_ops": [
+      "aten::_scaled_dot_product_flash_attention_for_cpu",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 16,
+      "reference_exact_ties": 0,
+      "mixed_exact_ties": 0,
+      "reference_margin": [
+        0.007610321044921875,
+        1.4609451293945312,
+        3.3440093994140625
+      ],
+      "perturbation": [
+        0.0,
+        3.4332275390625e-05,
+        4.1961669921875e-05
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 0,
+      "changed_flagged": 0,
+      "unchanged_flagged": 0,
+      "changed_unflagged": 0
+    }
+  },
+  "smol135-cuda-fp16": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.k_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.03125
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.03125
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 14,
+      "reference_exact_ties": 2,
+      "mixed_exact_ties": 2,
+      "reference_margin": [
+        0.0,
+        1.5,
+        3.3125
+      ],
+      "perturbation": [
+        0.0,
+        0.03125,
+        0.078125
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 2,
+      "changed_flagged": 0,
+      "unchanged_flagged": 2,
+      "changed_unflagged": 0
+    }
+  },
+  "smol360-cuda-fp16": {
+    "load": "feasible_estimate",
+    "backend_status": "measured",
+    "error": null,
+    "unsupported": null,
+    "replay": "measured",
+    "mismatch": null,
+    "canonical_exact": true,
+    "actual_replay_earliest": null,
+    "width_statuses": [
+      "measured",
+      "measured"
+    ],
+    "width_earliest": [
+      null,
+      "model.layers.0.self_attn.k_proj:0"
+    ],
+    "width_logit_max_abs": [
+      0.0,
+      0.015625
+    ],
+    "post_crop_max_abs": [
+      0.0,
+      0.0166015625
+    ],
+    "subsequent_max_abs": [
+      0.0,
+      0.03125
+    ],
+    "selected_ops": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_attention_math",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "aligned": {
+      "rows": 16,
+      "changed": 0,
+      "strict_bound": 9,
+      "reference_exact_ties": 0,
+      "mixed_exact_ties": 0,
+      "reference_margin": [
+        0.0078125,
+        0.09765625,
+        3.03125
+      ],
+      "perturbation": [
+        0.0,
+        0.01708984375,
+        0.03125
+      ],
+      "changed_reference_margins": [],
+      "zero_margin_flags": 0,
+      "changed_flagged": 0,
+      "unchanged_flagged": 0,
+      "changed_unflagged": 0
+    }
+  },
+  "synthetic-backend": {
+    "status": "measured",
+    "bf16_native": true,
+    "rows": [
+      {
+        "finite": true,
+        "operators": [
+          "aten::_efficient_attention_forward",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "auto",
+        "status": "measured",
+        "width": 1
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_scaled_dot_product_attention_math",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "math",
+        "status": "measured",
+        "width": 1
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_efficient_attention_forward",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "efficient",
+        "status": "measured",
+        "width": 1
+      },
+      {
+        "error": "No available kernel. Aborting execution.",
+        "requested": "flash",
+        "status": "unavailable_for_probe",
+        "width": 1
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_cudnn_attention_forward",
+          "aten::_scaled_dot_product_cudnn_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "cudnn",
+        "status": "measured",
+        "width": 1
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_efficient_attention_forward",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "auto",
+        "status": "measured",
+        "width": 5
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_scaled_dot_product_attention_math",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "math",
+        "status": "measured",
+        "width": 5
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_efficient_attention_forward",
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "efficient",
+        "status": "measured",
+        "width": 5
+      },
+      {
+        "error": "No available kernel. Aborting execution.",
+        "requested": "flash",
+        "status": "unavailable_for_probe",
+        "width": 5
+      },
+      {
+        "finite": true,
+        "operators": [
+          "aten::_cudnn_attention_forward",
+          "aten::_scaled_dot_product_cudnn_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "requested": "cudnn",
+        "status": "measured",
+        "width": 5
+      }
+    ]
+  },
+  "baseline_margin_aggregate": {
+    "rows": 8,
+    "changed": 3,
+    "strict_bound": 2,
+    "reference_exact_ties": 4,
+    "mixed_exact_ties": 4,
+    "reference_margin": [
+      0.0,
+      0.0078125,
+      1.53125
+    ],
+    "perturbation": [
+      0.0,
+      0.015625,
+      0.0166015625
+    ],
+    "changed_reference_margins": [
+      0.0,
+      0.0,
+      0.015625
+    ],
+    "zero_margin_flags": 4,
+    "changed_flagged": 2,
+    "unchanged_flagged": 2,
+    "changed_unflagged": 1
+  },
+  "archival_margin_audit": {
+    "source_groups": {
+      "natural": {
+        "aligned": 48,
+        "strict_bound": 47,
+        "zero_candidate_margin": 0
+      },
+      "technical": {
+        "aligned": 48,
+        "strict_bound": 47,
+        "zero_candidate_margin": 0
+      },
+      "code": {
+        "aligned": 48,
+        "strict_bound": 45,
+        "zero_candidate_margin": 0
+      },
+      "repetitive": {
+        "aligned": 48,
+        "strict_bound": 48,
+        "zero_candidate_margin": 0
+      },
+      "low_overlap": {
+        "aligned": 8,
+        "strict_bound": 2,
+        "zero_candidate_margin": 4
+      }
+    },
+    "first_output_mismatches": [
+      {
+        "source": "low_overlap",
+        "input": 256,
+        "predictor": 258,
+        "mismatch": 3,
+        "cached_margin": 0.0,
+        "mixed_margin": 0.015625,
+        "full_logit_max_abs": 0.015625,
+        "zero_margin_flag": false
+      },
+      {
+        "source": "low_overlap",
+        "input": 512,
+        "predictor": 512,
+        "mismatch": 1,
+        "cached_margin": 0.015625,
+        "mixed_margin": 0.0,
+        "full_logit_max_abs": 0.015625,
+        "zero_margin_flag": true
+      },
+      {
+        "source": "low_overlap",
+        "input": 1024,
+        "predictor": 1024,
+        "mismatch": 1,
+        "cached_margin": 0.0,
+        "mixed_margin": 0.0,
+        "full_logit_max_abs": 0.015625,
+        "zero_margin_flag": true
+      }
+    ],
+    "zero_margin_screen": {
+      "changed_flagged": 2,
+      "unchanged_flagged": 2,
+      "changed_unflagged": 1,
+      "unchanged_unflagged": 195
+    }
+  }
+}
