@@ -1,0 +1,10 @@
+{
+  "comparison_scope": "serial critical path unless explicitly stated",
+  "candidates": {
+    "canonical_adaptive": {"status": "existing measured baseline", "state_requirement": "canonical decoding transitions"},
+    "dual_cache": {"status": "analytical only", "minimum_additional_full_cache_bytes_256_plus_32": 3538944, "exclusion": "every reference transition remains required before commit"},
+    "checkpoint_replay": {"status": "offline fixture and analytical only", "full_checkpoint_payload_bytes_256_plus_32": 3538944, "full_prefix_replay_width_one_steps_at_archived_failure": [3, 1, 1], "exclusion": "independent canonical boundary and canonical replay required"},
+    "margin_guard": {"status": "archival assessment only", "exact_tie_detected": 2, "exact_tie_missed": 1, "exact_tie_flagged_unchanged": 2, "exclusion": "no deployable token and state error certificate"},
+    "width_invariant": {"status": "isolated projection control only", "exclusion": "rowwise projection control retained divergent KV and changed following logits"}
+  }
+}

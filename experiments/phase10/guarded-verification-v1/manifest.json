@@ -1,0 +1,14 @@
+{
+  "baseline": "310e0a83c0fe71e8f9c2c786218e884f0fcb0637",
+  "checkpoint": "../qwen25-v1/checkpoint.json",
+  "sources": "../qwen25-v1/inputs.json",
+  "hardware": "RTX 2050, CUDA FP16, SDPA",
+  "reproduction": {"source": "low_overlap", "lengths": [256, 512, 1024], "budget": 16},
+  "timing": {"sources": ["natural", "technical", "code", "repetitive", "low_overlap"], "length": 256, "budget": 32, "repetitions": 3},
+  "schedule": {"seed": 1001, "lookahead": 4, "eos": false, "order": "cyclic rotation", "warmup": "one untimed 16-token request per baseline at 256"},
+  "methods": ["cached", "experimental_mixed_width", "canonical_adaptive"],
+  "operator_control": "256 low-overlap, width 1 vs 5, math SDPA, rowwise Q/K/V linear forward only",
+  "admission": "unchanged staging and live per-arm checks, 256 MiB reserve",
+  "splits": "synthetic fixtures for development, archive for reproduction, five categories for descriptive timing, no threshold fitting or held-out accuracy claim",
+  "stop": "no timing expansion without a correctness-qualified candidate, retain all admission rejections and mismatches"
+}

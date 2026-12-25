@@ -1,6 +1,6 @@
 # Evidence audit
 
-The [ledger](evidence-ledger.csv) records 28 quantitative claim groups, with runtime, configured policy, model revisions, artifact paths, analysis, and interval or reason an interval is inapplicable. The [citation ledger](citation-ledger.md) traces the six external references. The paper describes an empirical systems study and scaled reproduction. It makes no priority claim and asserts no cross-backend numerical equivalence.
+The [ledger](evidence-ledger.csv) records 29 quantitative claim groups, with runtime, configured policy, model revisions, artifact paths, analysis, and interval or reason an interval is inapplicable. The [citation ledger](citation-ledger.md) traces the six external references. The paper describes an empirical systems study and scaled reproduction. It makes no priority claim and asserts no cross-backend numerical equivalence.
 
 | Evidence | Verification on the release host | Public access |
 | --- | --- | --- |

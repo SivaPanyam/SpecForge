@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 10.3.2 · Guarded verification
+
+- Formalized canonical state and streaming commitment. Assessed dual-cache, checkpoint replay, margin guards and width-invariant execution.
+- Tested a research-only rowwise Q/K/V control. Retained KV and later logits still diverged. Canonical behavior remains the default. [Evidence](research/phase10/guarded-verification-results.md)
+
 ## Phase 10.3.1 · Numerical divergence diagnostics
 
 - Reproduced all three archived Qwen failures and measured the first observed width-dependent difference at the layer-0 query projection. Added bounded tracing, retained-cache controls, a backend availability probe and offline logit-margin analysis.

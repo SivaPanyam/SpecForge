@@ -362,3 +362,11 @@ Fresh host headroom admitted the standard loader at unchanged thresholds. CPU BF
 ### Phase 10.3.1 numerical divergence
 
 The resident CUDA FP16 retry reproduced all cached, canonical and mixed-width archived outputs at 256, 512 and 1,024 inputs. Controlled widths two through five first differed at the layer-0 query projection in the measured Qwen case. The numerical differences survived crop and affected the subsequent width-one score. The original 512- and 1,024-input replay attempts and the resident CUDA matrix hit host staging. SmolLM2-135M and 360M added CUDA projection comparisons and the 135M model also ran in CPU FP32. [Evidence and commands](research/phase10/numerical-divergence-analysis.md)
+
+### Phase 10.3.2 guarded verification
+
+The canonical state contract now separates greedy output agreement from retained numerical state. Dual-cache and checkpoint replay remained analytical, and the rowwise Q/K/V control retained divergent KV. The frozen timing protocol compares the existing baseline arms without changing production behavior or memory safeguards. [Analysis and reproduction](research/phase10/guarded-verification-results.md)
+
+The 32-token timing grid completed 15 paired comparisons. Canonical matched 15/15 at 0.943× median paired speedup, and mixed width matched 12/15 at 0.983×. All three archived failures reproduced. The measured rowwise control retained a 0.03125 maximum KV error after crop. No guarded candidate qualified.
+
+Verification used the 127-test offline baseline and 131 passing tests after adding the numerical-state, replay and cache-ownership fixtures. Release validation checked all historical inventories, 29 evidence rows and 74 Markdown files. No production code or dependencies changed.
