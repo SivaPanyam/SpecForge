@@ -1,0 +1,9 @@
+phase,cohort,status,claim_class,artifact,limitation
+10.3,qwen-pretrained,complete,experimental,../../experiments/phase10/qwen25-v2/summary.json,Separate sequential and fresh process results
+10.3,qwen-2048-fresh,complete,experimental,../../experiments/phase10/qwen25-v2/fresh-results.json,One natural source and 16 output tokens
+10.3.1,numerical-diagnostics,complete,experimental,../../experiments/phase10/numerical-divergence-v1/summary.json,Replays do not add to original parity counts
+10.3.2,guarded-32,complete,experimental,../../experiments/phase10/guarded-verification-v1/summary.json,Descriptive paired timing
+10.3.2,formal-contract,complete,formal,guarded-verification-analysis.md,Fixed deterministic reference state and transition assumptions
+10.3.3,extended-128,see-ledger,experimental,../../experiments/phase10/final-consolidation-v1/cells.json,Completed and rejected cells enumerated separately
+10.3.3,4096-boundary,rejected,analytical,../../experiments/phase10/final-consolidation-v1/admission.json,Dense workspace and reserve exceed total reported VRAM
+10.4,cache-dominated,deferred,open,phase10-4-entry-requirements.md,Separate authorization required

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.3.3 · Experimental consolidation
+
+- Completed the 45-cell primary 128-output CUDA grid. Canonical matched cached in 45/45 cells and mixed width in 36/45. Added the final evidence package and a Phase 10.4 entry gate. [Closure](research/phase10/phase10-3-closure.md)
+
 ## Phase 10.3.2 · Guarded verification
 
 - Formalized canonical state and streaming commitment. Assessed dual-cache, checkpoint replay, margin guards and width-invariant execution.

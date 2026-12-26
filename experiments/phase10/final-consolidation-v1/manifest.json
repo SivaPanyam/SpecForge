@@ -1,0 +1,20 @@
+{
+ "baseline":"26d82be73f7fafa9441ba062f4ee3d475543e0c9",
+ "checkpoint":"../qwen25-v1/checkpoint.json",
+ "frozen_inputs":"../qwen25-v1/inputs.json",
+ "runtime":"CUDA FP16 weights and KV, SDPA, RTX 2050",
+ "lengths":[256,512,1024,2048],
+ "boundary":4096,
+ "budget":128,
+ "sources":["natural","technical","code","repetitive","low_overlap"],
+ "repetitions":3,
+ "methods":["cached","canonical_adaptive","experimental_mixed_width"],
+ "order":"rotate by source index plus repetition",
+ "warmup":"one 256+16 request per arm",
+ "proposal":"history tail, lookahead four, greedy, EOS disabled, seed 1001",
+ "resident_policy":"Resident weights, request-local caches, CUDA synchronization and unused reservation release before each arm outside timing",
+ "diagnostics":"after timings, one separate replay per length and source using existing history alignment, 8 KV channels, full logits and up to 128 predictors; link to repeated timings only when output and width sequence match",
+ "independent":"one 256+128 CUDA case, synthetic hex records generated with distinct seed 2026333; separate from the frozen historical sources",
+ "statistics":"per-method medians and ranges, median per-cell latency ratios including divergence, correct-only ratios separately, descriptive by length",
+ "stop":"no 4096 execution if dense workspace estimate plus reserve exceeds total VRAM; no changed memory floor; preserve rejected and interrupted cells"
+}
