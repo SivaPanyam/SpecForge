@@ -32,3 +32,7 @@ python -m benchmarks.phase7_analysis --directory results/phase7-v2-performance -
 ```
 
 The Phase 9 release audit reused local raw evidence. Fresh model and corpus acquisition and a complete timing rerun remain separate opt-in operations. A changed upstream edition, GPU, driver, precision or backend requires a separately documented validation.
+
+## Final research record
+
+[Research index](../research/README.md) | [Final synthesis and evidence](../research/publication/README.md) | [Clean-source audit](../research/final-reproducibility-audit.md)

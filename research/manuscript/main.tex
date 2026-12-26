@@ -2,24 +2,29 @@
 \usepackage[letterpaper,margin=.8in,columnsep=.25in]{geometry}
 \usepackage{amsmath,array,booktabs,float,graphicx}
 \usepackage[hidelinks]{hyperref}
-\title{SpecForge: Numerical Parity and Speculative Decoding\\ on a Memory-Constrained GPU}
+\title{SpecForge: Numerical Correctness and Cache-Dominated\\ Speculative Decoding on a Laptop GPU}
 \author{Panyam Siva\\[2pt]\small \href{mailto:sivapanyam1@gmail.com}{sivapanyam1@gmail.com}\quad\textbar\quad 9742999635}
 \date{}
-\hypersetup{pdfauthor={Panyam Siva},pdftitle={SpecForge: Numerical Parity and Speculative Decoding on a Memory-Constrained GPU}}
+\hypersetup{pdfauthor={Panyam Siva},pdftitle={SpecForge: Numerical Correctness and Cache-Dominated Speculative Decoding on a Laptop GPU}}
 \begin{document}
 \raggedbottom
 \maketitle
 \begin{abstract}
-Speculative decoding trades proposal and verification work for fewer serial target calls. We integrate cached autoregression, neural speculation, and suffix-retrieval speculation, and evaluate their trade-offs on a laptop GPU. In the historical Phase 7 experiment, fixed length-four retrieval achieved a median paired speedup of \(1.080\times\) (95\% source-cluster bootstrap interval \(1.017\)--\(1.422\)). The mixed adaptive schedule failed a long-context greedy parity check. An aligned replay localized the first numerical difference to a wide target forward, before a later change in the greedy token. Canonical single-token target verification restored parity on the frozen workload. In a separately timed Phase 7.1 experiment, repaired adaptive decoding achieved \(0.975\times\) (\(0.947\)--\(0.984\)) against its own paired cached baseline. Pretrained cross-model follow-up traces show that wider target forwards can perturb retained cache values and affect later width-one logits. On the tested device, none of the evaluated guarded designs demonstrated both exact cached-reference greedy parity and worthwhile acceleration. In a fixed-batch follow-up spanning measured cache dominance, canonical verification matched all 36 batches. Synchronized mixed width matched three batches and saved no target calls in that grid.
+Speculative decoding verifies candidate tokens in parallel, changing the target execution relative to cached autoregression. We examine output parity, retained key-value (KV) state, memory residency and latency. Aligned replays show that differences introduced during wide verification can survive cache cropping and change later width-one decisions. On an RTX 2050, dense FP16 SmolLM2-135M with 32 unpadded requests reached 269,107,200 occupied KV bytes against 269,030,016 resident weight bytes at 365 positions per row. A separate study across this threshold found exact parity in all 36 canonical batches and in three synchronized mixed-width batches. Both used 15 decode calls per 16-token batch. Median paired speedups were 0.980 and 1.049, respectively, with inexact outputs included in mixed-width timing. The results establish aggregate batch cache dominance and exact parity for the tested canonical schedule. Context and batch geometry remain confounded with cache residency.
 \end{abstract}
+
+\noindent\textbf{Keywords} speculative decoding, numerical parity, finite precision, KV cache, reproducibility
 
 \section{Introduction}
 An autoregressive decoder consumes its previous outputs. Speculative methods expose parallel target work by guessing several next tokens. On a memory-constrained device, drafting, cache growth, verification, and host-device synchronization may consume the saved time. A second issue is numerical: identical committed prefixes can yield different scores when reached through differently shaped forwards.
 
 We study these issues through a small-scale reproduction and empirical systems study. Reproduced ideas include neural rejection sampling, suffix matching, and greedy proposal verification. Engineering work includes transactional cursors, a memory-aware controller, checksummed workload manifests, and a local serving interface. The empirical contributions are paired timing comparisons, aligned trace-level parity diagnosis, and a test of reference-state preservation under different verification widths. We make no priority claim for these components. The cache-regime follow-up asks whether matched-width canonical transitions preserve greedy outputs and whether wider transitions change parity or cost when occupied KV backing exceeds resident weights.
 
+\section{Research questions}
+We ask whether mixed width preserves exact greedy decisions, whether perturbations survive cropping and affect width-one decisions, and whether canonical verification preserves the reference. We also ask where a laptop GPU admits occupied cache dominance, how parity varies across measured regimes, and what the schedules cost at matched inputs and budgets.
+
 \section{Related work}
-Leviathan et al.\ and Chen et al.\ independently describe speculative decoding and distribution-preserving correction \cite{leviathan,chen}. REST uses retrieval and packed tree verification \cite{rest}. We reproduce suffix matching and greedy verification using a bounded datastore. Our tree reference evaluates branches in isolation and does not implement packed tree attention. Dynamic Speculation Lookahead studies a learned draft stop decision \cite{disco}. Our controller instead uses measured request-local costs and memory feasibility across strategies. PagedAttention addresses allocation and sharing for serving workloads \cite{paged}. Here caches are request-local and dynamically grown. PyTorch documents that batched and sliced execution may round differently \cite{numeric}. Our replay characterizes one consequence for greedy decoding.
+Leviathan et al.\ and Chen et al.\ independently describe speculative decoding and distribution-preserving correction \cite{leviathan,chen}. REST uses retrieval and packed tree verification \cite{rest}. We reproduce suffix matching and greedy verification using a bounded datastore. Our tree reference evaluates branches in isolation and does not implement packed tree attention. Dynamic Speculation Lookahead studies a learned draft stop decision \cite{disco}. Our controller instead uses measured request-local costs and memory feasibility across strategies. PagedAttention addresses allocation and sharing for serving workloads \cite{paged}. Orca changes batch membership at iteration boundaries \cite{orca}. Our comparison fixes membership and order. FlashAttention changes memory traffic through tiling \cite{flash}. We use the configured SDPA dispatcher and make no kernel attribution. PyTorch documents that batched and sliced execution may round differently \cite{numeric}. Our replay characterizes one consequence for greedy decoding.
 
 \section{Autoregression and caches}
 Let \(h\) denote the committed token prefix and \(T\) the target. The conditional law \(p_h\) applies the configured vocabulary mask and sampling transformations to \(T\)'s next-token logits. An autoregressive sample has joint law \(\prod_i p_{h_i}(x_i)\), where \(h_i\) includes all previous committed tokens. Greedy decoding selects the index returned by the target argmax. Uncached generation replays the prefix each step. Cached generation prefills once, stores the past keys and values, and appends the pending token with its absolute position. For batch size \(B\), layers \(L\), context \(s\), KV heads \(H\), head dimension \(d\), and bytes per element \(b\), KV payload is \(2BLsHdb\), excluding allocator and activation overhead.
@@ -28,6 +33,14 @@ A committed cursor tracks output history. A resident cursor tracks positions act
 
 \section{System architecture}
 A shared sampler and model adapter serve uncached and cached target decoding, standalone neural and retrieval engines, and adaptive decoding. The adaptive path shares one target cache across methods and owns a separate draft cache when neural proposals are admitted. Streaming emits only committed IDs through a request-local text decoder. A loopback API runs a bounded queue with a single inference worker. A dashboard consumes server-sent events and displays the experiments under separate identities.
+
+\section{Numerical state and reference contract}
+Let \(S=(h,u,K,c,P,A,z,\theta)\) contain committed history, pending token, resident KV tensors, cursor, positions, attention mask, predictor logits and numerical configuration. The cached transition consumes \(u\) at width one and selects the next pending token with a fixed tie policy. With identical full prefill state and deterministic transitions under the same checkpoint, precision, dispatch, positions, masks and row order, canonical verification preserves state by induction. Advisory proposals affect bookkeeping only. Mixed width scores hypothetical successors and crops to the shared retained cursor. Cropping restores the logical boundary while retained numerical values can differ.
+
+Mathematical model equivalence, equality of sampling laws, exact greedy parity, full-logit equality and sampled KV equality are distinct. Equality of complete numerical state under identical future transitions implies equal future observations. Matching some tokens and sampled tensors cannot certify this state. For aligned logits, a cached top-two margin \(m>2e\), where \(e\) is the maximum absolute aligned logit error, guarantees the same unique argmax, because the winner can fall and a competitor rise by at most the error each. This retrospective check certifies one decision under aligned history and supplies no bound on future state errors.
+
+\section{Occupied memory model}
+Let \(W\) be unique resident weight backing and \(K\) the smaller of unique live KV backing and occupied logical payload in memory domain \(d\). Dominance requires \(K/W>1\). With dense fixed batch \(B\) and logical payload \(q\) bytes per position per row, the integer crossover is \(\lfloor W/(Bq)\rfloor+1\), subject to context and admission. Aliased backing counts once. Provisional positions, padding, allocator reservations and discarded capacity do not contribute occupied payload. Prefill workspace and the safety reserve enter admission separately.
 
 \section{Neural speculative decoding}
 The draft generates \(y_i\) from \(q_{h_i}\) with independent random state. Both laws apply the configured sampling policy at the same hypothesized prefix. The verifier accepts if \(U_i q_{h_i}(y_i)<p_{h_i}(y_i)\) with independent uniform \(U_i\). This gives accepted mass \(\min(p_h(x),q_h(x))\). On first rejection the verifier samples from
@@ -101,6 +114,12 @@ The v1 fixed methods passed the token gate. Overall, 263/270 measured fixed-budg
 \subsection{Batched cache-regime follow-up}
 Canonical verification matched cached in 36 of 36 batches and all 1,152 repeated row comparisons. Mixed width matched 3 of 36 whole batches and 1,071 of 1,152 repeated row comparisons. At 384 inputs, where prefill KV backing was 1.052 times weight backing, canonical matched all six batches and mixed width matched none. Both methods used 15 target decode calls in all primary blocks. Median paired batch speedup was $0.980\times$ for canonical and $1.049\times$ for mixed width when retaining all outputs. These are descriptive timings with two cohorts. The mixed-width timing includes inexact outputs and does not establish acceleration at exact whole-batch parity.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{../publication/synthesis.pdf}
+\caption{Left: measured Phase 10.4 occupied ratios at final resident boundaries. Center and right: Phase 10.5 exact parity and paired speedups. Black markers show medians. Row comparisons repeat across two cohorts. Mixed timing includes incorrect outputs.}
+\end{figure*}
+
 \section{Ablations}
 \begin{table}[h]
 \centering\small
@@ -125,6 +144,12 @@ Qwen2.5-0.5B extends the pretrained evidence across model configurations. The ea
 Retrieval gains depended on workload overlap. The external subset interval includes unity. Neural arm medians were below unity on their measured cells. The repaired controller maintained the reference execution schedule, leaving proposal, controller, and transition work to recover without batched greedy target verification. Its observed paired median was below unity.
 
 One GPU and a small set of model configurations constrain external validity. Source-cluster resampling respects part of the dependency structure, but repeated timings do not add document diversity and secondary arms have few sources. The stratified design cannot isolate all context, task, and budget effects. Batch and context geometry change dispatch and workspace alongside occupied cache. The fixed-batch follow-up cannot identify an independent causal effect of the crossover. The synthetic controls deliberately favor some hits. Pretraining overlap was not established. The EOS-enabled benchmark cases reached their budget, so a separate deterministic fixture exercises actual EOS termination.
+
+\section{Reproducibility and availability}
+The \href{https://github.com/SivaPanyam/SpecForge}{repository} includes software, frozen manifests, public measurements, hashes and the claim audit. Phase 10.2 paired both adaptive arms at 2,048 inputs; longer contexts lacked a completed pair. The Qwen and fixed-batch studies use separate protocols. Timings exclude checkpoint loading and diagnostics run separately, comparing only aligned histories. Pinned checkpoints and raw inputs remain external. The locked CPU suite uses synthetic fixtures.
+
+\section{Future work}
+Single-request dominance, kernel attribution and a practical state certificate remain open. Shape-controlled experiments would be needed to isolate memory pressure. Variable-length serving would require a distinct numerical reference for changing membership, masks and cache ownership.
 
 \section{Conclusion}
 Fixed retrieval improved paired median latency in the historical combined grid. The corrected adaptive policy preserved greedy parity in the frozen grid and incurred a median overhead against its independent paired baseline. Numerical validation belongs beside performance measurements whenever target execution changes shape. Wider verification can change retained state even when its current token agrees. The fixed-batch follow-up extends the numerical comparison into occupied-cache dominance. Single-request dominance and numerical generalization across hardware remain open.

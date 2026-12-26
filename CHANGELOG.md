@@ -135,3 +135,7 @@
 
 - Added a localhost-only inference API and Streamlit research dashboard, optional locked serving dependencies, bounded admission and SSE cancellation, and read-only benchmark provenance checks.
 - Passed the offline suite and pinned CPU/CUDA HTTP validation, including exact 128-token adaptive greedy parity on the archived long-context request. [Validation](docs/phase8-validation.md)
+
+## Phase 10.6 · Final research synthesis
+
+- Consolidated the manuscript, claim matrix, figures, citation metadata, submission checklist, and communications package. Verified locked clean-source installation, 148 offline tests, and package builds. [Publication package](research/publication/README.md)

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software and record the repository revision used."
+title: SpecForge
+type: software
+authors:
+  - family-names: Siva
+    given-names: Panyam
+version: 1.0.0rc1
+repository-code: https://github.com/SivaPanyam/SpecForge
+license: Apache-2.0
+abstract: "Research software for evaluating numerical parity, occupied KV cache and performance in hardware-constrained speculative decoding."

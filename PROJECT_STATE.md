@@ -384,3 +384,7 @@ Verification used the 127-test offline baseline and 131 passing tests after addi
 The frozen 128-output grid completed 60 timing cells and 180 method executions across 256, 512, 1,024 and 2,048 inputs. Canonical matched cached in all 60 cells, and mixed-width matched 45. At 2,048 inputs, the natural and low-overlap mismatches repeated at output indices 40 and 4. The 4,096-input boundary exceeds reported total VRAM under the unchanged estimate. [Final report](research/phase10/phase10-3-final-report.md) · [Evidence ledger](experiments/phase10/final-consolidation-v1/cells.json)
 
 All 20 matched numerical replays and the independent seeded case completed. The latter exposed a mixed mismatch at index 5. Both SmolLM2 matched controls completed after an isolated 360M retry preserved its original staging rejection. The operator probe observed distinct kernels on one synthetic activation with exactly equal predictor outputs. This leaves the cause of the pretrained divergence unresolved. All 135 offline regression tests passed. No production guard, dependency, or historical artifact was changed.
+
+## Phase 10.6 final synthesis
+
+The frozen study artifacts and production implementation are preserved. The isolated locked baseline passed 148 tests, and the public evidence audit independently recomputed the reported counters. The eight-page manuscript and source bundle are available as a submission candidate. The software version remains 1.0.0rc1. External submission has not occurred. [Audit](research/final-reproducibility-audit.md)

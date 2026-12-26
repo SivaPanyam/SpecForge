@@ -63,3 +63,7 @@ The candidate packages inference and serving modules in a Python wheel. The sour
 ## Phase 10 research harness
 
 The benchmark layer profiles model geometry, freezes prompt and runtime identities, and calls the existing cached and adaptive engines. Mixed-width verification is exposed through the archived diagnostic subclass. Separate diagnostic passes inspect same-history KV samples and backing storage. [Benchmark structure](long-context-benchmarking.md)
+
+## Final research record
+
+[Research index](../research/README.md) | [Final synthesis and evidence](../research/publication/README.md) | [Clean-source audit](../research/final-reproducibility-audit.md)

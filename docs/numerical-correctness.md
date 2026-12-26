@@ -17,3 +17,7 @@ The serving API invokes the same inference engines and identifies the loaded run
 ## Manuscript evidence
 
 The release paper reports the aligned long-context diagnosis and independent repaired-policy measurements. Its claim ledger distinguishes mathematical exactness, measured FP16 token parity and serving smoke validation. [Evidence audit](../research/evidence-audit.md)
+
+## Final research record
+
+[Research index](../research/README.md) | [Final synthesis and evidence](../research/publication/README.md) | [Clean-source audit](../research/final-reproducibility-audit.md)

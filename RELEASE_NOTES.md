@@ -11,3 +11,7 @@ The historical fixed retrieval arm achieved **1.080× [1.017, 1.422]** on the co
 | Loopback serving | Trusted local research use |
 
 Install from the checkout with the [locked setup](docs/reproducibility.md) and use the [deployment guide](docs/deployment.md) to launch the API and dashboard. See the [manuscript](research/manuscript/README.md), [limitations](docs/limitations.md), and [release checklist](docs/release-checklist.md). Generated downloads and frozen inventories are listed in the [artifact manifest](research/release-artifacts.md).
+
+## Final research source update
+
+Phase 10.6 adds the final research paper, frozen evidence index, citation metadata and reproduction audit. The runtime remains version 1.0.0rc1 and the historical tag identifies the original candidate. Use the final source commit for the consolidated research artifacts. [Publication package](research/publication/README.md)

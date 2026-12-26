@@ -1,17 +1,16 @@
 # Manuscript
 
-**SpecForge: Numerical Parity and Speculative Decoding on a Memory-Constrained GPU** uses the standard two-column LaTeX article class for a venue-neutral research draft. The manuscript credits Panyam Siva and lists his contact details on the title page.
+**SpecForge: Numerical Correctness and Cache-Dominated Speculative Decoding on a Laptop GPU**, by Panyam Siva.
 
-From the repository root on Windows:
+[Final PDF](../publication/specforge-paper.pdf) | [LaTeX](main.tex) | [Appendices](appendix.tex) | [Bibliography](references.bib) | [Submission package](../publication/README.md)
 
-```powershell
-New-Item -ItemType Directory -Force results/phase9 | Out-Null
+From the repository root, use the existing LaTeX distribution and run:
+
+~~~powershell
+New-Item -ItemType Directory -Force results/phase10-publication-v1 | Out-Null
 Push-Location research/manuscript
-tectonic --keep-logs --outdir ../../results/phase9 main.tex
+tectonic --keep-logs --outdir ../../results/phase10-publication-v1 main.tex
 Pop-Location
-pdfinfo results/phase9/main.pdf
-```
+~~~
 
-The GitHub Actions manuscript job publishes the compiled PDF as a workflow artifact. Tectonic may fetch its default LaTeX bundle on first use. The historical figure is read directly from the archived experiment. The [citation ledger](../citation-ledger.md) records primary sources. The [evidence audit](../evidence-audit.md) describes the quantitative traceability and local-only records.
-
-Appendix B includes the controlled Phase 10.2 follow-up. Its evidence is separately archived in the [controlled results](../phase10/controlled-results.md).
+Hosted CI uses latexmk. Figure paths refer to frozen repository evidence and the synthesized figure in the publication directory. References appear after the appendices.

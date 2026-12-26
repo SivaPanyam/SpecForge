@@ -30,3 +30,7 @@ $p = '.\.venv-phase9\Scripts\python.exe'
 ```
 
 Use a new output name for each rerun. These are integration measurements. The paper's paired timing ratios are from the frozen studies.
+
+## Final research record
+
+[Research index](../research/README.md) | [Final synthesis and evidence](../research/publication/README.md) | [Clean-source audit](../research/final-reproducibility-audit.md)

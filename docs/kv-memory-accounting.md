@@ -7,3 +7,7 @@ The dense DynamicCache inspector enumerates key and value tensors and records le
 The Phase 10.1 execution adapter supports dense resident full attention. Quantized cache payload estimates would need separate metadata, scale and residual-buffer accounting; offloaded caches require inspecting residency and transfer. Sliding-window estimates are available independently of execution.
 
 [Hardware feasibility](phase10-model-feasibility.md)
+
+## Final research record
+
+[Research index](../research/README.md) | [Final synthesis and evidence](../research/publication/README.md) | [Clean-source audit](../research/final-reproducibility-audit.md)
