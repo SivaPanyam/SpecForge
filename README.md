@@ -78,3 +78,7 @@ Phase 10 investigates exact greedy token parity as KV storage grows. The researc
 Phase 10.2 completed both adaptive comparisons at 2,048 inputs on the RTX 2050, with 15/15 exact greedy pairs for each path. The longer cells hit the frozen memory gate. [Controlled results and plots](research/phase10/controlled-results.md)
 
 Phase 10.3 uses pinned Qwen2.5-0.5B for lightweight cross-model validation. The verified Llama 3.2 1B snapshot remains host-memory limited. [Qwen protocol](research/phase10/qwen25-protocol-v1.md) · [Pretrained Qwen results](research/phase10/qwen25-results-v2.md) · [Loading investigation](research/phase10/low-memory-loading.md) · [Phase 10.3.1 numerical diagnostics](research/phase10/numerical-divergence-analysis.md) · [Phase 10.3.2 guarded verification](research/phase10/guarded-verification-results.md) · [Final Phase 10.3 report](research/phase10/phase10-3-final-report.md) · [Closure and handoff](research/phase10/phase10-3-closure.md) · [Integration and feasibility](docs/phase10-model-integration.md)
+
+## Cache-dominated feasibility
+
+On the RTX 2050, fixed-batch SmolLM2-135M crossed the occupied CUDA KV-to-weight threshold at 365 positions per row with 32 distinct prompts. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)

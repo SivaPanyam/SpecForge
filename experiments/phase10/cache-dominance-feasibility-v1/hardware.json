@@ -1,0 +1,15 @@
+{
+  "os": "Windows",
+  "windows_release": "11",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "available_physical_bytes": 2450354176,
+  "total_physical_bytes": 16869056512,
+  "committed_bytes": 23962238976,
+  "commit_limit_bytes": 35122667520,
+  "commit_headroom_bytes": 11160428544,
+  "sampler_private_bytes": 10633216,
+  "sampler_working_set_bytes": 20066304,
+  "disk_available_bytes": 66762649600,
+  "driver": "610.88",
+  "driver_mode": "WDDM"
+}

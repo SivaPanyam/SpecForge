@@ -44,3 +44,7 @@ All 60 timing cells completed, with 180 method executions across 256, 512, 1,024
 The aligned natural-source replay first detected KV and logit differences at predictor 2,048, before the changed decision at predictor 2,087. At that later predictor the cached top-two margin was zero and the maximum full-logit perturbation was 0.02734375.
 
 Matched 32-token controls on the two SmolLM2 checkpoints preserved greedy tokens on five sources per model despite mixed-width differences in logits and sampled KV. A separate synthetic projection probe observed different CUDA launches at widths one and five with identical predictor outputs. The underlying kernel cause in the divergent pretrained runs remains unresolved.
+
+
+\subsection{Occupied cache dominance feasibility}
+A dense FP16 SmolLM2-135M CUDA control on the RTX 2050 used 32 distinct unpadded prompt rows. At 365 occupied positions per row, unique live KV backing was 269,107,200 bytes, against 269,030,016 resident parameter bytes on the same device. At 384 prompt positions the cache exceeded the weight backing even before decode. The conservative fixed-batch admission bound rejected 512 prompt positions. Width-five forwards with a cropped provisional tail matched 31 of 32 width-one continuations at each tested length, including the cache-dominant 384-input condition. This is fixed-batch feasibility evidence. A cache-dominated production adaptive comparison requires a batch-preserving canonical verifier and a separately frozen workload.

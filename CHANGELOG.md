@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.4 · Cache-dominance feasibility
+
+- Measured 269,107,200 occupied CUDA KV bytes against 269,030,016 resident parameter bytes with the local pretrained checkpoint. Published admission, crossover, chunking and preliminary numerical evidence. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)
+
 ## Phase 10.3.3 · Experimental consolidation
 
 - Completed the 45-cell primary 128-output CUDA grid. Canonical matched cached in 45/45 cells and mixed width in 36/45. Added the final evidence package and a Phase 10.4 entry gate. [Closure](research/phase10/phase10-3-closure.md)

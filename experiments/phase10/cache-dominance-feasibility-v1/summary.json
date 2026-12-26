@@ -1,0 +1,2098 @@
+{
+  "admission": {
+    "before": {
+      "allocated_bytes": 0,
+      "available_ram_bytes": 2426413056,
+      "free_vram_bytes": 3466277684,
+      "peak_allocated_bytes": 0,
+      "peak_reserved_bytes": 0,
+      "process_peak_rss_bytes": 601415680,
+      "process_rss_bytes": 601415680,
+      "reserved_bytes": 0,
+      "total_vram_bytes": 4294443008
+    },
+    "capability": [
+      8,
+      6
+    ],
+    "checkpoint_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "native_bf16": true,
+    "plan": "5fe2c8271cabd973aaeeacc8c3a59ec11d7144758e7477fa6836855b4b7bf85b",
+    "status": "feasible_estimate",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.6.2"
+  },
+  "chunk-1024-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1292697600,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1141551104,
+        "peak_reserved_bytes": 1266679808,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1912520704,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1324810240,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 150.77870807509976,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "exact_requests": 32,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 573952512,
+      "available_ram_bytes": 1325088768,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2153460532,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.0,
+    "prefill_seconds": 1.3023556999396533,
+    "process_private_bytes": 4339769344,
+    "seconds": 2.8009432000108063,
+    "status": "measured",
+    "ttft_seconds": 1.31532229995355,
+    "widths": [
+      384,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "chunk-128-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1227968512,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1141551104,
+        "peak_reserved_bytes": 1266679808,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1912532992,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1223069696,
+      "free_vram_bytes": 2583376692,
+      "peak_allocated_bytes": 677244928,
+      "peak_reserved_bytes": 836763648,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 836763648,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 196.6869488189895,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "exact_requests": 32,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 569098752,
+      "available_ram_bytes": 1223041024,
+      "free_vram_bytes": 2583376692,
+      "peak_allocated_bytes": 677244928,
+      "peak_reserved_bytes": 836763648,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 836763648,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2583376692,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.1484375,
+    "prefill_seconds": 0.7327913001645356,
+    "process_private_bytes": 3885903872,
+    "seconds": 1.9004300001543015,
+    "status": "measured",
+    "ttft_seconds": 0.7615644000470638,
+    "widths": [
+      128,
+      128,
+      128,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "chunk-256-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1270583296,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 677244928,
+        "peak_reserved_bytes": 836763648,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1912520704,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1274314752,
+      "free_vram_bytes": 2562405172,
+      "peak_allocated_bytes": 762584064,
+      "peak_reserved_bytes": 857735168,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 857735168,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 164.69230735841813,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "exact_requests": 32,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 569631232,
+      "available_ram_bytes": 1274232832,
+      "free_vram_bytes": 2562405172,
+      "peak_allocated_bytes": 762584064,
+      "peak_reserved_bytes": 857735168,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912520704,
+      "reserved_bytes": 857735168,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2562405172,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.1640625,
+    "prefill_seconds": 0.9389013999607414,
+    "process_private_bytes": 3902840832,
+    "seconds": 2.3091130999382585,
+    "status": "measured",
+    "ttft_seconds": 0.9490010000299662,
+    "widths": [
+      256,
+      128,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "chunk-512-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1274851328,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 762584064,
+        "peak_reserved_bytes": 857735168,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1912520704,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1307971584,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1898889216,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 178.46097169130354,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "exact_requests": 32,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 573952512,
+      "available_ram_bytes": 1307971584,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1898889216,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2153460532,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.0,
+    "prefill_seconds": 1.3104366001207381,
+    "process_private_bytes": 4342730752,
+    "seconds": 2.6006781000178307,
+    "status": "measured",
+    "ttft_seconds": 1.345501699950546,
+    "widths": [
+      384,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-128": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1268113408,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 404984320,
+        "peak_reserved_bytes": 459276288,
+        "process_peak_rss_bytes": 1843707904,
+        "process_rss_bytes": 1832771584,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 200540160,
+        "incremental": 659816448,
+        "kv": 100270080,
+        "logits": 402653184,
+        "workspace": 56623104
+      },
+      "incremental": 659816448,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 99532800,
+          "storage": 99532800
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4320,
+      "positions_per_request": 135,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 99532800,
+          "backing_ratio": 0.36996912641896434,
+          "logical": 99532800,
+          "occupied_bytes": 99532800,
+          "occupied_ratio": 0.36996912641896434,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 94371840,
+          "storage": 94371840
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4096,
+      "positions_per_request": 128,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 94371840,
+          "backing_ratio": 0.35078554208612917,
+          "logical": 94371840,
+          "occupied_bytes": 94371840,
+          "occupied_ratio": 0.35078554208612917,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277606912,
+      "available_ram_bytes": 1240203264,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1843871744,
+      "process_rss_bytes": 1843871744,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 136,
+    "decode_tokens_per_second": 137.9686105529171,
+    "digest": "eba33ffb28b9502881216dc02d94f30a7e6663af10f6646ef82d142c961792b4",
+    "measured": {
+      "allocated_bytes": 382431744,
+      "available_ram_bytes": 1240199168,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1843871744,
+      "process_rss_bytes": 1843871744,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2507879220,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 0.6302876998670399,
+    "process_private_bytes": 3904016384,
+    "seconds": 2.2776386998593807,
+    "status": "measured",
+    "ttft_seconds": 0.6540810000151396,
+    "widths": [
+      128,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-256": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1256062976,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 782005760,
+        "peak_reserved_bytes": 912261120,
+        "process_peak_rss_bytes": 1843871744,
+        "process_rss_bytes": 1832861696,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 389283840,
+        "incremental": 1421082624,
+        "kv": 194641920,
+        "logits": 805306368,
+        "workspace": 226492416
+      },
+      "incremental": 1421082624,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 193904640,
+          "storage": 193904640
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 8416,
+      "positions_per_request": 263,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 193904640,
+          "backing_ratio": 0.7207546685050935,
+          "logical": 193904640,
+          "occupied_bytes": 193904640,
+          "occupied_ratio": 0.7207546685050935,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 188743680,
+          "storage": 188743680
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 8192,
+      "positions_per_request": 256,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 188743680,
+          "backing_ratio": 0.7015710841722583,
+          "logical": 188743680,
+          "occupied_bytes": 188743680,
+          "occupied_ratio": 0.7015710841722583,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277639680,
+      "available_ram_bytes": 1250222080,
+      "free_vram_bytes": 1817916212,
+      "peak_allocated_bytes": 1281194496,
+      "peak_reserved_bytes": 1602224128,
+      "process_peak_rss_bytes": 1843986432,
+      "process_rss_bytes": 1843986432,
+      "reserved_bytes": 1602224128,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 264,
+    "decode_tokens_per_second": 170.60090895114362,
+    "digest": "ee3c1d06bf3d74aa367e69f5730f9c6a979d390e0e1c67505526d208c347e068",
+    "measured": {
+      "allocated_bytes": 474694144,
+      "available_ram_bytes": 1250222080,
+      "free_vram_bytes": 1817916212,
+      "peak_allocated_bytes": 1281194496,
+      "peak_reserved_bytes": 1602224128,
+      "process_peak_rss_bytes": 1843986432,
+      "process_rss_bytes": 1843986432,
+      "reserved_bytes": 1602224128,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 1817916212,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 0.7709836999420077,
+    "process_private_bytes": 4556337152,
+    "seconds": 2.102394900051877,
+    "status": "measured",
+    "ttft_seconds": 0.7893890000414103,
+    "widths": [
+      256,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-32": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 269054464,
+        "available_ram_bytes": 1961218048,
+        "free_vram_bytes": 3164287796,
+        "peak_allocated_bytes": 269054464,
+        "peak_reserved_bytes": 301989888,
+        "process_peak_rss_bytes": 1302679552,
+        "process_rss_bytes": 1095909376,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 58982400,
+        "incremental": 163184640,
+        "kv": 29491200,
+        "logits": 100663296,
+        "workspace": 3538944
+      },
+      "incremental": 163184640,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 28753920,
+          "storage": 28753920
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 1248,
+      "positions_per_request": 39,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 28753920,
+          "backing_ratio": 0.10687996985436747,
+          "logical": 28753920,
+          "occupied_bytes": 28753920,
+          "occupied_ratio": 0.10687996985436747,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 23592960,
+          "storage": 23592960
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 1024,
+      "positions_per_request": 32,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 23592960,
+          "backing_ratio": 0.08769638552153229,
+          "logical": 23592960,
+          "occupied_bytes": 23592960,
+          "occupied_ratio": 0.08769638552153229,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277582336,
+      "available_ram_bytes": 1266728960,
+      "free_vram_bytes": 2960864052,
+      "peak_allocated_bytes": 404984320,
+      "peak_reserved_bytes": 459276288,
+      "process_peak_rss_bytes": 1843703808,
+      "process_rss_bytes": 1843703808,
+      "reserved_bytes": 459276288,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 40,
+    "decode_tokens_per_second": 139.44080749682647,
+    "digest": "42c8d2df0a16b984ef5a6fdbb2c7d841c7540a3a9f3e625831cfa53bb8ab2ed4",
+    "measured": {
+      "allocated_bytes": 309486080,
+      "available_ram_bytes": 1313542144,
+      "free_vram_bytes": 2960864052,
+      "peak_allocated_bytes": 404984320,
+      "peak_reserved_bytes": 459276288,
+      "process_peak_rss_bytes": 1814188032,
+      "process_rss_bytes": 1814188032,
+      "reserved_bytes": 459276288,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2960864052,
+    "operators": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ],
+    "pending": 1,
+    "prefill_seconds": 2.0124686998315156,
+    "process_private_bytes": 3389992960,
+    "seconds": 3.667145799845457,
+    "status": "measured",
+    "ttft_seconds": 2.0607293997891247,
+    "widths": [
+      32,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-358": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1252155392,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1281194496,
+        "peak_reserved_bytes": 1602224128,
+        "process_peak_rss_bytes": 1843986432,
+        "process_rss_bytes": 1832976384,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 539688960,
+        "incremental": 2108794368,
+        "kv": 269844480,
+        "logits": 1126170624,
+        "workspace": 442934784
+      },
+      "incremental": 2108794368,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 269107200,
+          "storage": 269107200
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 11680,
+      "positions_per_request": 365,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 269107200,
+          "backing_ratio": 1.0002868973549777,
+          "logical": 269107200,
+          "occupied_bytes": 269107200,
+          "occupied_ratio": 1.0002868973549777,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 263946240,
+          "storage": 263946240
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 11456,
+      "positions_per_request": 358,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 263946240,
+          "backing_ratio": 0.9811033130221425,
+          "logical": 263946240,
+          "occupied_bytes": 263946240,
+          "occupied_ratio": 0.9811033130221425,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277665792,
+      "available_ram_bytes": 1264345088,
+      "free_vram_bytes": 1142633268,
+      "peak_allocated_bytes": 1688136192,
+      "peak_reserved_bytes": 2277507072,
+      "process_peak_rss_bytes": 1844011008,
+      "process_rss_bytes": 1844011008,
+      "reserved_bytes": 2277507072,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 366,
+    "decode_tokens_per_second": 153.64257742819777,
+    "digest": "fdb9b161da85fa40b5f33c01356940c4743b99c2d4c802c9392dc0ca1b8a7922",
+    "measured": {
+      "allocated_bytes": 552097792,
+      "available_ram_bytes": 1264345088,
+      "free_vram_bytes": 1142633268,
+      "peak_allocated_bytes": 1688136192,
+      "peak_reserved_bytes": 2277507072,
+      "process_peak_rss_bytes": 1844011008,
+      "process_rss_bytes": 1844011008,
+      "reserved_bytes": 2277507072,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 1142633268,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 1.282245900016278,
+    "process_private_bytes": 5251858432,
+    "seconds": 2.754296600120142,
+    "status": "measured",
+    "ttft_seconds": 1.296367400093004,
+    "widths": [
+      358,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1269760000,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1688136192,
+        "peak_reserved_bytes": 2277507072,
+        "process_peak_rss_bytes": 1844011008,
+        "process_rss_bytes": 1833000960,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1319591936,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1844011008,
+      "process_rss_bytes": 1844011008,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 137.89993058044166,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "measured": {
+      "allocated_bytes": 573952512,
+      "available_ram_bytes": 1319526400,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1844011008,
+      "process_rss_bytes": 1844011008,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 945500980,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 1.3903170998673886,
+    "process_private_bytes": 5422137344,
+    "seconds": 3.0301319998688996,
+    "status": "measured",
+    "ttft_seconds": 1.4057656999211758,
+    "widths": [
+      384,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "context-512": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1326858240,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1791393280,
+        "peak_reserved_bytes": 2474639360,
+        "process_peak_rss_bytes": 1844011008,
+        "process_rss_bytes": 1833000960,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 766771200,
+        "incremental": 3283353600,
+        "kv": 383385600,
+        "logits": 1610612736,
+        "workspace": 905969664
+      },
+      "incremental": 3283353600,
+      "reserve": 268435456,
+      "status": "insufficient_memory"
+    },
+    "status": "rejected"
+  },
+  "independent_replay": {
+    "128": {
+      "cached_digest": "eba33ffb28b9502881216dc02d94f30a7e6663af10f6646ef82d142c961792b4",
+      "first_mismatches": [
+        {
+          "cached_top_two_margin": 0.0,
+          "logit_max_abs": 0.029296875,
+          "output_index": 4,
+          "row": 11
+        }
+      ],
+      "layer_zero_first_retained_kv_max_abs": [
+        0.0,
+        0.0
+      ],
+      "max_logit_abs": 0.09375,
+      "minimum_endpoint_free": 2507879220,
+      "mixed_digest": "8c6eb3f40b4a1891def66a1541aea339cc3cd225cfeda033fae087c04152ffd6",
+      "predictor_count": 253,
+      "status": "measured",
+      "widths": [
+        128,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "384": {
+      "cached_digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+      "first_mismatches": [
+        {
+          "cached_top_two_margin": 0.0078125,
+          "logit_max_abs": 0.03515625,
+          "output_index": 2,
+          "row": 2
+        }
+      ],
+      "layer_zero_first_retained_kv_max_abs": [
+        0.0,
+        0.0
+      ],
+      "max_logit_abs": 0.1328125,
+      "minimum_endpoint_free": 945500980,
+      "mixed_digest": "763d05aa2e952c2c6b83e9e9871fe2e6249e5ea4f131a8a93fc58bceedb4afe5",
+      "predictor_count": 251,
+      "status": "measured",
+      "widths": [
+        384,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "last-logit-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1232670720,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1791393280,
+        "peak_reserved_bytes": 2474639360,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1907290112,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1221799936,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1899425792,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 129.44457931812346,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "exact_requests": 32,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 573952512,
+      "available_ram_bytes": 1221799936,
+      "free_vram_bytes": 2153460532,
+      "peak_allocated_bytes": 1141551104,
+      "peak_reserved_bytes": 1266679808,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1899425792,
+      "reserved_bytes": 1266679808,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2153460532,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.0,
+    "prefill_seconds": 1.302497399970889,
+    "process_private_bytes": 4275515392,
+    "seconds": 3.0467993000056595,
+    "status": "measured",
+    "ttft_seconds": 1.3163290000520647,
+    "widths": [
+      384,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "loaded": {
+    "context": 8192,
+    "crossover": 365,
+    "inputs": {
+      "128": "bf93117b82ddfbff836d1593e38445e86ed62204283b6cb32f382c1bcda07f24",
+      "256": "93fa4039f65ea326ef5e1df2232e8e05d32e1aa09109f170d584107d8c0ee725",
+      "32": "0a87f33b66cfadea3fbd13eba3d3d1a8e25b4b1cd2c9fa74be1690cf0921f9ab",
+      "358": "b0c2612659e783a87787808574190e83283ce6bbea477f7ae89335ffe7a9ebc5",
+      "384": "a8e34ac1c4b4c167b8dacfa68fe19ee4c652c3f6f98202ea831758734a2d7f9b",
+      "512": "3f041cc2532c42320c6a618cd5f76012db019a2276dc49effb2d25060b4ab111"
+    },
+    "layers": 30,
+    "load": {
+      "after": {
+        "allocated_bytes": 269054464,
+        "available_ram_bytes": 1967955968,
+        "free_vram_bytes": 3164287796,
+        "peak_allocated_bytes": 269054464,
+        "peak_reserved_bytes": 301989888,
+        "process_peak_rss_bytes": 1302679552,
+        "process_rss_bytes": 1044946944,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "before": {
+        "allocated_bytes": 0,
+        "available_ram_bytes": 2319310848,
+        "free_vram_bytes": 3466277684,
+        "peak_allocated_bytes": 0,
+        "peak_reserved_bytes": 0,
+        "process_peak_rss_bytes": 709529600,
+        "process_rss_bytes": 709529600,
+        "reserved_bytes": 0,
+        "total_vram_bytes": 4294443008
+      },
+      "delta_allocated_bytes": 269054464,
+      "dtype": "float16",
+      "seconds": 2.3504137001000345,
+      "weight_bytes": 269030016
+    },
+    "queries": 9,
+    "token_ids": {
+      "bos": 0,
+      "eos": 0,
+      "pad": null
+    },
+    "tokenizer": {
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "tokenizer_sha256": "1204ef2c3ec6bb67c779ddad400616b333fa008ca36b39e39eba4b915aefc89d",
+      "width": 49152
+    },
+    "vocab_size": 49152,
+    "weights": {
+      "cuda:0": {
+        "logical": 269030016,
+        "storage": 269030016
+      }
+    }
+  },
+  "repeat-128": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1327235072,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1791393280,
+        "peak_reserved_bytes": 2474639360,
+        "process_peak_rss_bytes": 1844011008,
+        "process_rss_bytes": 1833000960,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 200540160,
+        "incremental": 659816448,
+        "kv": 100270080,
+        "logits": 402653184,
+        "workspace": 56623104
+      },
+      "incremental": 659816448,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 99532800,
+          "storage": 99532800
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4320,
+      "positions_per_request": 135,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 99532800,
+          "backing_ratio": 0.36996912641896434,
+          "logical": 99532800,
+          "occupied_bytes": 99532800,
+          "occupied_ratio": 0.36996912641896434,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 94371840,
+          "storage": 94371840
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4096,
+      "positions_per_request": 128,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 94371840,
+          "backing_ratio": 0.35078554208612917,
+          "logical": 94371840,
+          "occupied_bytes": 94371840,
+          "occupied_ratio": 0.35078554208612917,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277606912,
+      "available_ram_bytes": 1341669376,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1844039680,
+      "process_rss_bytes": 1844039680,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 136,
+    "decode_tokens_per_second": 149.06337956819658,
+    "digest": "eba33ffb28b9502881216dc02d94f30a7e6663af10f6646ef82d142c961792b4",
+    "measured": {
+      "allocated_bytes": 382431744,
+      "available_ram_bytes": 1341812736,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1844039680,
+      "process_rss_bytes": 1844039680,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2507879220,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 0.33037739992141724,
+    "process_private_bytes": 3870089216,
+    "seconds": 1.8446873999200761,
+    "status": "measured",
+    "ttft_seconds": 0.3419709000736475,
+    "widths": [
+      128,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "repeat-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1243734016,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 782005760,
+        "peak_reserved_bytes": 912261120,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1912582144,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 578027520,
+        "incremental": 2295595008,
+        "kv": 289013760,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2295595008,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 288276480
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 288276480,
+          "backing_ratio": 1.0715402105912226,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1252065280,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912582144,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 163.55838797185993,
+    "digest": "667dd8006478c54430ccd874907e6f642632b209ba397253a2444b2a75e37bb4",
+    "measured": {
+      "allocated_bytes": 573952512,
+      "available_ram_bytes": 1252065280,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1912582144,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 945500980,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 1.3740874999202788,
+    "process_private_bytes": 5516599296,
+    "seconds": 2.758772899862379,
+    "status": "measured",
+    "ttft_seconds": 1.389231399865821,
+    "widths": [
+      384,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "repeated_crossover": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1124302848,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1281194496,
+        "peak_reserved_bytes": 1602224128,
+        "process_peak_rss_bytes": 1843253248,
+        "process_rss_bytes": 1832243200,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 539688960,
+        "incremental": 2108794368,
+        "kv": 269844480,
+        "logits": 1126170624,
+        "workspace": 442934784
+      },
+      "incremental": 2108794368,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 269107200,
+          "storage": 269107200
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 11680,
+      "positions_per_request": 365,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 269107200,
+          "backing_ratio": 1.0002868973549777,
+          "logical": 269107200,
+          "occupied_bytes": 269107200,
+          "occupied_ratio": 1.0002868973549777,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 263946240,
+          "storage": 263946240
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 11456,
+      "positions_per_request": 358,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 263946240,
+          "backing_ratio": 0.9811033130221425,
+          "logical": 263946240,
+          "occupied_bytes": 263946240,
+          "occupied_ratio": 0.9811033130221425,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277665792,
+      "available_ram_bytes": 1074077696,
+      "free_vram_bytes": 1142633268,
+      "peak_allocated_bytes": 1688136192,
+      "peak_reserved_bytes": 2277507072,
+      "process_peak_rss_bytes": 1843273728,
+      "process_rss_bytes": 1843273728,
+      "reserved_bytes": 2277507072,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 366,
+    "decode_tokens_per_second": 141.56980564469023,
+    "digest": "fdb9b161da85fa40b5f33c01356940c4743b99c2d4c802c9392dc0ca1b8a7922",
+    "measured": {
+      "allocated_bytes": 552097792,
+      "available_ram_bytes": 1074077696,
+      "free_vram_bytes": 1142633268,
+      "peak_allocated_bytes": 1688136192,
+      "peak_reserved_bytes": 2277507072,
+      "process_peak_rss_bytes": 1843273728,
+      "process_rss_bytes": 1843273728,
+      "reserved_bytes": 2277507072,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 1142633268,
+    "operators": [],
+    "pending": 1,
+    "prefill_seconds": 1.2498492999002337,
+    "process_private_bytes": 5251743744,
+    "seconds": 2.8448437999468297,
+    "status": "measured",
+    "ttft_seconds": 1.2625855000223964,
+    "widths": [
+      358,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "width5-128": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1343913984,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 782005760,
+        "peak_reserved_bytes": 912261120,
+        "process_peak_rss_bytes": 1844039680,
+        "process_rss_bytes": 1844039680,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 206438400,
+        "incremental": 665714688,
+        "kv": 103219200,
+        "logits": 402653184,
+        "workspace": 56623104
+      },
+      "incremental": 665714688,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 99532800,
+          "storage": 102481920
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4320,
+      "positions_per_request": 135,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 102481920,
+          "backing_ratio": 0.3809311746091559,
+          "logical": 99532800,
+          "occupied_bytes": 99532800,
+          "occupied_ratio": 0.36996912641896434,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 94371840,
+          "storage": 94371840
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 4096,
+      "positions_per_request": 128,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 94371840,
+          "backing_ratio": 0.35078554208612917,
+          "logical": 94371840,
+          "occupied_bytes": 94371840,
+          "occupied_ratio": 0.35078554208612917,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277606912,
+      "available_ram_bytes": 1255079936,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1899016192,
+      "process_rss_bytes": 1899016192,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 136,
+    "decode_tokens_per_second": 161.8019420071104,
+    "digest": "8c6eb3f40b4a1891def66a1541aea339cc3cd225cfeda033fae087c04152ffd6",
+    "exact_requests": 31,
+    "first_mismatch": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 386179584,
+      "available_ram_bytes": 1255079936,
+      "free_vram_bytes": 2507879220,
+      "peak_allocated_bytes": 782005760,
+      "peak_reserved_bytes": 912261120,
+      "process_peak_rss_bytes": 1899016192,
+      "process_rss_bytes": 1899016192,
+      "reserved_bytes": 912261120,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 2507879220,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.0,
+    "prefill_seconds": 0.346154100028798,
+    "process_private_bytes": 3937030144,
+    "seconds": 1.739961100043729,
+    "status": "measured",
+    "ttft_seconds": 0.35555250011384487,
+    "widths": [
+      128,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "width5-384": {
+    "admission": {
+      "batch": 32,
+      "before": {
+        "allocated_bytes": 277574144,
+        "available_ram_bytes": 1282146304,
+        "free_vram_bytes": 3118150452,
+        "peak_allocated_bytes": 1791393280,
+        "peak_reserved_bytes": 2474639360,
+        "process_peak_rss_bytes": 1912582144,
+        "process_rss_bytes": 1888464896,
+        "reserved_bytes": 301989888,
+        "total_vram_bytes": 4294443008
+      },
+      "components": {
+        "cache_copies": 583925760,
+        "incremental": 2301493248,
+        "kv": 291962880,
+        "logits": 1207959552,
+        "workspace": 509607936
+      },
+      "incremental": 2301493248,
+      "reserve": 268435456,
+      "status": "feasible_estimate"
+    },
+    "after_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 288276480,
+          "storage": 291225600
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12512,
+      "positions_per_request": 391,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 291225600,
+          "backing_ratio": 1.0825022587814142,
+          "logical": 288276480,
+          "occupied_bytes": 288276480,
+          "occupied_ratio": 1.0715402105912226,
+          "weight": 269030016
+        }
+      }
+    },
+    "before_decode": {
+      "cache": {
+        "cuda:0": {
+          "logical": 283115520,
+          "storage": 283115520
+        }
+      },
+      "dtype": "torch.float16",
+      "occupied_positions": 12288,
+      "positions_per_request": 384,
+      "same_domain": {
+        "cuda:0": {
+          "backing": 283115520,
+          "backing_ratio": 1.0523566262583874,
+          "logical": 283115520,
+          "occupied_bytes": 283115520,
+          "occupied_ratio": 1.0523566262583874,
+          "weight": 269030016
+        }
+      }
+    },
+    "cleanup": {
+      "allocated_bytes": 277672448,
+      "available_ram_bytes": 1224044544,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1899425792,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "committed": 392,
+    "decode_tokens_per_second": 145.9516244614893,
+    "digest": "763d05aa2e952c2c6b83e9e9871fe2e6249e5ea4f131a8a93fc58bceedb4afe5",
+    "exact_requests": 31,
+    "first_mismatch": [
+      null,
+      null,
+      2,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "measured": {
+      "allocated_bytes": 575160832,
+      "available_ram_bytes": 1224044544,
+      "free_vram_bytes": 945500980,
+      "peak_allocated_bytes": 1791393280,
+      "peak_reserved_bytes": 2474639360,
+      "process_peak_rss_bytes": 1912582144,
+      "process_rss_bytes": 1899425792,
+      "reserved_bytes": 2474639360,
+      "total_vram_bytes": 4294443008
+    },
+    "minimum_endpoint_free": 945500980,
+    "operators": [],
+    "pending": 1,
+    "prefill_max_abs": 0.0,
+    "prefill_seconds": 1.3797420000191778,
+    "process_private_bytes": 5504749568,
+    "seconds": 2.9273038001265377,
+    "status": "measured",
+    "ttft_seconds": 1.3925487000960857,
+    "widths": [
+      384,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  }
+}

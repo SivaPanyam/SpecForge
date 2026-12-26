@@ -1,5 +1,9 @@
 # Project state
 
+## Phase 10.4 cache-dominance feasibility
+
+Dense CUDA FP16 SmolLM2-135M crossed the same-device occupied-cache threshold at 365 positions per row in a batch of 32 distinct prompts. The 384-input run passed and 512 was rejected by admission. Width-five controls diverged in one row at each tested context. The local offline suite passed 139/139 (135 baseline plus four fixtures). The release check verified 31 evidence rows, 81 Markdown files and both historical inventories. Tectonic built the updated manuscript. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)
+
 Phases 0–6 are complete. Current acceptance and measured results are recorded below. See [roadmap](ROADMAP.md), [architecture](docs/architecture.md), [literature review](research/literature_review.md), [methodology](research/methodology.md), [models](docs/models.md) and [environment](docs/environment.md).
 
 ## Phase 0 environment snapshot

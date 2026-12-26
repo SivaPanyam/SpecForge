@@ -82,3 +82,7 @@ Verify the official published revision, weight checksum, and tokenizer/config bl
 ## Phase 10.3 primary cross-model candidate
 
 Use the official pinned Qwen2.5-0.5B base snapshot for live qualification because the verified Llama snapshot requires substantially more host staging memory. Reuse the existing resident SDPA adapter and admission formula, and keep the Qwen sources and ledger separate from historical runs. The smaller KV geometry tests architecture transfer in a weight-dominated regime. The Qwen3 profile tracks a potential future cache-dominated condition. [Qwen protocol](../research/phase10/qwen25-protocol-v1.md) · [Qwen3 feasibility](../research/phase10/qwen3-0.6b-feasibility.md)
+
+## Phase 10.4 occupied-cache crossover
+
+Use an isolated fixed-batch experiment with the already approved SmolLM2-135M snapshot and measured live cache inventory. Keep the dense safety estimate for every control and use full-prefill width-one execution as the fixed-batch reference. [Memory analysis](../research/phase10/phase10-4-memory-analysis.md)
