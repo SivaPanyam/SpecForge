@@ -82,3 +82,5 @@ Phase 10.3 uses pinned Qwen2.5-0.5B for lightweight cross-model validation. The 
 ## Cache-dominated feasibility
 
 On the RTX 2050, fixed-batch SmolLM2-135M crossed the occupied CUDA KV-to-weight threshold at 365 positions per row with 32 distinct prompts. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)
+
+The subsequent fixed-batch numerical study preserved whole-batch cached-reference parity in 36/36 canonical comparisons and 3/36 mixed-width comparisons. It reports timings and diagnostics alongside the occupied-cache regimes. [Phase 10.5 report](research/phase10/phase10-5-final-report.md)

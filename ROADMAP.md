@@ -66,4 +66,6 @@ Phase 10.3.2 found no guarded architecture with demonstrated exact parity and co
 
 Phase 10.3.3 completed the primary and 2,048-input repeated timing grids. The 4,096-input boundary is analytically blocked on the tested device. [Final report](research/phase10/phase10-3-final-report.md) · [Closure matrix](research/phase10/phase10-3-closure.md) · [Phase 10.4 entry requirements](research/phase10/phase10-4-entry-requirements.md)
 
-Phase 10.4 demonstrated occupied cache dominance for fixed batch 32. Phase 10.5 remains gated on an independent frozen protocol and a batch-preserving canonical reference. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)
+Phase 10.4 demonstrated occupied cache dominance for fixed batch 32. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)
+
+Phase 10.5 completed the fixed-batch primary evaluation across weight-dominated and occupied-cache-dominated conditions. Phase 10.6 is reserved for publication synthesis. [Phase 10.5 report](research/phase10/phase10-5-final-report.md) · [Phase 10.6 entry requirements](research/phase10/phase10-6-entry-requirements.md)

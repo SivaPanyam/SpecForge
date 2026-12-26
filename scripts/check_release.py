@@ -48,6 +48,14 @@ def main():
             for name in missing:
                 print(f"  missing: {name}")
 
+    parity = ROOT / "experiments/phase10/cache-dominated-parity-v1"
+    hashes = json.loads((parity / "sha256.json").read_bytes())
+    for name, expected in hashes.items():
+        content = (parity / name).read_bytes().replace(b"\r\n", b"\n")
+        if sha256(content).hexdigest() != expected:
+            raise ValueError(f"Hash mismatch: {parity / name}")
+    print(f"Phase 10.5: {len(hashes)} public artifacts verified")
+
     with (ROOT / "research/evidence-ledger.csv").open(encoding="utf-8", newline="") as ledger:
         rows = list(csv.DictReader(ledger))
     if not rows or len({row["id"] for row in rows}) != len(rows):

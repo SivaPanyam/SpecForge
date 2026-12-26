@@ -1,0 +1,36 @@
+{
+  "phase": "10.5",
+  "status": "separate exploratory diagnostic",
+  "cohort": 0,
+  "batch": 32,
+  "contexts": [
+    128,
+    358,
+    384
+  ],
+  "budget": 16,
+  "schedule": "alternate admitted width-five proposals with width-one target transitions after crop",
+  "purpose": "observe whether aligned width-one differences remain after wider transitions, including across crossover",
+  "timing": "excluded from primary timing",
+  "matched_prefill": [
+    [
+      32,
+      384
+    ],
+    [
+      24,
+      512
+    ],
+    [
+      16,
+      768
+    ],
+    [
+      8,
+      1536
+    ]
+  ],
+  "matched_source_token_offset": 32768,
+  "matched_source": "Disjoint pinned Dracula slices; equal designed aggregate prefill occupancy, fresh admission",
+  "matched_budget": 8
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 10.5 · Controlled cache-dominated parity
+
+- Added experimental fixed-batch canonical adaptive and synchronized mixed-width verification. Published paired CUDA results, aligned numerical diagnostics, memory accounting and reproducibility artifacts. The expanded offline suite passed 148 tests. [Phase 10.5 report](research/phase10/phase10-5-final-report.md)
+
 ## Phase 10.4 · Cache-dominance feasibility
 
 - Measured 269,107,200 occupied CUDA KV bytes against 269,030,016 resident parameter bytes with the local pretrained checkpoint. Published admission, crossover, chunking and preliminary numerical evidence. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)

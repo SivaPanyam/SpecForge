@@ -1,0 +1,1 @@
+{"gpu":"NVIDIA GeForce RTX 2050","driver":"610.88","driver_reported_total_mib":4096,"torch_reported_total_bytes":4294443008,"cpu":"Intel Core i5-12450H (Phase 10.4 local inventory)","host":"Windows, approximately 16 GiB RAM (Phase 10.4 local inventory)","runtime":"PyTorch 2.11.0+cu128, Transformers 5.6.2","arithmetic":"dense FP16 weights and KV","backend":"automatic SDPA"}

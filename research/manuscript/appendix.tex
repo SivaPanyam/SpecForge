@@ -48,3 +48,9 @@ Matched 32-token controls on the two SmolLM2 checkpoints preserved greedy tokens
 
 \subsection{Occupied cache dominance feasibility}
 A dense FP16 SmolLM2-135M CUDA control on the RTX 2050 used 32 distinct unpadded prompt rows. At 365 occupied positions per row, unique live KV backing was 269,107,200 bytes, against 269,030,016 resident parameter bytes on the same device. At 384 prompt positions the cache exceeded the weight backing even before decode. The conservative fixed-batch admission bound rejected 512 prompt positions. Width-five forwards with a cropped provisional tail matched 31 of 32 width-one continuations at each tested length, including the cache-dominant 384-input condition. This is fixed-batch feasibility evidence. A cache-dominated production adaptive comparison requires a batch-preserving canonical verifier and a separately frozen workload.
+
+
+\subsection{Synchronized batched verification}
+The fixed-batch canonical path preserves full prefill and performs one target position per row per transition. Advisory proposals are compared independently per row. The batched mixed-width path evaluates a pending position and up to four provisional tokens per row, commits the shortest accepted prefix and one target-selected token, and crops to the common cache cursor. The measured occupied cache excludes cropped capacity, provisional positions and the final pending token.
+
+Logit comparisons stop after each row's first changed output. Retained tensors are sampled across layers at the processed position. Full-logit error and a strict top-two margin criterion are retrospective diagnostics. Two nested-prefix cohorts and repeated timing characterize this device and workload without isolating a causal cache-ratio effect.

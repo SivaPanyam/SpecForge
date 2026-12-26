@@ -1,5 +1,9 @@
 # Project state
 
+## Phase 10.5 controlled cache-dominated parity
+
+The RTX 2050 fixed-batch study completed all 36 primary comparisons. Canonical matched 36/36 whole batches and all 1,152 repeated row comparisons. Synchronized mixed width matched 3/36 whole batches and 1,071/1,152 row comparisons. Neither candidate reduced target decode calls in the primary grid. The 139-test baseline and 148-test expanded offline suite passed. The updated manuscript built and was visually checked. [Phase 10.5 report](research/phase10/phase10-5-final-report.md)
+
 ## Phase 10.4 cache-dominance feasibility
 
 Dense CUDA FP16 SmolLM2-135M crossed the same-device occupied-cache threshold at 365 positions per row in a batch of 32 distinct prompts. The 384-input run passed and 512 was rejected by admission. Width-five controls diverged in one row at each tested context. The local offline suite passed 139/139 (135 baseline plus four fixtures). The release check verified 31 evidence rows, 81 Markdown files and both historical inventories. Tectonic built the updated manuscript. [Phase 10.4 feasibility report](research/phase10/phase10-4-feasibility-results.md)

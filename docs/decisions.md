@@ -86,3 +86,7 @@ Use the official pinned Qwen2.5-0.5B base snapshot for live qualification becaus
 ## Phase 10.4 occupied-cache crossover
 
 Use an isolated fixed-batch experiment with the already approved SmolLM2-135M snapshot and measured live cache inventory. Keep the dense safety estimate for every control and use full-prefill width-one execution as the fixed-batch reference. [Memory analysis](../research/phase10/phase10-4-memory-analysis.md)
+
+## Phase 10.5 synchronized batch commitment
+
+The experimental mixed-width verifier uses a common commitment length so the dense target cache keeps one cursor and fixed row membership. Canonical verification maintains width one and evaluates each advisory chain independently. [Correctness contract](../research/phase10/phase10-5-batched-correctness.md)

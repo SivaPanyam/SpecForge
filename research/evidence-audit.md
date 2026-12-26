@@ -20,3 +20,5 @@ The release checks independently hash the public inventory during CI. The full l
 The historical external subset interval includes unity. The synthetic high-overlap subgroup has only two independent clusters. Historical adaptive uses correctness-conditioned pairs. Repaired adaptive preserved parity in the frozen grid and added a median 227.8 ms against its own independently measured cached baseline. Phase 8 is an integration and reliability smoke test.
 
 Phase 10.4 inventories unique tensors by CUDA storage and caps counted cache by occupied logical payload. Public evidence retains the rejected 512-input admission and the first output mismatches for width-five controls. [Feasibility report](phase10/phase10-4-feasibility-results.md)
+
+Phase 10.5 publishes frozen batch identities, arm-level memory and timing, reconstructed alignment summaries and normalized public artifact hashes. Raw token IDs remain in ignored storage. [Phase 10.5 report](phase10/phase10-5-final-report.md)
